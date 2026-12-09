@@ -16,7 +16,6 @@
       --success-bg: #dcfce7;
       --danger: #dc2626;
       --danger-bg: #fee2e2;
-      --gold: #f59e0b;
       --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
     }
 
@@ -64,7 +63,7 @@
     .stats-bar {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
     .pill {
@@ -73,7 +72,7 @@
       font-weight: 700;
       padding: 6px 14px;
       border-radius: 999px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -82,17 +81,20 @@
       background: #e0e7ff;
       color: #3730a3;
     }
+    .pill.streak-pill {
+      background: #ffedd5;
+      color: #9a3412;
+    }
 
     main {
-      max-width: 960px;
+      max-width: 980px;
       margin: 28px auto;
       padding: 0 20px 60px;
     }
 
-    /* Bookshelf View */
     .shelf-intro {
       text-align: center;
-      margin-bottom: 28px;
+      margin-bottom: 22px;
     }
     .shelf-intro h2 {
       font-size: 1.8rem;
@@ -100,9 +102,41 @@
       color: #1e1b4b;
     }
     .shelf-intro p {
-      margin: 0;
+      margin: 0 0 16px;
       color: var(--muted);
       font-size: 1.05rem;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      border: 2px solid #e2e8f0;
+      background: #ffffff;
+      color: #334155;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-btn:hover { border-color: #c7d2fe; }
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
     }
 
     .book-grid {
@@ -129,13 +163,12 @@
     }
 
     .book-cover {
-      height: 190px;
-      padding: 20px;
+      height: 185px;
+      padding: 18px;
       color: #ffffff;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      position: relative;
       box-shadow: inset 10px 0 18px rgba(0,0,0,0.16);
     }
     .cover-badge {
@@ -144,18 +177,17 @@
       backdrop-filter: blur(4px);
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      letter-spacing: 0.02em;
     }
     .cover-emoji {
-      font-size: 54px;
+      font-size: 52px;
       text-align: center;
       filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
     }
     .cover-origin {
-      font-size: 0.8rem;
-      opacity: 0.9;
+      font-size: 0.78rem;
+      opacity: 0.92;
       font-weight: 600;
       text-align: center;
     }
@@ -168,7 +200,7 @@
       justify-content: space-between;
     }
     .book-title {
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       font-weight: 800;
       margin: 0 0 8px;
       color: #0f172a;
@@ -177,16 +209,17 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--muted);
       margin-top: 8px;
+      gap: 6px;
     }
     .star-status {
       font-weight: 700;
       color: #d97706;
+      text-align: right;
     }
 
-    /* Reader View */
     .hidden { display: none !important; }
 
     .reader-box {
@@ -209,8 +242,8 @@
     .btn {
       border: none;
       border-radius: 12px;
-      padding: 12px 20px;
-      font-size: 1rem;
+      padding: 11px 18px;
+      font-size: 0.98rem;
       font-weight: 700;
       cursor: pointer;
       transition: background 0.15s ease, transform 0.1s ease;
@@ -219,25 +252,13 @@
       gap: 8px;
     }
     .btn:active { transform: scale(0.98); }
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-    }
+    .btn-primary { background: var(--primary); color: #ffffff; }
     .btn-primary:hover { background: var(--primary-hover); }
-    .btn-secondary {
-      background: #f1f5f9;
-      color: #334155;
-    }
+    .btn-secondary { background: #f1f5f9; color: #334155; }
     .btn-secondary:hover { background: #e2e8f0; }
-    .btn-success {
-      background: var(--success);
-      color: #ffffff;
-    }
+    .btn-success { background: var(--success); color: #ffffff; }
     .btn-success:hover { background: #15803d; }
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .progress-track {
       width: 100%;
@@ -294,7 +315,6 @@
       gap: 12px;
     }
 
-    /* Quiz View */
     .quiz-question {
       font-size: 1.3rem;
       font-weight: 800;
@@ -352,15 +372,11 @@
       border: 1px solid #fcd34d;
     }
 
-    /* Score Summary */
     .score-card {
       text-align: center;
       padding: 20px 10px;
     }
-    .score-stars {
-      font-size: 56px;
-      margin: 10px 0;
-    }
+    .score-stars { font-size: 56px; margin: 10px 0; }
     .score-big {
       font-size: 2.2rem;
       font-weight: 900;
@@ -392,22 +408,32 @@
       </div>
     </div>
     <div class="stats-bar">
+      <div class="pill streak-pill" id="streakPill">🔥 0-Day Streak</div>
       <div class="pill books-pill" id="booksCompletedPill">📖 0 / 0 Books</div>
       <div class="pill" id="totalStarsPill">⭐ 0 Stars</div>
     </div>
   </header>
 
   <main>
-    <!-- BOOKSHELF VIEW -->
     <section id="shelfView">
       <div class="shelf-intro">
         <h2>Pick a Book to Read</h2>
         <p>Finish the story to unlock the quiz and earn up to 3 stars!</p>
       </div>
+
+      <div class="toolbar">
+        <div class="filters" id="categoryFilters">
+          <button class="filter-btn active" data-cat="All" onclick="setCategory('All')">All Stories</button>
+          <button class="filter-btn" data-cat="Folktales" onclick="setCategory('Folktales')">Folktales</button>
+          <button class="filter-btn" data-cat="Animals & Nature" onclick="setCategory('Animals & Nature')">Animals & Nature</button>
+          <button class="filter-btn" data-cat="Magical & Mystery" onclick="setCategory('Magical & Mystery')">Magical & Mystery</button>
+        </div>
+        <button class="btn btn-primary" onclick="pickNextStory()">🎲 Pick a Story for Me</button>
+      </div>
+
       <div class="book-grid" id="bookGrid"></div>
     </section>
 
-    <!-- READER VIEW -->
     <section id="readerView" class="hidden">
       <div class="reader-box">
         <div class="top-nav">
@@ -429,7 +455,6 @@
       </div>
     </section>
 
-    <!-- QUIZ VIEW -->
     <section id="quizView" class="hidden">
       <div class="reader-box">
         <div class="top-nav">
@@ -465,16 +490,43 @@
 
   <script src="books.js"></script>
   <script>
-    const STORAGE_KEY = "story_quest_progress_v1";
-    let progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    const STORAGE_KEY = "story_quest_progress_v2";
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"books":{},"streak":0,"lastReadDate":null}');
+    if (!state.books) state.books = {};
+
+    let activeCategory = "All";
     let currentBook = null;
     let currentPage = 0;
     let currentQIndex = 0;
     let quizScore = 0;
     let answeredCurrent = false;
 
-    function saveProgress() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    function getTodayKey() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    }
+
+    function getYesterdayKey() {
+      const d = new Date();
+      d.setDate(d.getDate() - 1);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function recordReadingActivity() {
+      const today = getTodayKey();
+      const yesterday = getYesterdayKey();
+      if (state.lastReadDate === today) return;
+      if (state.lastReadDate === yesterday) {
+        state.streak = (state.streak || 0) + 1;
+      } else {
+        state.streak = 1;
+      }
+      state.lastReadDate = today;
+      saveState();
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       updateHeaderStats();
     }
 
@@ -482,14 +534,30 @@
       let totalStars = 0;
       let completedCount = 0;
       BOOKS_DATA.forEach(book => {
-        const record = progress[book.id];
+        const record = state.books[book.id];
         if (record && record.stars > 0) {
           totalStars += record.stars;
           completedCount++;
         }
       });
+      document.getElementById("streakPill").textContent = `🔥 ${state.streak || 0}-Day Streak`;
       document.getElementById("totalStarsPill").textContent = `⭐ ${totalStars} Stars`;
       document.getElementById("booksCompletedPill").textContent = `📖 ${completedCount} / ${BOOKS_DATA.length} Books`;
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.cat === cat);
+      });
+      renderShelf();
+    }
+
+    function pickNextStory() {
+      const unread = BOOKS_DATA.filter(b => !state.books[b.id] || state.books[b.id].stars === 0);
+      const pool = unread.length > 0 ? unread : BOOKS_DATA;
+      const choice = pool[Math.floor(Math.random() * pool.length)];
+      openBook(choice.id);
     }
 
     function showShelf() {
@@ -503,8 +571,12 @@
     function renderShelf() {
       const grid = document.getElementById("bookGrid");
       grid.innerHTML = "";
-      BOOKS_DATA.forEach(book => {
-        const record = progress[book.id];
+      const filtered = activeCategory === "All"
+        ? BOOKS_DATA
+        : BOOKS_DATA.filter(b => b.category === activeCategory);
+
+      filtered.forEach(book => {
+        const record = state.books[book.id];
         const starsEarned = record ? record.stars : 0;
         const starText = starsEarned > 0
           ? "⭐".repeat(starsEarned) + ` (${record.bestScore}/${book.quiz.length})`
@@ -534,6 +606,7 @@
     function openBook(bookId) {
       currentBook = BOOKS_DATA.find(b => b.id === bookId);
       currentPage = 0;
+      recordReadingActivity();
       document.getElementById("shelfView").classList.add("hidden");
       document.getElementById("quizView").classList.add("hidden");
       document.getElementById("readerView").classList.remove("hidden");
@@ -584,7 +657,7 @@
       const totalQ = currentBook.quiz.length;
       const q = currentBook.quiz[currentQIndex];
       document.getElementById("quizIndicator").textContent = `Question ${currentQIndex + 1} of ${totalQ}`;
-      document.getElementById("quizProgress").style.width = `${((currentQIndex) / totalQ) * 100}%`;
+      document.getElementById("quizProgress").style.width = `${(currentQIndex / totalQ) * 100}%`;
       document.getElementById("quizQuestionText").textContent = q.question;
 
       const feedback = document.getElementById("quizFeedback");
@@ -666,15 +739,15 @@
       document.getElementById("summaryScoreText").textContent = `${quizScore} / ${totalQ} Correct`;
       document.getElementById("summaryMessage").textContent = msg;
 
-      const prev = progress[currentBook.id] || { stars: 0, bestScore: 0 };
-      progress[currentBook.id] = {
+      const prev = state.books[currentBook.id] || { stars: 0, bestScore: 0 };
+      state.books[currentBook.id] = {
         stars: Math.max(prev.stars, stars),
         bestScore: Math.max(prev.bestScore, quizScore)
       };
-      saveProgress();
+      recordReadingActivity();
+      saveState();
     }
 
-    // Initialize app
     showShelf();
   </script>
 </body>
