@@ -295,4 +295,297 @@ const BATCH_4 = [
     ]
   },
   {
-    id: "goose
+    id: "goose-golden-eggs",
+    title: "The Goose That Laid Golden Eggs",
+    category: "Folktales",
+    origin: "Aesop's Fables",
+    readingTime: "4 min read",
+    coverBg: "linear-gradient(135deg, #f59e0b 0%, #92400e 100%)",
+    emoji: "🪿🥚",
+    badge: "Patience",
+    pages: [
+      "A farmer and his wife discovered one morning that their ordinary white goose had laid a gleaming, solid gold egg in the straw!",
+      "Every single morning after that, the goose laid one new golden egg, slowly making the couple rich.",
+      "Impatient to get all the gold at once, the farmer cut the goose open—only to find she was just like any ordinary goose inside, losing both their bird and every future golden egg."
+    ],
+    quiz: [
+      {
+        question: "What happened when the farmer got impatient and cut the goose open?",
+        options: ["He found a hundred eggs", "He found she was ordinary inside and lost all future golden eggs", "The goose flew away", "The gold turned to silver"],
+        correctIndex: 1,
+        explanation: "Greed and impatience destroyed the source of their good fortune."
+      }
+    ]
+  },
+  {
+    id: "sea-turtle-magnetic-map",
+    title: "How Baby Sea Turtles Find the Ocean",
+    category: "Animals & Nature",
+    origin: "Ocean Wildlife",
+    readingTime: "4 min read",
+    coverBg: "linear-gradient(135deg, #10b981 0%, #065f46 100%)",
+    emoji: "🐢🌊",
+    badge: "Nature Instinct",
+    pages: [
+      "Under the silver moonlight on a sandy beach, dozens of tiny loggerhead sea turtles hatched from buried eggs and scrambled toward the crashing ocean waves.",
+      "How do newly hatched turtles know which way to go? They head toward the brightest horizon—where moonlight reflects off the open ocean—and use Earth's invisible magnetic field like a built-in GPS for years to come!"
+    ],
+    quiz: [
+      {
+        question: "What guides newly hatched baby sea turtles toward the ocean at night?",
+        options: ["Their parents calling them", "Moonlight reflecting brightly off the water and Earth's magnetic field", "Footprints in the sand", "Seagulls"],
+        correctIndex: 1,
+        explanation: "Hatchlings crawl toward the bright moonlit horizon over the sea."
+      }
+    ]
+  },
+  {
+    id: "why-sky-is-blue",
+    title: "Why Is the Daytime Sky Blue?",
+    category: "Science & Space",
+    origin: "Atmosphere Science",
+    readingTime: "4 min read",
+    coverBg: "linear-gradient(135deg, #38bdf8 0%, #1d4ed8 100%)",
+    emoji: "🌤️🌍",
+    badge: "Sky Science",
+    pages: [
+      "Looking up at a clear afternoon sky, Riya asked her mom why the sky looks bright blue during the day—yet turns orange and pink at sunset!",
+      "Sunlight carries all rainbow colors mixed together. When sunlight enters Earth's blanket of air, tiny gas molecules scatter short blue light waves in every direction across the sky.",
+      "At sunset, sunlight travels through much thicker air near the horizon, scattering away the blue light and letting warm reds and oranges shine through!"
+    ],
+    quiz: [
+      {
+        question: "Why does the sky look blue on a clear sunny day?",
+        options: ["Ocean water reflects onto the clouds", "Gases in Earth's atmosphere scatter blue sunlight in all directions", "Space is painted blue", "Blue light is heaviest"],
+        correctIndex: 1,
+        explanation: "Air molecules scatter blue light waves much more than red or yellow waves."
+      }
+    ]
+  },
+  {
+    id: "scarecrow-missing-hat",
+    title: "The Scarecrow's Missing Straw Hat",
+    category: "Magical & Mystery",
+    origin: "Garden Mystery",
+    readingTime: "4 min read",
+    coverBg: "linear-gradient(135deg, #65a30d 0%, #365314 100%)",
+    emoji: "🧑‍🌾👒",
+    badge: "Backyard Clue",
+    pages: [
+      "After a breezy night in the vegetable garden, Noah noticed Barnaby the Scarecrow was missing his floppy yellow straw hat.",
+      "Following stray strands of yellow straw caught on the blueberry bushes, Noah looked up into the maple tree.",
+      "A busy robin had woven the soft straw strips right into a brand-new nest for her speckled blue eggs!"
+    ],
+    quiz: [
+      {
+        question: "Where did the scarecrow's straw hat end up?",
+        options: ["In the compost bin", "Woven into a robin's nest up in the maple tree", "Under the porch", "In the doghouse"],
+        correctIndex: 1,
+        explanation: "A robin borrowed the straw to build a cozy nest."
+      }
+    ]
+  },
+  {
+    id: "four-oxen-and-lion",
+    title: "The Four Oxen and the Lion",
+    category: "Folktales",
+    origin: "Aesop's Fables",
+    readingTime: "4 min read",
+    coverBg: "linear-gradient(135deg, #dc2626 0%, #7f1d1d 100%)",
+    emoji: "🐂🦁",
+    badge: "Team Defense",
+    pages: [
+      "Four strong oxen grazed together in a green meadow. Whenever a hungry lion crept near, the four oxen stood tail-to-tail in a tight circle, pointing their sharp horns outward in every direction so the lion couldn't get close.",
+      "One week, the oxen had a silly argument and walked off to graze in separate corners of the field.",
+      "Seeing them split up, the lion easily chased them one by one—reminding them that united friends stay safe, while divided friends become easy targets."
+    ],
+    quiz: [
+      {
+        question: "How did the four oxen keep the lion away at first?",
+        options: ["They ran faster than the lion", "They stood tail-to-tail in a circle with horns facing out", "They hid in a barn", "They roared louder"],
+        correctIndex: 1,
+        explanation: "Standing together protected every side at once."
+      }
+    ]
+  },
+  {
+    id: "honey-badger-honeyguide",
+    title: "The Bird and the Badger's Sweet Deal",
+    category: "Animals & Nature",
+    origin: "African Savanna",
+    readingTime: "5 min read",
+    coverBg: "linear-gradient(135deg, #d97706 0%, #78350f 100%)",
+    emoji: "🦡🐦",
+    badge: "Wild Partners",
+    pages: [
+      "On the African savanna, a small brown bird called the greater honeyguide loves eating beeswax—but cannot break open tough wild beehives on its own.",
+      "So the bird chatters loudly to catch the attention of a tough, sharp-clawed honey badger, then flutters from tree to tree leading the badger straight to a hidden hive!",
+      "The badger cracks open the hive for sweet honey, and the bird happily feasts on the leftover beeswax!"
+    ],
+    quiz: [
+      {
+        question: "Why does the honeyguide bird lead the honey badger to beehives?",
+        options: ["To play a prank", "Because the badger opens the hive so the bird can eat the beeswax", "To hide from hawks", "To steal the badger's fur"],
+        correctIndex: 1,
+        explanation: "Each animal gets what it wants through natural teamwork."
+      }
+    ]
+  },
+  {
+    id: "sound-string-telephone",
+    title: "Talking Through Two Paper Cups",
+    category: "Science & Space",
+    origin: "Sound Wave Science",
+    readingTime: "4 min read",
+    coverBg: "linear-gradient(135deg, #6366f1 0%, #3730a3 100%)",
+    emoji: "🥤🧵",
+    badge: "Sound Vibrations",
+    pages: [
+      "Using two paper cups and twenty feet of tightly stretched cotton string, Maya and Leo built a backyard telephone between the porch and the oak tree.",
+      "When Maya whispered into her cup with the string pulled tight, Leo heard her voice clearly inside his cup!",
+      "When the string went loose and droopy, the sound stopped—because sound travels as invisible vibrations moving right along the tight string!"
+    ],
+    quiz: [
+      {
+        question: "Why must the string be pulled tight for a cup telephone to work?",
+        options: ["So it doesn't touch the grass", "So sound vibrations can travel along the string from one cup to the other", "To make the cups heavier", "Because wind blows loose string"],
+        correctIndex: 1,
+        explanation: "Tight string carries sound vibrations cleanly between the two cups."
+      }
+    ]
+  },
+  {
+    id: "painting-that-winked",
+    title: "The Portrait with Moving Eyes",
+    category: "Magical & Mystery",
+    origin: "Museum Mystery",
+    readingTime: "5 min read",
+    coverBg: "linear-gradient(135deg, #7c3aed 0%, #4c1d95 100%)",
+    emoji: "🖼️👀",
+    badge: "Optical Illusion",
+    pages: [
+      "Walking through the town history museum, Sam gasped—no matter whether he stood on the left, center, or right side of the room, the painted sea captain's eyes seemed to follow him!",
+      "Sam's art teacher smiled and explained it wasn't magic: when an artist paints eyes looking straight forward at the viewer on a flat canvas, our brain interprets the flat perspective as following us everywhere we step!"
+    ],
+    quiz: [
+      {
+        question: "Why do straight-ahead painted eyes appear to follow you around a room?",
+        options: ["Tiny motors move them", "It is an optical illusion from how flat paintings keep the same angle", "Mirrors reflect your eyes", "The museum lights move"],
+        correctIndex: 1,
+        explanation: "A flat 2D painting keeps the eyes aimed straight out regardless of where you stand."
+      }
+    ]
+  },
+  {
+    id: "belling-the-fox-wolf-well",
+    title: "The Fox and the Goat in the Well",
+    category: "Folktales",
+    origin: "Aesop's Fables",
+    readingTime: "5 min read",
+    coverBg: "linear-gradient(135deg, #0891b2 0%, #164e63 100%)",
+    emoji: "🦊🐐",
+    badge: "Look Before Leaping",
+    pages: [
+      "A thirsty fox accidentally slipped into a deep stone well and couldn't climb back up the steep walls.",
+      "Soon, a passing goat peered down and asked, 'Is the water good?' The sly fox beamed, 'The sweetest water in the world! Jump right down!'",
+      "Without thinking, the goat leaped in—and the fox immediately hopped onto the goat's back, stepped onto his tall horns, and leaped right out of the well, calling back, 'Next time, look before you leap!'"
+    ],
+    quiz: [
+      {
+        question: "How did the fox escape from the deep well?",
+        options: ["He dug stairs in the dirt", "He climbed onto the goat's back and horns to jump out", "He floated up on a bucket", "A farmer pulled him out"],
+        correctIndex: 1,
+        explanation: "The fox tricked the goat into jumping in so he could use him as a step stool."
+      }
+    ]
+  },
+  {
+    id: "sloth-moss-garden",
+    title: "Sammy Sloth's Moving Rainforest",
+    category: "Animals & Nature",
+    origin: "Rainforest Wildlife",
+    readingTime: "4 min read",
+    coverBg: "linear-gradient(135deg, #15803d 0%, #14532d 100%)",
+    emoji: "🦥🌿",
+    badge: "Slow Life",
+    pages: [
+      "High in the treetops of the rainforest, three-toed sloths move so slowly that green algae actually grows right inside their thick fur!",
+      "Instead of being messy, that greenish coat gives sloths awesome camouflage among the leafy branches—and even hosts tiny moths that live safely in their fur!"
+    ],
+    quiz: [
+      {
+        question: "How does green algae growing in a sloth's fur help it survive?",
+        options: ["It keeps the sloth awake", "It provides green camouflage among tree leaves", "It makes the sloth swim faster", "It scares away rain"],
+        correctIndex: 1,
+        explanation: "Greenish fur helps sloths blend into the forest canopy."
+      }
+    ]
+  },
+  {
+    id: "astronaut-floating-water",
+    title: "Drinking Floating Water Balls in Space",
+    category: "Science & Space",
+    origin: "Space Station Life",
+    readingTime: "4 min read",
+    coverBg: "linear-gradient(135deg, #1e1b4b 0%, #312e81 100%)",
+    emoji: "🧑‍🚀💧",
+    badge: "Microgravity",
+    pages: [
+      "Aboard the International Space Station orbiting high above Earth, astronauts cannot pour water into open cups—because without strong gravity pulling it down, water floats right into the air!",
+      "Instead, water forms wiggly, shimmering spheres floating mid-air like crystal marbles, and astronauts catch them right out of the air with a straw!"
+    ],
+    quiz: [
+      {
+        question: "What shape does spilled water form inside a space station?",
+        options: ["Flat puddles on the ceiling", "Wiggly floating spheres", "Icicles", "Square cubes"],
+        correctIndex: 1,
+        explanation: "Surface tension pulls floating water into round balls in microgravity."
+      }
+    ]
+  },
+  {
+    id: "mirror-reversed-message",
+    title: "The Backward Note on the Fridge",
+    category: "Magical & Mystery",
+    origin: "Mirror Puzzle",
+    readingTime: "4 min read",
+    coverBg: "linear-gradient(135deg, #f43f5e 0%, #881337 100%)",
+    emoji: "🪞📝",
+    badge: "Mirror Code",
+    pages: [
+      "Taped to the kitchen fridge was a note written in strange backward letters that looked impossible to read at first glance.",
+      "Remembering how ambulances print 'AMBULANCE' backward on the front hood so drivers can read it in their rearview mirrors, Maya held the note up facing her bedroom mirror—and read clearly: *'PIZZA NIGHT TONIGHT!'*"
+    ],
+    quiz: [
+      {
+        question: "How did Maya decode the backward note?",
+        options: ["She held it upside down", "She held it up to a mirror", "She soaked it in water", "She shone a red light on it"],
+        correctIndex: 1,
+        explanation: "A mirror flips backward writing right-side around."
+      }
+    ]
+  },
+  {
+    id: "birbal-pot-of-wit",
+    title: "Birbal's Pot Full of Wit",
+    category: "Folktales",
+    origin: "Indian Wit Tale",
+    readingTime: "5 min read",
+    coverBg: "linear-gradient(135deg, #059669 0%, #064e3b 100%)",
+    emoji: "🏺🎃",
+    badge: "Clever Riddle",
+    pages: [
+      "A neighboring king sent a cheeky message to Emperor Akbar: 'Please send me one clay pot completely filled with pure wit!'",
+      "While everyone wondered how to pack wit into a jar, Birbal planted a tiny pumpkin baby inside a wide clay pot while it was still attached to its vine in the garden.",
+      "Weeks later, the pumpkin grew huge until it completely filled the inside of the pot! Birbal snipped the vine and sent the pot with a note: 'Remove the wit without breaking the pot!'—earning applause from both kings."
+    ],
+    quiz: [
+      {
+        question: "How did Birbal get a giant pumpkin inside a narrow-necked clay pot?",
+        options: ["He glued broken pot pieces around it", "He placed a baby pumpkin inside the pot while it was still growing on the vine", "He shrank the pumpkin", "He carved the pumpkin into slices"],
+        correctIndex: 1,
+        explanation: "Letting the pumpkin grow inside the pot filled it completely without breaking it."
+      }
+    ]
+  }
+];
