@@ -2,10 +2,10 @@ const BOOKS_DATA = [
   {
     id: "monkey-crocodile",
     title: "The Monkey and the Crocodile",
+    category: "Folktales",
     origin: "Panchatantra Tale",
     readingTime: "4 min read",
     coverBg: "linear-gradient(135deg, #10b981 0%, #047857 100%)",
-    accentColor: "#047857",
     emoji: "🐒🐊",
     badge: "Clever Thinking",
     pages: [
@@ -66,10 +66,10 @@ const BOOKS_DATA = [
   {
     id: "lion-and-mouse",
     title: "The Lion and the Mouse",
+    category: "Animals & Nature",
     origin: "Aesop's Fables",
     readingTime: "3 min read",
     coverBg: "linear-gradient(135deg, #f59e0b 0%, #b45309 100%)",
-    accentColor: "#b45309",
     emoji: "🦁🐭",
     badge: "Kindness",
     pages: [
@@ -117,10 +117,10 @@ const BOOKS_DATA = [
   {
     id: "tortoise-and-hare",
     title: "The Tortoise and the Hare",
+    category: "Animals & Nature",
     origin: "Aesop's Fables",
     readingTime: "3 min read",
     coverBg: "linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)",
-    accentColor: "#1d4ed8",
     emoji: "🐢🐇",
     badge: "Perseverance",
     pages: [
@@ -167,10 +167,10 @@ const BOOKS_DATA = [
   {
     id: "clever-rabbit-lion",
     title: "The Clever Rabbit and the Lion",
+    category: "Folktales",
     origin: "Panchatantra Tale",
     readingTime: "4 min read",
     coverBg: "linear-gradient(135deg, #8b5cf6 0%, #5b21b6 100%)",
-    accentColor: "#5b21b6",
     emoji: "🐇👑",
     badge: "Outsmarting Bullies",
     pages: [
@@ -218,6 +218,327 @@ const BOOKS_DATA = [
         options: ["Wells are very deep", "Brains and cleverness can defeat brute strength", "Rabbits are faster than lions", "Lions love swimming"],
         correctIndex: 1,
         explanation: "Even though the rabbit was small, his smart plan defeated a much bigger bully."
+      }
+    ]
+  },
+  {
+    id: "missing-treehouse-key",
+    title: "The Mystery of the Missing Key",
+    category: "Magical & Mystery",
+    origin: "Original Detective Story",
+    readingTime: "5 min read",
+    coverBg: "linear-gradient(135deg, #ec4899 0%, #9d174d 100%)",
+    emoji: "🗝️🔍",
+    badge: "Detective Clue",
+    pages: [
+      "Maya and her little brother Leo had a secret rule: nobody—not even their clumsy golden retriever, Biscuit—was allowed inside the Treehouse Clubhouse without the shiny brass key.",
+      "On Saturday morning, Maya clipped the brass key onto her yellow pocket. Ten minutes later, she reached into her pocket and gasped. Empty! The key had vanished!",
+      "'Don't panic!' said Leo, putting on his magnifying glass like a detective hat. 'Let's trace our steps backward from the porch.'",
+      "First, they checked the garden hose where Maya had watered the tomatoes. No key—just muddy footprints and three bright red cherry tomatoes sitting on a step.",
+      "Next, they checked the picnic blanket under the oak tree. Leo had been building a block tower there. 'Look!' whispered Leo. 'One wooden block is knocked over, and there's a streak of peanut butter on the grass!'",
+      "Suddenly, they heard a soft *clink-clink* coming from inside Biscuit's doghouse. Maya peeked inside. Biscuit was lying on his belly with a peanut-butter-covered sandwich crust—and right between his front paws lay the shiny brass key!",
+      "'Aha!' laughed Maya. 'Biscuit smelled peanut butter on my fingers when I put the key in my pocket, so he followed us and brought his prize to his doghouse!' With the key back in hand, the detectives unlocked the treehouse door for a great afternoon."
+    ],
+    quiz: [
+      {
+        question: "Where did Maya first put the brass key on Saturday morning?",
+        options: ["Inside her shoe", "In her yellow pocket", "On the kitchen table", "Under a flowerpot"],
+        correctIndex: 1,
+        explanation: "Maya put the brass key in her yellow pocket before going outside."
+      },
+      {
+        question: "What did Maya and Leo find by the garden hose?",
+        options: ["The brass key", "A lost toy car", "Muddy footprints and three red cherry tomatoes", "Biscuit's collar"],
+        correctIndex: 2,
+        explanation: "There was no key by the hose, only muddy footprints and three red cherry tomatoes."
+      },
+      {
+        question: "What clue did Leo spot near the oak tree?",
+        options: ["A knocked-over wooden block and a streak of peanut butter", "A blue bird's feather", "A puddle of water", "A torn map"],
+        correctIndex: 0,
+        explanation: "Leo noticed a knocked-over block and a peanut butter streak near the picnic blanket."
+      },
+      {
+        question: "Where was the key hiding the whole time?",
+        options: ["Up in the treehouse", "Buried under the sandbox", "Between Biscuit's paws inside his doghouse", "Inside Maya's backpack"],
+        correctIndex: 2,
+        explanation: "They heard a clink-clink and found Biscuit with the key between his front paws."
+      },
+      {
+        question: "Why had Biscuit taken the key?",
+        options: ["He wanted to lock the door", "He smelled peanut butter near Maya's pocket", "Leo told him to hide it", "He thought it was a bone"],
+        correctIndex: 1,
+        explanation: "Peanut butter scent drew Biscuit's attention to Maya's pocket."
+      },
+      {
+        question: "How did Maya and Leo solve the mystery?",
+        options: ["By guessing randomly", "By tracing their steps backward and looking for clues", "By asking a neighbor", "By climbing through the window"],
+        correctIndex: 1,
+        explanation: "They retraced where they went and noticed small clues along the way."
+      }
+    ]
+  },
+  {
+    id: "cloud-baker-sky",
+    title: "Barnaby the Cloud Baker",
+    category: "Magical & Mystery",
+    origin: "Original Sky Tale",
+    readingTime: "5 min read",
+    coverBg: "linear-gradient(135deg, #06b6d4 0%, #0e7490 100%)",
+    emoji: "☁️🧁",
+    badge: "Silly Magic",
+    pages: [
+      "High above the sleepy hills lived Barnaby, a cheerful baker who didn't bake bread or cookies—he baked clouds! With a giant whisk, warm sunshine, and a puff of cool breeze, Barnaby shaped clouds for the whole wide world.",
+      "Fluffy cumulus puffs were his favorite. They looked like sheep, castles, and ice cream cones, and they gave gentle shade to hikers and picnics below.",
+      "One Tuesday morning, Barnaby was in a hurry to finish before breakfast. Instead of adding one pinch of cool wind to make clouds float nicely, he accidentally tipped in the whole jar of Giggle Sugar!",
+      "Uh-oh! The clouds turned bright bubblegum pink and began bouncing like rubber balls across the sky. A giant pink cloud bounced past an airplane and waved with a puffy cloud-arm!",
+      "Down below, kids on the playground looked up and burst out laughing as a cloud shaped like a winking puppy did somersaults over the swings.",
+      "Barnaby knew he had to fix the sky before afternoon rain clouds arrived. He stirred in two scoops of Calm Lemon Mist and a gentle swirl of evening breeze.",
+      "Slowly, the bouncy pink clouds settled into soft, snowy white puffs drifting peacefully across the blue sky. Barnaby wiped his forehead and smiled—next time, he would measure the Giggle Sugar with a teaspoon!"
+    ],
+    quiz: [
+      {
+        question: "What did Barnaby bake high above the hills?",
+        options: ["Giant pizzas", "Clouds", "Apple pies", "Balloons"],
+        correctIndex: 1,
+        explanation: "Barnaby was a cloud baker who shaped clouds in the sky."
+      },
+      {
+        question: "Which kind of clouds were Barnaby's favorite?",
+        options: ["Stormy gray clouds", "Fluffy cumulus puffs", "Tiny fog strips", "Rainy dark clouds"],
+        correctIndex: 1,
+        explanation: "He loved fluffy cumulus puffs that looked like sheep, castles, and ice cream cones."
+      },
+      {
+        question: "What mistake did Barnaby make on Tuesday morning?",
+        options: ["He forgot to turn on the oven", "He tipped in a whole jar of Giggle Sugar by mistake", "He dropped his whisk into the ocean", "He fell asleep for three hours"],
+        correctIndex: 1,
+        explanation: "He accidentally poured a whole jar of Giggle Sugar into his cloud mix."
+      },
+      {
+        question: "What happened to the clouds after the mix-up?",
+        options: ["They turned purple and rained grape juice", "They turned pink and bounced like rubber balls", "They disappeared completely", "They turned into snow"],
+        correctIndex: 1,
+        explanation: "The clouds turned pink and bounced across the sky, even doing somersaults."
+      },
+      {
+        question: "How did Barnaby calm the clouds back down?",
+        options: ["By blowing them away with a fan", "By adding Calm Lemon Mist and a gentle breeze", "By painting over them", "By waiting until winter"],
+        correctIndex: 1,
+        explanation: "He mixed in Calm Lemon Mist and a gentle breeze to settle them."
+      },
+      {
+        question: "What lesson did Barnaby learn at the end?",
+        options: ["Never bake on Tuesdays", "Measure carefully instead of rushing", "Clouds don't like sunshine", "Always bake at night"],
+        correctIndex: 1,
+        explanation: "Rushing caused the spill, so he decided to measure carefully next time."
+      }
+    ]
+  },
+  {
+    id: "pip-coral-reef-quest",
+    title: "Pip and the Glowing Pearl",
+    category: "Animals & Nature",
+    origin: "Ocean Adventure",
+    readingTime: "5 min read",
+    coverBg: "linear-gradient(135deg, #0ea5e9 0%, #1e3a8a 100%)",
+    emoji: "🐠🦪",
+    badge: "Ocean Quest",
+    pages: [
+      "Pip was a curious little clownfish living in a bright coral reef. Every morning, he darted in and out of swaying sea anemones and raced bubbles to the surface.",
+      "One day, an older sea turtle named Ollie told Pip about the Whispering Pearl—a rare sea-glass pearl hidden inside a giant clam shell near Sunken Ship Cove.",
+      "Pip decided to visit the cove, even though the current there was strong. Instead of swimming straight against the rushing water, Pip remembered Ollie's advice: ride the eddies behind big rocks and rest where the water is calm.",
+      "Zig-zagging from rock to rock, Pip made it safely to Sunken Ship Cove. Sunlight beamed through the water like spotlights, lighting up colorful sponges and starfish.",
+      "There, resting on a bed of golden sand, was a giant clam shell cracked slightly open. Inside glowed a soft, silvery-blue pearl that hummed like a gentle ocean song.",
+      "Pip didn't try to push the heavy shell open. Instead, he tickled the edge with a tiny feather of kelp. The clam opened wide, and the pearl sent out a warm glow that chased away the shadows in the cove.",
+      "Pip admired the glowing pearl, wished the clam a peaceful day, and swam back home to tell Ollie all about the adventure—knowing that smart moves beat pushing against strong currents every time."
+    ],
+    quiz: [
+      {
+        question: "What kind of sea creature was Pip?",
+        options: ["A giant whale", "A little clownfish", "A purple octopus", "A fast dolphin"],
+        correctIndex: 1,
+        explanation: "Pip was a curious little clownfish in a coral reef."
+      },
+      {
+        question: "Who told Pip about the Whispering Pearl?",
+        options: ["A crab", "Ollie the older sea turtle", "A jellyfish", "A seahorse"],
+        correctIndex: 1,
+        explanation: "Ollie the sea turtle told Pip about the pearl in Sunken Ship Cove."
+      },
+      {
+        question: "How did Pip handle the strong water current?",
+        options: ["He swam as hard as he could in a straight line", "He rested behind big rocks and rode calm eddies", "He walked on the ocean floor", "He waited for a boat"],
+        correctIndex: 1,
+        explanation: "Pip used big rocks for shelter and moved smartly instead of fighting the full current."
+      },
+      {
+        question: "What did the pearl look like inside the clam?",
+        options: ["Bright red and square", "Soft silvery-blue and glowing", "Tiny and black", "Covered in ice"],
+        correctIndex: 1,
+        explanation: "The pearl glowed with a soft, silvery-blue light."
+      },
+      {
+        question: "Did Pip take the pearl home with him?",
+        options: ["Yes, he hid it in his cave", "No, he left it in the cove after visiting", "He gave it to a shark", "He dropped it in the sand"],
+        correctIndex: 1,
+        explanation: "Pip admired it, wished the clam well, and swam back to share the story."
+      },
+      {
+        question: "What is a smart takeaway from Pip's trip?",
+        options: ["Work with the flow and use smart paths instead of forcing your way", "Never leave your home reef", "Clams can't open", "Ocean water is always still"],
+        correctIndex: 0,
+        explanation: "Using rocks and calm spots helped Pip reach the cove safely."
+      }
+    ]
+  },
+  {
+    id: "birbal-counting-crows",
+    title: "How Many Crows in the City?",
+    category: "Folktales",
+    origin: "Indian Wit Tale",
+    readingTime: "4 min read",
+    coverBg: "linear-gradient(135deg, #f97316 0%, #9a3412 100%)",
+    emoji: "🐦🧠",
+    badge: "Quick Wit",
+    pages: [
+      "In a bustling royal court, the emperor loved asking clever riddles to test his advisors. One bright morning, while looking out the palace window at the trees and rooftops, the emperor smiled.",
+      "'Tell me, Birbal,' asked the emperor, 'exact to the single bird, how many crows live in our entire city today?'",
+      "The other courtiers gasped and whispered to each other. Nobody could count every flying, hopping, or resting crow in a huge city in a single moment!",
+      "Birbal paused for just a moment, counted on his fingers, and answered confidently: 'Your Majesty, there are exactly 14,728 crows in the city today.'",
+      "The emperor raised an eyebrow and challenged him. 'Are you sure? What if there are more—or fewer?'",
+      "'If you count them and find MORE crows,' Birbal replied smoothly, 'then some crows from nearby towns have come to visit their relatives in our city! If you find FEWER, then some of our crows have flown out to visit relatives in other towns!'",
+      "The emperor burst out laughing and clapped his hands. Birbal hadn't guessed a random number for nothing—he gave a clever answer that made sense no matter what anyone checked!"
+    ],
+    quiz: [
+      {
+        question: "What question did the emperor ask Birbal?",
+        options: ["How many horses are in the stable?", "How many crows live in the entire city today?", "What time is lunch?", "How tall is the tallest tree?"],
+        correctIndex: 1,
+        explanation: "The emperor asked for the exact number of crows in the city."
+      },
+      {
+        question: "Why couldn't the other courtiers answer easily?",
+        options: ["They didn't like birds", "Crows move around and fly across a big city all the time", "It was night time", "There were no crows around"],
+        correctIndex: 1,
+        explanation: "Counting every moving crow across a whole city at once isn't possible."
+      },
+      {
+        question: "What number did Birbal give?",
+        options: ["100", "14,728", "50,000", "999"],
+        correctIndex: 1,
+        explanation: "Birbal said there were 14,728 crows."
+      },
+      {
+        question: "What did Birbal say if someone counted MORE crows?",
+        options: ["The count was wrong", "Crows from nearby towns were visiting relatives", "The crows multiplied by magic", "The emperor misheard him"],
+        correctIndex: 1,
+        explanation: "Birbal explained that extra crows would be visiting from nearby towns."
+      },
+      {
+        question: "What did Birbal say if someone counted FEWER crows?",
+        options: ["The crows went to sleep", "Some city crows had flown out to visit other towns", "A giant net caught them", "They turned into sparrows"],
+        correctIndex: 1,
+        explanation: "Fewer crows would mean some had flown out to visit elsewhere."
+      },
+      {
+        question: "How did the emperor react to Birbal's answer?",
+        options: ["He got angry", "He laughed and clapped at Birbal's cleverness", "He ignored Birbal", "He sent Birbal away"],
+        correctIndex: 1,
+        explanation: "The emperor laughed and admired Birbal's quick thinking."
+      }
+    ]
+  },
+  {
+    id: "clockwork-owl-library",
+    title: "Ollie's Midnight Book Club",
+    category: "Magical & Mystery",
+    origin: "Original Story",
+    readingTime: "5 min read",
+    coverBg: "linear-gradient(135deg, #6366f1 0%, #312e81 100%)",
+    emoji: "🦉📖",
+    badge: "Book Lover",
+    pages: [
+      "Inside the Cozy Corner Library sat a tiny brass-and-wood owl named Archimedes on top of the tallest bookshelf. Every night when the doors locked, he turned on a warm lantern.",
+      "Archimedes loved helping lost stories find their way home. Whenever a bookmark slipped out or a page got folded, the little owl hopped down to tidy up.",
+      "One evening, a shy new storybook arrived on the return cart. Its pages were blank except for a single sentence: *'I want to be an adventure, but I don't know what happens next.'*",
+      "Archimedes tilted his head and gathered a few nearby story characters—a brave squirrel, a curious compass, and a friendly dragon who breathed warm sparkles instead of fire.",
+      "Together, they helped the blank book fill its first chapters: crossing a Singing Bridge, solving a riddle from a Wise Badger, and finding a hidden garden of glowing lanterns.",
+      "By morning, the book was bursting with stories! When the library opened, a second-grade reader picked it off the shelf, smiled at the title, and carried it home to read."
+    ],
+    quiz: [
+      {
+        question: "What kind of owl was Archimedes?",
+        options: ["A snow owl", "A tiny brass-and-wood owl on a bookshelf", "A giant barn owl", "A baby screech owl"],
+        correctIndex: 1,
+        explanation: "Archimedes was a small brass-and-wood owl perched on a bookshelf."
+      },
+      {
+        question: "What was special about the new book on the return cart?",
+        options: ["It was written in secret code", "Most of its pages were blank and waiting for a story", "It was made of metal", "It could fly by itself"],
+        correctIndex: 1,
+        explanation: "The book had mostly blank pages and wanted an adventure."
+      },
+      {
+        question: "What was special about the dragon who helped?",
+        options: ["He breathed warm sparkles instead of fire", "He had tiny wings", "He lived in a teacup", "He could only whisper"],
+        correctIndex: 0,
+        explanation: "The friendly dragon breathed warm sparkles rather than fire."
+      },
+      {
+        question: "Which places or things appeared in the new chapters?",
+        options: ["A Singing Bridge and a garden of glowing lanterns", "A spaceship and a volcano", "A pirate ship and a desert", "A roller coaster and a castle"],
+        correctIndex: 0,
+        explanation: "They created chapters with a Singing Bridge, a Wise Badger, and glowing lanterns."
+      },
+      {
+        question: "What happened the next morning when the library opened?",
+        options: ["The book was locked away", "A second-grade reader picked the book to take home", "Archimedes went to sleep for a month", "The pages turned blank again"],
+        correctIndex: 1,
+        explanation: "A young reader picked up the finished story and took it home."
+      }
+    ]
+  },
+  {
+    id: "gardener-who-waited",
+    title: "Taro's Patient Garden",
+    category: "Animals & Nature",
+    origin: "Original Nature Story",
+    readingTime: "4 min read",
+    coverBg: "linear-gradient(135deg, #22c55e 0%, #15803d 100%)",
+    emoji: "🌱🌻",
+    badge: "Patience & Growth",
+    pages: [
+      "In early spring, Taro planted six tiny seeds in a sunny patch of soil. He watered them gently, pulled out weeds, and checked the dirt every single morning.",
+      "By day five, nothing poked through the soil. 'Maybe I planted them upside down!' Taro wondered.",
+      "His grandfather smiled and knelt beside him. 'Seeds do their most important work underground first—growing strong roots to drink water and hold tight in the soil.'",
+      "Taro kept caring for the patch day after day. On day nine, two tiny green sprouts popped up! Soon, tall stems grew, bright yellow sunflowers opened their faces to the sun, and crisp sugar snap peas climbed the trellis.",
+      "When Taro picked a bowl of sweet peas and a big sunflower for the table, he realized something wonderful: good things take time, care, and patience."
+    ],
+    quiz: [
+      {
+        question: "How many seeds did Taro plant in early spring?",
+        options: ["Two seeds", "Six tiny seeds", "Twenty seeds", "One giant seed"],
+        correctIndex: 1,
+        explanation: "Taro planted six tiny seeds in a sunny patch of soil."
+      },
+      {
+        question: "What was happening underground before sprouts showed up?",
+        options: ["The seeds were sleeping forever", "The seeds were growing strong roots", "Worms were eating them all", "The soil was turning into sand"],
+        correctIndex: 1,
+        explanation: "Taro's grandfather explained that seeds grow strong roots underground first."
+      },
+      {
+        question: "What grew in Taro's garden once the plants matured?",
+        options: ["Pineapples and coconuts", "Sunflowers and sugar snap peas", "Pumpkins and corn only", "Cactuses and roses"],
+        correctIndex: 1,
+        explanation: "Bright yellow sunflowers and sugar snap peas grew in the garden."
+      },
+      {
+        question: "What lesson does Taro's garden teach?",
+        options: ["Plants grow overnight if you yell at them", "Good things take time, care, and patience", "Weeds are better than flowers", "Never water seeds in spring"],
+        correctIndex: 1,
+        explanation: "Taro learned that patience and steady care bring great results."
       }
     ]
   }
