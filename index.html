@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Story Quest — Grade 2 Reading Club</title>
+  <style>
+    :root {
+      --bg: #fdf8f2;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --gold: #f59e0b;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: #ffffff;
+      border-bottom: 2px solid #f1e8dc;
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .brand-icon { font-size: 32px; }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.4rem;
+      color: #1e1b4b;
+    }
+    .brand p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pill.books-pill {
+      background: #e0e7ff;
+      color: #3730a3;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 28px auto;
+      padding: 0 20px 60px;
+    }
+
+    /* Bookshelf View */
+    .shelf-intro {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .shelf-intro h2 {
+      font-size: 1.8rem;
+      margin: 0 0 6px;
+      color: #1e1b4b;
+    }
+    .shelf-intro p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    .book-card {
+      background: var(--card);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      border: 2px solid transparent;
+    }
+    .book-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 30px -8px rgba(15, 23, 42, 0.14);
+      border-color: #c7d2fe;
+    }
+
+    .book-cover {
+      height: 190px;
+      padding: 20px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      box-shadow: inset 10px 0 18px rgba(0,0,0,0.16);
+    }
+    .cover-badge {
+      align-self: flex-start;
+      background: rgba(255,255,255,0.22);
+      backdrop-filter: blur(4px);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .cover-emoji {
+      font-size: 54px;
+      text-align: center;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+    }
+    .cover-origin {
+      font-size: 0.8rem;
+      opacity: 0.9;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .book-info {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .book-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin: 0 0 8px;
+      color: #0f172a;
+    }
+    .book-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+    .star-status {
+      font-weight: 700;
+      color: #d97706;
+    }
+
+    /* Reader View */
+    .hidden { display: none !important; }
+
+    .reader-box {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      gap: 12px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #334155;
+    }
+    .btn-secondary:hover { background: #e2e8f0; }
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+    .btn-success:hover { background: #15803d; }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.3s ease;
+    }
+
+    .story-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .story-header .big-emoji { font-size: 48px; }
+    .story-header h2 {
+      margin: 8px 0 4px;
+      font-size: 1.75rem;
+      color: #1e1b4b;
+    }
+    .page-indicator {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: #eef2ff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .story-page-text {
+      font-size: 1.35rem;
+      line-height: 1.85;
+      color: #1e293b;
+      background: #fffcf7;
+      border: 2px solid #f5ebe0;
+      border-radius: 16px;
+      padding: 28px;
+      margin: 20px 0 28px;
+      min-height: 210px;
+      display: flex;
+      align-items: center;
+    }
+
+    .reader-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Quiz View */
+    .quiz-question {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin: 16px 0 20px;
+      color: #0f172a;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      text-align: left;
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 16px 18px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #1e293b;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #eef2ff;
+    }
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #14532d;
+    }
+    .option-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    .feedback-box {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      font-size: 1.05rem;
+    }
+    .feedback-box.good {
+      background: var(--success-bg);
+      color: #14532d;
+      border: 1px solid #86efac;
+    }
+    .feedback-box.try {
+      background: #fef3c7;
+      color: #78350f;
+      border: 1px solid #fcd34d;
+    }
+
+    /* Score Summary */
+    .score-card {
+      text-align: center;
+      padding: 20px 10px;
+    }
+    .score-stars {
+      font-size: 56px;
+      margin: 10px 0;
+    }
+    .score-big {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin: 6px 0;
+    }
+    .score-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 26px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 600px) {
+      .reader-box { padding: 20px; }
+      .story-page-text { font-size: 1.18rem; padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand" onclick="showShelf()">
+      <span class="brand-icon">📚</span>
+      <div>
+        <h1>Story Quest</h1>
+        <p>Read a story, earn stars!</p>
+      </div>
+    </div>
+    <div class="stats-bar">
+      <div class="pill books-pill" id="booksCompletedPill">📖 0 / 0 Books</div>
+      <div class="pill" id="totalStarsPill">⭐ 0 Stars</div>
+    </div>
+  </header>
+
+  <main>
+    <!-- BOOKSHELF VIEW -->
+    <section id="shelfView">
+      <div class="shelf-intro">
+        <h2>Pick a Book to Read</h2>
+        <p>Finish the story to unlock the quiz and earn up to 3 stars!</p>
+      </div>
+      <div class="book-grid" id="bookGrid"></div>
+    </section>
+
+    <!-- READER VIEW -->
+    <section id="readerView" class="hidden">
+      <div class="reader-box">
+        <div class="top-nav">
+          <button class="btn btn-secondary" onclick="showShelf()">← Back to Bookshelf</button>
+          <span class="page-indicator" id="pageIndicator">Page 1 of 8</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="readerProgress"></div>
+        </div>
+        <div class="story-header">
+          <div class="big-emoji" id="readerEmoji"></div>
+          <h2 id="readerTitle"></h2>
+        </div>
+        <div class="story-page-text" id="storyPageText"></div>
+        <div class="reader-controls">
+          <button class="btn btn-secondary" id="prevPageBtn" onclick="changePage(-1)">← Previous</button>
+          <button class="btn btn-primary" id="nextPageBtn" onclick="changePage(1)">Next Page →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ VIEW -->
+    <section id="quizView" class="hidden">
+      <div class="reader-box">
+        <div class="top-nav">
+          <button class="btn btn-secondary" onclick="openBook(currentBook.id)">← Re-read Story</button>
+          <span class="page-indicator" id="quizIndicator">Question 1 of 7</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="quizProgress"></div>
+        </div>
+
+        <div id="quizQuestionContainer">
+          <div class="quiz-question" id="quizQuestionText"></div>
+          <div class="options-list" id="quizOptions"></div>
+          <div id="quizFeedback" class="feedback-box hidden"></div>
+          <div style="margin-top: 22px; text-align: right;">
+            <button class="btn btn-primary hidden" id="nextQuestionBtn" onclick="nextQuestion()">Next Question →</button>
+          </div>
+        </div>
+
+        <div id="quizSummaryContainer" class="score-card hidden">
+          <div class="score-stars" id="summaryStars">⭐⭐⭐</div>
+          <h2 id="summaryHeadline">Super Reader!</h2>
+          <div class="score-big" id="summaryScoreText">7 / 7 Correct</div>
+          <p id="summaryMessage" style="color: var(--muted); max-width: 460px; margin: 10px auto;"></p>
+          <div class="score-actions">
+            <button class="btn btn-secondary" onclick="startQuiz()">🔄 Try Quiz Again</button>
+            <button class="btn btn-primary" onclick="showShelf()">📚 Pick Another Book</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="books.js"></script>
+  <script>
+    const STORAGE_KEY = "story_quest_progress_v1";
+    let progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    let currentBook = null;
+    let currentPage = 0;
+    let currentQIndex = 0;
+    let quizScore = 0;
+    let answeredCurrent = false;
+
+    function saveProgress() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      updateHeaderStats();
+    }
+
+    function updateHeaderStats() {
+      let totalStars = 0;
+      let completedCount = 0;
+      BOOKS_DATA.forEach(book => {
+        const record = progress[book.id];
+        if (record && record.stars > 0) {
+          totalStars += record.stars;
+          completedCount++;
+        }
+      });
+      document.getElementById("totalStarsPill").textContent = `⭐ ${totalStars} Stars`;
+      document.getElementById("booksCompletedPill").textContent = `📖 ${completedCount} / ${BOOKS_DATA.length} Books`;
+    }
+
+    function showShelf() {
+      document.getElementById("shelfView").classList.remove("hidden");
+      document.getElementById("readerView").classList.add("hidden");
+      document.getElementById("quizView").classList.add("hidden");
+      renderShelf();
+      updateHeaderStats();
+    }
+
+    function renderShelf() {
+      const grid = document.getElementById("bookGrid");
+      grid.innerHTML = "";
+      BOOKS_DATA.forEach(book => {
+        const record = progress[book.id];
+        const starsEarned = record ? record.stars : 0;
+        const starText = starsEarned > 0
+          ? "⭐".repeat(starsEarned) + ` (${record.bestScore}/${book.quiz.length})`
+          : "New Story ✨";
+
+        const card = document.createElement("div");
+        card.className = "book-card";
+        card.onclick = () => openBook(book.id);
+        card.innerHTML = `
+          <div class="book-cover" style="background: ${book.coverBg};">
+            <span class="cover-badge">${book.badge}</span>
+            <div class="cover-emoji">${book.emoji}</div>
+            <div class="cover-origin">${book.origin}</div>
+          </div>
+          <div class="book-info">
+            <h3 class="book-title">${book.title}</h3>
+            <div class="book-meta">
+              <span>⏱️ ${book.readingTime}</span>
+              <span class="star-status">${starText}</span>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openBook(bookId) {
+      currentBook = BOOKS_DATA.find(b => b.id === bookId);
+      currentPage = 0;
+      document.getElementById("shelfView").classList.add("hidden");
+      document.getElementById("quizView").classList.add("hidden");
+      document.getElementById("readerView").classList.remove("hidden");
+      document.getElementById("readerEmoji").textContent = currentBook.emoji;
+      document.getElementById("readerTitle").textContent = currentBook.title;
+      renderPage();
+    }
+
+    function renderPage() {
+      const totalPages = currentBook.pages.length;
+      document.getElementById("pageIndicator").textContent = `Page ${currentPage + 1} of ${totalPages}`;
+      document.getElementById("readerProgress").style.width = `${((currentPage + 1) / totalPages) * 100}%`;
+      document.getElementById("storyPageText").textContent = currentBook.pages[currentPage];
+
+      document.getElementById("prevPageBtn").disabled = currentPage === 0;
+      const nextBtn = document.getElementById("nextPageBtn");
+      if (currentPage === totalPages - 1) {
+        nextBtn.textContent = "Take the Quiz! 🎯";
+        nextBtn.className = "btn btn-success";
+      } else {
+        nextBtn.textContent = "Next Page →";
+        nextBtn.className = "btn btn-primary";
+      }
+    }
+
+    function changePage(delta) {
+      const totalPages = currentBook.pages.length;
+      if (delta === 1 && currentPage === totalPages - 1) {
+        startQuiz();
+        return;
+      }
+      currentPage = Math.max(0, Math.min(totalPages - 1, currentPage + delta));
+      renderPage();
+    }
+
+    function startQuiz() {
+      currentQIndex = 0;
+      quizScore = 0;
+      document.getElementById("readerView").classList.add("hidden");
+      document.getElementById("quizView").classList.remove("hidden");
+      document.getElementById("quizQuestionContainer").classList.remove("hidden");
+      document.getElementById("quizSummaryContainer").classList.add("hidden");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      answeredCurrent = false;
+      const totalQ = currentBook.quiz.length;
+      const q = currentBook.quiz[currentQIndex];
+      document.getElementById("quizIndicator").textContent = `Question ${currentQIndex + 1} of ${totalQ}`;
+      document.getElementById("quizProgress").style.width = `${((currentQIndex) / totalQ) * 100}%`;
+      document.getElementById("quizQuestionText").textContent = q.question;
+
+      const feedback = document.getElementById("quizFeedback");
+      feedback.classList.add("hidden");
+      document.getElementById("nextQuestionBtn").classList.add("hidden");
+
+      const optionsDiv = document.getElementById("quizOptions");
+      optionsDiv.innerHTML = "";
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = opt;
+        btn.onclick = () => selectAnswer(idx);
+        optionsDiv.appendChild(btn);
+      });
+    }
+
+    function selectAnswer(selectedIndex) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+
+      const q = currentBook.quiz[currentQIndex];
+      const buttons = document.querySelectorAll(".option-btn");
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.correctIndex) btn.classList.add("correct");
+        if (idx === selectedIndex && idx !== q.correctIndex) btn.classList.add("wrong");
+      });
+
+      const feedback = document.getElementById("quizFeedback");
+      feedback.classList.remove("hidden");
+
+      if (selectedIndex === q.correctIndex) {
+        quizScore++;
+        feedback.className = "feedback-box good";
+        feedback.innerHTML = `<strong>Awesome job! 🎉</strong> ${q.explanation}`;
+      } else {
+        feedback.className = "feedback-box try";
+        feedback.innerHTML = `<strong>Good try! 💡</strong> ${q.explanation}`;
+      }
+
+      const nextBtn = document.getElementById("nextQuestionBtn");
+      nextBtn.classList.remove("hidden");
+      nextBtn.textContent = currentQIndex === currentBook.quiz.length - 1 ? "See My Score! 🏆" : "Next Question →";
+    }
+
+    function nextQuestion() {
+      currentQIndex++;
+      if (currentQIndex < currentBook.quiz.length) {
+        renderQuestion();
+      } else {
+        showQuizSummary();
+      }
+    }
+
+    function showQuizSummary() {
+      const totalQ = currentBook.quiz.length;
+      document.getElementById("quizProgress").style.width = "100%";
+      document.getElementById("quizQuestionContainer").classList.add("hidden");
+      document.getElementById("quizSummaryContainer").classList.remove("hidden");
+
+      const pct = quizScore / totalQ;
+      let stars = 1;
+      let headline = "Nice Effort! Keep Reading!";
+      let msg = "You finished the story! Want to re-read any pages and try for 3 stars?";
+
+      if (pct >= 0.85) {
+        stars = 3;
+        headline = "Superstar Reader! 🌟";
+        msg = "You remembered almost every single detail from the story!";
+      } else if (pct >= 0.6) {
+        stars = 2;
+        headline = "Great Job! 👏";
+        msg = "You understood the story really well! Try again anytime if you want all 3 stars.";
+      }
+
+      document.getElementById("summaryStars").textContent = "⭐".repeat(stars);
+      document.getElementById("summaryHeadline").textContent = headline;
+      document.getElementById("summaryScoreText").textContent = `${quizScore} / ${totalQ} Correct`;
+      document.getElementById("summaryMessage").textContent = msg;
+
+      const prev = progress[currentBook.id] || { stars: 0, bestScore: 0 };
+      progress[currentBook.id] = {
+        stars: Math.max(prev.stars, stars),
+        bestScore: Math.max(prev.bestScore, quizScore)
+      };
+      saveProgress();
+    }
+
+    // Initialize app
+    showShelf();
+  </script>
+</body>
+</html>
