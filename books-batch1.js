@@ -1,4 +1,4 @@
-const BOOKS_DATA = [
+const BATCH_1 = [
   {
     id: "monkey-crocodile",
     title: "The Monkey and the Crocodile",
