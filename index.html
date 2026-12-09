@@ -31,7 +31,7 @@
     header {
       background: #ffffff;
       border-bottom: 2px solid #f1e8dc;
-      padding: 16px 24px;
+      padding: 14px 24px;
       position: sticky;
       top: 0;
       z-index: 10;
@@ -55,22 +55,30 @@
     .stats-bar {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
     .pill {
       background: #fef3c7;
       color: #92400e;
       font-weight: 700;
-      padding: 6px 14px;
+      padding: 6px 13px;
       border-radius: 999px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       display: flex;
       align-items: center;
       gap: 6px;
     }
     .pill.books-pill { background: #e0e7ff; color: #3730a3; }
     .pill.streak-pill { background: #ffedd5; color: #9a3412; }
+    .pill.profile-pill {
+      background: #f3e8ff;
+      color: #6b21a8;
+      border: 2px solid #d8b4fe;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+    .pill.profile-pill:hover { transform: scale(1.03); }
 
     main {
       max-width: 1020px;
@@ -78,10 +86,7 @@
       padding: 0 20px 60px;
     }
 
-    .shelf-intro {
-      text-align: center;
-      margin-bottom: 20px;
-    }
+    .shelf-intro { text-align: center; margin-bottom: 20px; }
     .shelf-intro h2 { font-size: 1.8rem; margin: 0 0 6px; color: #1e1b4b; }
     .shelf-intro p { margin: 0; color: var(--muted); font-size: 1.05rem; }
 
@@ -100,10 +105,7 @@
       font-size: 1rem;
       background: #ffffff;
     }
-    .search-input:focus {
-      outline: none;
-      border-color: var(--primary);
-    }
+    .search-input:focus { outline: none; border-color: var(--primary); }
 
     .toolbar {
       display: flex;
@@ -114,11 +116,7 @@
       margin-bottom: 22px;
     }
 
-    .filters {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
     .filter-btn {
       border: 2px solid #e2e8f0;
       background: #ffffff;
@@ -197,12 +195,7 @@
       flex-direction: column;
       justify-content: space-between;
     }
-    .book-title {
-      font-size: 1.06rem;
-      font-weight: 800;
-      margin: 0 0 8px;
-      color: #0f172a;
-    }
+    .book-title { font-size: 1.06rem; font-weight: 800; margin: 0 0 8px; color: #0f172a; }
     .book-meta {
       display: flex;
       justify-content: space-between;
@@ -212,11 +205,7 @@
       margin-top: 8px;
       gap: 6px;
     }
-    .star-status {
-      font-weight: 700;
-      color: #d97706;
-      text-align: right;
-    }
+    .star-status { font-weight: 700; color: #d97706; text-align: right; }
 
     .pagination-bar {
       display: flex;
@@ -248,14 +237,14 @@
     .btn {
       border: none;
       border-radius: 12px;
-      padding: 11px 18px;
-      font-size: 0.96rem;
+      padding: 10px 16px;
+      font-size: 0.94rem;
       font-weight: 700;
       cursor: pointer;
       transition: background 0.15s ease, transform 0.1s ease;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
     .btn:active { transform: scale(0.98); }
     .btn-primary { background: var(--primary); color: #ffffff; }
@@ -274,11 +263,7 @@
       overflow: hidden;
       margin-bottom: 24px;
     }
-    .progress-fill {
-      height: 100%;
-      background: var(--primary);
-      transition: width 0.3s ease;
-    }
+    .progress-fill { height: 100%; background: var(--primary); transition: width 0.3s ease; }
 
     .story-header { text-align: center; margin-bottom: 20px; }
     .story-header .big-emoji { font-size: 48px; }
@@ -307,25 +292,9 @@
       align-items: center;
     }
 
-    .reader-controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .quiz-question {
-      font-size: 1.3rem;
-      font-weight: 800;
-      margin: 16px 0 20px;
-      color: #0f172a;
-    }
-
-    .options-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+    .reader-controls { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .quiz-question { font-size: 1.3rem; font-weight: 800; margin: 16px 0 20px; color: #0f172a; }
+    .options-list { display: flex; flex-direction: column; gap: 12px; }
 
     .option-btn {
       text-align: left;
@@ -339,52 +308,82 @@
       cursor: pointer;
       transition: all 0.15s ease;
     }
-    .option-btn:hover:not(:disabled) {
-      border-color: var(--primary);
-      background: #eef2ff;
-    }
-    .option-btn.correct {
-      background: var(--success-bg);
-      border-color: var(--success);
-      color: #14532d;
-    }
-    .option-btn.wrong {
-      background: var(--danger-bg);
-      border-color: var(--danger);
-      color: #7f1d1d;
-    }
+    .option-btn:hover:not(:disabled) { border-color: var(--primary); background: #eef2ff; }
+    .option-btn.correct { background: var(--success-bg); border-color: var(--success); color: #14532d; }
+    .option-btn.wrong { background: var(--danger-bg); border-color: var(--danger); color: #7f1d1d; }
 
-    .feedback-box {
-      margin-top: 20px;
-      padding: 16px 18px;
-      border-radius: 14px;
-      font-size: 1.05rem;
-    }
-    .feedback-box.good {
-      background: var(--success-bg);
-      color: #14532d;
-      border: 1px solid #86efac;
-    }
-    .feedback-box.try {
-      background: #fef3c7;
-      color: #78350f;
-      border: 1px solid #fcd34d;
-    }
+    .feedback-box { margin-top: 20px; padding: 16px 18px; border-radius: 14px; font-size: 1.05rem; }
+    .feedback-box.good { background: var(--success-bg); color: #14532d; border: 1px solid #86efac; }
+    .feedback-box.try { background: #fef3c7; color: #78350f; border: 1px solid #fcd34d; }
 
     .score-card { text-align: center; padding: 20px 10px; }
     .score-stars { font-size: 56px; margin: 10px 0; }
-    .score-big {
-      font-size: 2.2rem;
-      font-weight: 900;
-      color: var(--primary);
-      margin: 6px 0;
-    }
-    .score-actions {
+    .score-big { font-size: 2.2rem; font-weight: 900; color: var(--primary); margin: 6px 0; }
+    .score-actions { display: flex; justify-content: center; gap: 14px; margin-top: 26px; flex-wrap: wrap; }
+
+    /* Modal Styles for Profiles & Backup */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
       display: flex;
+      align-items: center;
       justify-content: center;
-      gap: 14px;
-      margin-top: 26px;
-      flex-wrap: wrap;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-card {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 26px;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .modal-header h3 { margin: 0; font-size: 1.35rem; color: #1e1b4b; }
+    .profile-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .profile-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .profile-item:hover { border-color: #c7d2fe; background: #f8fafc; }
+    .profile-item.active { border-color: var(--primary); background: #eef2ff; }
+    .avatar-picker { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .avatar-opt {
+      font-size: 1.5rem;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 2px solid #e2e8f0;
+      background: #ffffff;
+      cursor: pointer;
+    }
+    .avatar-opt.selected { border-color: var(--primary); background: #eef2ff; }
+    .backup-textarea {
+      width: 100%;
+      height: 90px;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px;
+      font-family: monospace;
+      font-size: 0.8rem;
+      margin: 10px 0;
     }
 
     @media (max-width: 600px) {
@@ -404,16 +403,18 @@
       </div>
     </div>
     <div class="stats-bar">
+      <button class="pill profile-pill" id="activeProfilePill" onclick="openProfileModal()">🦄 Reader 1 ▾</button>
       <div class="pill streak-pill" id="streakPill">🔥 0-Day Streak</div>
       <div class="pill books-pill" id="booksCompletedPill">📖 0 / 0 Books</div>
       <div class="pill" id="totalStarsPill">⭐ 0 Stars</div>
+      <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.85rem;" onclick="openBackupModal()">💾 Save/Load</button>
     </div>
   </header>
 
   <main>
     <section id="shelfView">
       <div class="shelf-intro">
-        <h2>Pick a Book to Read</h2>
+        <h2 id="welcomeHeading">Pick a Book to Read</h2>
         <p>Finish the story to unlock the quiz and earn up to 3 stars!</p>
       </div>
 
@@ -496,11 +497,50 @@
     </section>
   </main>
 
-  <!-- Load modular story batches (missing files are safely ignored) -->
+  <!-- PROFILE SWITCHER MODAL -->
+  <div id="profileModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeProfileModal()">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Who's Reading Today?</h3>
+        <button class="btn btn-secondary" onclick="closeProfileModal()">✕</button>
+      </div>
+      <div class="profile-list" id="profileList"></div>
+
+      <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 16px 0;" />
+      <h4 style="margin: 0 0 8px; color: #1e1b4b;">Add a New Reader</h4>
+      <input type="text" id="newProfileName" class="search-input" style="width: 100%; padding: 10px;" placeholder="Enter reader's name..." maxlength="20" />
+      <div class="avatar-picker" id="avatarPicker"></div>
+      <button class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 8px;" onclick="createProfile()">+ Create Profile</button>
+    </div>
+  </div>
+
+  <!-- SAVE / RESTORE BACKUP MODAL -->
+  <div id="backupModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeBackupModal()">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Save or Move Progress</h3>
+        <button class="btn btn-secondary" onclick="closeBackupModal()">✕</button>
+      </div>
+      <p style="font-size: 0.9rem; color: var(--muted); margin: 0 0 8px;">
+        Your stars stay saved on this device automatically. Use this code to back up or move profiles to another tablet:
+      </p>
+      <textarea id="backupCodeBox" class="backup-textarea" readonly></textarea>
+      <div style="display: flex; gap: 10px; margin-bottom: 16px;">
+        <button class="btn btn-primary" onclick="copyBackupCode()">📋 Copy Save Code</button>
+        <button class="btn btn-secondary" onclick="downloadBackupFile()">⬇️ Download File</button>
+      </div>
+
+      <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 14px 0;" />
+      <h4 style="margin: 0 0 6px; color: #1e1b4b;">Restore From Code</h4>
+      <textarea id="restoreCodeBox" class="backup-textarea" placeholder="Paste a saved backup code here..."></textarea>
+      <button class="btn btn-success" onclick="restoreFromCode()">🔄 Restore Progress</button>
+    </div>
+  </div>
+
   <script src="books-batch1.js?v=1"></script>
   <script src="books-batch2.js?v=1"></script>
   <script src="books-batch3.js?v=1"></script>
-  <script src="books-batch4.js?v=1"></script>
+  <script src="books-batch4.js?v=2"></script>
   <script src="books-batch5.js?v=1"></script>
   <script>
     const BOOKS_DATA = [
@@ -511,11 +551,50 @@
       ...(typeof BATCH_5 !== "undefined" ? BATCH_5 : [])
     ];
 
-    const STORAGE_KEY = "story_quest_progress_v2";
+    const PROFILES_KEY = "story_quest_profiles_v3";
+    const LEGACY_KEY = "story_quest_progress_v2";
+    const AVATARS = ["🦄", "🦖", "🦊", "🚀", "🐼", "🐬", "🦁", "🦋"];
     const BOOKS_PER_SHELF = 12;
 
-    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"books":{},"streak":0,"lastReadDate":null}');
-    if (!state.books) state.books = {};
+    function loadAppStore() {
+      const saved = localStorage.getItem(PROFILES_KEY);
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.profiles && Object.keys(parsed.profiles).length > 0) {
+            return parsed;
+          }
+        } catch (e) {}
+      }
+      // Migrate any existing v2 progress into the default profile automatically
+      const legacy = JSON.parse(localStorage.getItem(LEGACY_KEY) || '{"books":{},"streak":0,"lastReadDate":null}');
+      const defaultId = "reader-1";
+      return {
+        activeProfileId: defaultId,
+        profiles: {
+          [defaultId]: {
+            id: defaultId,
+            name: "Reader 1",
+            avatar: "🦄",
+            books: legacy.books || {},
+            streak: legacy.streak || 0,
+            lastReadDate: legacy.lastReadDate || null
+          }
+        }
+      };
+    }
+
+    let store = loadAppStore();
+    let selectedNewAvatar = AVATARS[0];
+
+    function getActiveProfile() {
+      return store.profiles[store.activeProfileId] || Object.values(store.profiles)[0];
+    }
+
+    function saveStore() {
+      localStorage.setItem(PROFILES_KEY, JSON.stringify(store));
+      updateHeaderStats();
+    }
 
     let activeCategory = "All";
     let unreadOnly = false;
@@ -540,38 +619,163 @@
     }
 
     function recordReadingActivity() {
+      const profile = getActiveProfile();
       const today = getTodayKey();
       const yesterday = getYesterdayKey();
-      if (state.lastReadDate === today) return;
-      state.streak = state.lastReadDate === yesterday ? (state.streak || 0) + 1 : 1;
-      state.lastReadDate = today;
-      saveState();
-    }
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      updateHeaderStats();
+      if (profile.lastReadDate === today) return;
+      profile.streak = profile.lastReadDate === yesterday ? (profile.streak || 0) + 1 : 1;
+      profile.lastReadDate = today;
+      saveStore();
     }
 
     function updateHeaderStats() {
+      const profile = getActiveProfile();
       let totalStars = 0;
       let completedCount = 0;
       BOOKS_DATA.forEach(book => {
-        const record = state.books[book.id];
+        const record = profile.books[book.id];
         if (record && record.stars > 0) {
           totalStars += record.stars;
           completedCount++;
         }
       });
-      document.getElementById("streakPill").textContent = `🔥 ${state.streak || 0}-Day Streak`;
+      document.getElementById("activeProfilePill").textContent = `${profile.avatar} ${profile.name} ▾`;
+      document.getElementById("welcomeHeading").textContent = `Welcome back, ${profile.name}! Pick a Book`;
+      document.getElementById("streakPill").textContent = `🔥 ${profile.streak || 0}-Day Streak`;
       document.getElementById("totalStarsPill").textContent = `⭐ ${totalStars} Stars`;
       document.getElementById("booksCompletedPill").textContent = `📖 ${completedCount} / ${BOOKS_DATA.length} Books`;
     }
 
+    /* Profile Modal Functions */
+    function openProfileModal() {
+      renderProfileList();
+      renderAvatarPicker();
+      document.getElementById("profileModal").classList.remove("hidden");
+    }
+
+    function closeProfileModal() {
+      document.getElementById("profileModal").classList.add("hidden");
+    }
+
+    function renderProfileList() {
+      const list = document.getElementById("profileList");
+      list.innerHTML = "";
+      Object.values(store.profiles).forEach(prof => {
+        const stars = Object.values(prof.books || {}).reduce((sum, b) => sum + (b.stars || 0), 0);
+        const isCurrent = prof.id === store.activeProfileId;
+        const row = document.createElement("div");
+        row.className = `profile-item ${isCurrent ? "active" : ""}`;
+        row.onclick = () => switchProfile(prof.id);
+        row.innerHTML = `
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span style="font-size:1.6rem;">${prof.avatar}</span>
+            <div>
+              <strong>${prof.name}</strong>
+              <div style="font-size:0.82rem; color:var(--muted);">⭐ ${stars} Stars • 🔥 ${prof.streak || 0}-Day Streak</div>
+            </div>
+          </div>
+          <span style="font-weight:700; color:var(--primary);">${isCurrent ? "Active ✓" : "Switch"}</span>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    function renderAvatarPicker() {
+      const picker = document.getElementById("avatarPicker");
+      picker.innerHTML = "";
+      AVATARS.forEach(av => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `avatar-opt ${av === selectedNewAvatar ? "selected" : ""}`;
+        btn.textContent = av;
+        btn.onclick = () => {
+          selectedNewAvatar = av;
+          renderAvatarPicker();
+        };
+        picker.appendChild(btn);
+      });
+    }
+
+    function createProfile() {
+      const input = document.getElementById("newProfileName");
+      const name = input.value.trim();
+      if (!name) return;
+      const id = "reader-" + Date.now();
+      store.profiles[id] = {
+        id,
+        name,
+        avatar: selectedNewAvatar,
+        books: {},
+        streak: 0,
+        lastReadDate: null
+      };
+      store.activeProfileId = id;
+      input.value = "";
+      saveStore();
+      closeProfileModal();
+      showShelf();
+    }
+
+    function switchProfile(id) {
+      store.activeProfileId = id;
+      saveStore();
+      closeProfileModal();
+      showShelf();
+    }
+
+    /* Backup / Restore Functions */
+    function openBackupModal() {
+      document.getElementById("backupCodeBox").value = btoa(unescape(encodeURIComponent(JSON.stringify(store))));
+      document.getElementById("restoreCodeBox").value = "";
+      document.getElementById("backupModal").classList.remove("hidden");
+    }
+
+    function closeBackupModal() {
+      document.getElementById("backupModal").classList.add("hidden");
+    }
+
+    function copyBackupCode() {
+      const box = document.getElementById("backupCodeBox");
+      box.select();
+      navigator.clipboard.writeText(box.value);
+      alert("Save code copied! Keep it somewhere safe.");
+    }
+
+    function downloadBackupFile() {
+      const blob = new Blob([JSON.stringify(store, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `story-quest-backup-${getTodayKey()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function restoreFromCode() {
+      const raw = document.getElementById("restoreCodeBox").value.trim();
+      if (!raw) return;
+      try {
+        const parsed = raw.startsWith("{")
+          ? JSON.parse(raw)
+          : JSON.parse(decodeURIComponent(escape(atob(raw))));
+        if (parsed && parsed.profiles) {
+          store = parsed;
+          saveStore();
+          closeBackupModal();
+          showShelf();
+          alert("Progress restored successfully!");
+        }
+      } catch (e) {
+        alert("That save code looks incomplete. Please check and try again.");
+      }
+    }
+
+    /* Bookshelf, Reader & Quiz */
     function getFilteredBooks() {
+      const profile = getActiveProfile();
       return BOOKS_DATA.filter(book => {
         if (activeCategory !== "All" && book.category !== activeCategory) return false;
-        if (unreadOnly && state.books[book.id] && state.books[book.id].stars > 0) return false;
+        if (unreadOnly && profile.books[book.id] && profile.books[book.id].stars > 0) return false;
         if (searchQuery) {
           const hay = `${book.title} ${book.origin} ${book.badge}`.toLowerCase();
           if (!hay.includes(searchQuery)) return false;
@@ -612,7 +816,8 @@
     }
 
     function pickNextStory() {
-      const unread = BOOKS_DATA.filter(b => !state.books[b.id] || state.books[b.id].stars === 0);
+      const profile = getActiveProfile();
+      const unread = BOOKS_DATA.filter(b => !profile.books[b.id] || profile.books[b.id].stars === 0);
       const pool = unread.length > 0 ? unread : BOOKS_DATA;
       if (pool.length === 0) return;
       const choice = pool[Math.floor(Math.random() * pool.length)];
@@ -628,6 +833,7 @@
     }
 
     function renderShelf() {
+      const profile = getActiveProfile();
       const grid = document.getElementById("bookGrid");
       grid.innerHTML = "";
       const filtered = getFilteredBooks();
@@ -642,7 +848,7 @@
       document.getElementById("nextShelfPageBtn").disabled = shelfPage >= totalPages;
 
       pageItems.forEach(book => {
-        const record = state.books[book.id];
+        const record = profile.books[book.id];
         const starsEarned = record ? record.stars : 0;
         const starText = starsEarned > 0
           ? "⭐".repeat(starsEarned) + ` (${record.bestScore}/${book.quiz.length})`
@@ -780,6 +986,7 @@
     }
 
     function showQuizSummary() {
+      const profile = getActiveProfile();
       const totalQ = currentBook.quiz.length;
       document.getElementById("quizProgress").style.width = "100%";
       document.getElementById("quizQuestionContainer").classList.add("hidden");
@@ -805,15 +1012,16 @@
       document.getElementById("summaryScoreText").textContent = `${quizScore} / ${totalQ} Correct`;
       document.getElementById("summaryMessage").textContent = msg;
 
-      const prev = state.books[currentBook.id] || { stars: 0, bestScore: 0 };
-      state.books[currentBook.id] = {
+      const prev = profile.books[currentBook.id] || { stars: 0, bestScore: 0 };
+      profile.books[currentBook.id] = {
         stars: Math.max(prev.stars, stars),
         bestScore: Math.max(prev.bestScore, quizScore)
       };
       recordReadingActivity();
-      saveState();
+      saveStore();
     }
 
+    saveStore();
     showShelf();
   </script>
 </body>
