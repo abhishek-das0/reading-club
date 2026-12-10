@@ -157,6 +157,18 @@
     }
     .search-input:focus { outline: none; border-color: var(--primary); }
 
+    .grammar-select {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 2px solid #c7d2fe;
+      background: #eef2ff;
+      color: #1e1b4b;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .grammar-select:focus { outline: none; border-color: var(--primary); }
+
     .toolbar {
       display: flex;
       justify-content: space-between;
@@ -166,7 +178,7 @@
       margin-bottom: 22px;
     }
 
-    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .filter-btn {
       border: 2px solid #e2e8f0;
       background: #ffffff;
@@ -245,7 +257,18 @@
       flex-direction: column;
       justify-content: space-between;
     }
-    .book-title { font-size: 1.06rem; font-weight: 800; margin: 0 0 8px; color: #0f172a; }
+    .book-title { font-size: 1.06rem; font-weight: 800; margin: 0 0 6px; color: #0f172a; }
+    .grammar-chip {
+      display: inline-block;
+      background: #f3e8ff;
+      color: #6b21a8;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
     .book-meta {
       display: flex;
       justify-content: space-between;
@@ -373,7 +396,21 @@
     }
 
     .reader-controls { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .quiz-question { font-size: 1.25rem; font-weight: 800; margin: 16px 0 20px; color: #0f172a; }
+    .quiz-tag {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-top: 10px;
+    }
+    .quiz-tag.grammar-q {
+      background: #f3e8ff;
+      color: #6b21a8;
+    }
+    .quiz-question { font-size: 1.25rem; font-weight: 800; margin: 10px 0 20px; color: #0f172a; }
     .options-list { display: flex; flex-direction: column; gap: 12px; }
 
     .option-btn {
@@ -512,6 +549,14 @@
 
       <div class="search-row">
         <input type="text" id="searchInput" class="search-input" placeholder="Search stories by title, topic, or grammar skill..." oninput="onSearchChange()" />
+        <select id="grammarSkillFilter" class="grammar-select hidden" title="Filter by Class 3 Grammar Skill" onchange="onGrammarSkillChange()">
+          <option value="All">✍️ All Grammar Skills</option>
+          <option value="Verbs">Verbs & Tenses</option>
+          <option value="Adverbs & Adjectives">Adverbs & Adjectives</option>
+          <option value="Nouns & Pronouns">Nouns & Pronouns</option>
+          <option value="Punctuation & Sentences">Punctuation & Sentences</option>
+          <option value="Word Parts & Meaning">Prefixes, Suffixes & Meaning</option>
+        </select>
         <button class="btn btn-secondary" id="unreadToggleBtn" onclick="toggleUnreadOnly()">✨ Unread Only: Off</button>
         <button class="btn btn-primary" onclick="pickNextStory()">🎲 Surprise Me!</button>
       </div>
@@ -567,6 +612,7 @@
         </div>
 
         <div id="quizQuestionContainer">
+          <div class="quiz-tag" id="quizQuestionTag">📖 Reading Comprehension</div>
           <div class="quiz-question" id="quizQuestionText"></div>
           <div class="options-list" id="quizOptions"></div>
           <div id="quizFeedback" class="feedback-box hidden"></div>
@@ -659,11 +705,26 @@
       ...(typeof BATCH_5 !== "undefined" ? BATCH_5 : [])
     ].map(b => ({ ...b, edition: "Grade 2" }));
 
+    function classifyGrammarGroup(book) {
+      const text = `${book.grammarFocus || ""} ${book.badge || ""}`.toLowerCase();
+      if (text.includes("verb") || text.includes("tense")) return "Verbs";
+      if (text.includes("adverb") || text.includes("adjective")) return "Adverbs & Adjectives";
+      if (text.includes("noun") || text.includes("pronoun")) return "Nouns & Pronouns";
+      if (text.includes("comma") || text.includes("punctuation") || text.includes("sentence") || text.includes("quotation") || text.includes("contraction") || text.includes("conjunction")) {
+        return "Punctuation & Sentences";
+      }
+      return "Word Parts & Meaning";
+    }
+
     const G3_BOOKS = [
       ...(typeof G3_BATCH_1 !== "undefined" ? G3_BATCH_1 : []),
       ...(typeof G3_BATCH_2 !== "undefined" ? G3_BATCH_2 : []),
       ...(typeof G3_BATCH_3 !== "undefined" ? G3_BATCH_3 : [])
-    ].map(b => ({ ...b, edition: "Grade 3" }));
+    ].map(b => ({
+      ...b,
+      edition: "Grade 3",
+      grammarGroup: classifyGrammarGroup(b)
+    }));
 
     const ALL_BOOKS = [...G2_BOOKS, ...G3_BOOKS];
 
@@ -739,6 +800,7 @@
 
     let activeEdition = "Grade 2";
     let activeCategory = "All";
+    let activeGrammarSkill = "All";
     let unreadOnly = false;
     let searchQuery = "";
     let shelfPage = 1;
@@ -769,7 +831,13 @@
       stopSpeech();
       activeEdition = edition;
       activeCategory = "All";
+      activeGrammarSkill = "All";
       shelfPage = 1;
+
+      const grammarSelect = document.getElementById("grammarSkillFilter");
+      grammarSelect.value = "All";
+      grammarSelect.classList.toggle("hidden", edition !== "Grade 3");
+
       document.getElementById("edBtnG2").classList.toggle("active", edition === "Grade 2");
       document.getElementById("edBtnG3").classList.toggle("active", edition === "Grade 3");
 
@@ -777,7 +845,7 @@
       const desc = document.getElementById("editionDesc");
       if (edition === "Grade 3") {
         tag.textContent = "🎓 Class 3 Literature & Grammar Edition";
-        desc.textContent = "Longer chapter stories with Grade 3 vocabulary, figurative language, and grammar challenges!";
+        desc.textContent = "Filter by grammar skill or explore longer chapter stories with vocabulary & grammar challenges!";
       } else {
         tag.textContent = "📘 Grade 2 Storybook Library";
         desc.textContent = "Read as many stories as you like today—and use Read Aloud on up to 3 stories a day!";
@@ -799,6 +867,12 @@
         btn.onclick = () => setCategory(cat);
         container.appendChild(btn);
       });
+    }
+
+    function onGrammarSkillChange() {
+      activeGrammarSkill = document.getElementById("grammarSkillFilter").value;
+      shelfPage = 1;
+      renderShelf();
     }
 
     /* Voice Selection & Daily Read-Aloud Quota */
@@ -1122,6 +1196,9 @@
       const pool = getEditionBooks();
       return pool.filter(book => {
         if (activeCategory !== "All" && book.category !== activeCategory) return false;
+        if (activeEdition === "Grade 3" && activeGrammarSkill !== "All" && book.grammarGroup !== activeGrammarSkill) {
+          return false;
+        }
         if (unreadOnly && profile.books[book.id] && profile.books[book.id].stars > 0) return false;
         if (searchQuery) {
           const hay = `${book.title} ${book.origin} ${book.badge} ${book.grammarFocus || ""}`.toLowerCase();
@@ -1162,7 +1239,7 @@
 
     function pickNextStory() {
       const profile = getActiveProfile();
-      const poolBooks = getEditionBooks();
+      const poolBooks = getFilteredBooks();
       const unread = poolBooks.filter(b => !profile.books[b.id] || profile.books[b.id].stars === 0);
       const pool = unread.length > 0 ? unread : poolBooks;
       if (pool.length === 0) return;
@@ -1201,6 +1278,10 @@
           ? "⭐".repeat(starsEarned) + ` (${record.bestScore}/${book.quiz.length})`
           : "New Story ✨";
 
+        const grammarChipHtml = book.grammarGroup
+          ? `<div class="grammar-chip">✍️ ${book.grammarGroup}</div>`
+          : "";
+
         const card = document.createElement("div");
         card.className = "book-card";
         card.onclick = () => openBook(book.id);
@@ -1211,7 +1292,10 @@
             <div class="cover-origin">${book.origin}</div>
           </div>
           <div class="book-info">
-            <h3 class="book-title">${book.title}</h3>
+            <div>
+              <h3 class="book-title">${book.title}</h3>
+              ${grammarChipHtml}
+            </div>
             <div class="book-meta">
               <span>⏱️ ${book.readingTime}</span>
               <span class="star-status">${starText}</span>
@@ -1237,7 +1321,7 @@
 
       const spotlight = document.getElementById("grammarSpotlight");
       if (currentBook.grammarFocus) {
-        spotlight.innerHTML = `<strong>💡 Class 3 Grammar & Language Focus:</strong> ${currentBook.grammarFocus}`;
+        spotlight.innerHTML = `<strong>💡 Class 3 Grammar & Language Focus (${currentBook.grammarGroup}):</strong> ${currentBook.grammarFocus}`;
         spotlight.classList.remove("hidden");
       } else {
         spotlight.classList.add("hidden");
@@ -1257,7 +1341,7 @@
       document.getElementById("prevPageBtn").disabled = currentPage === 0;
       const nextBtn = document.getElementById("nextPageBtn");
       if (currentPage === totalPages - 1) {
-        nextBtn.textContent = "Take the Lit & Grammar Quiz! 🎯";
+        nextBtn.textContent = currentBook.edition === "Grade 3" ? "Take the Lit & Grammar Quiz! 🎯" : "Take the Quiz! 🎯";
         nextBtn.className = "btn btn-success";
       } else {
         nextBtn.textContent = "Next Page →";
@@ -1286,12 +1370,27 @@
       renderQuestion();
     }
 
+    function isGrammarQuestion(q) {
+      const text = `${q.question || ""} ${q.explanation || ""}`;
+      return /grammar\s*:|adverb|adjective|verb|noun|pronoun|comma|apostrophe|contraction|conjunction|prefix|suffix|synonym|antonym|homophone/i.test(text);
+    }
+
     function renderQuestion() {
       answeredCurrent = false;
       const totalQ = currentBook.quiz.length;
       const q = currentBook.quiz[currentQIndex];
       document.getElementById("quizIndicator").textContent = `Question ${currentQIndex + 1} of ${totalQ}`;
       document.getElementById("quizProgress").style.width = `${(currentQIndex / totalQ) * 100}%`;
+
+      const tagEl = document.getElementById("quizQuestionTag");
+      if (currentBook.edition === "Grade 3" && isGrammarQuestion(q)) {
+        tagEl.textContent = `✍️ Grammar Challenge • ${currentBook.grammarGroup || "Grammar"}`;
+        tagEl.className = "quiz-tag grammar-q";
+      } else {
+        tagEl.textContent = "📖 Reading Comprehension";
+        tagEl.className = "quiz-tag";
+      }
+
       document.getElementById("quizQuestionText").textContent = q.question;
 
       const feedback = document.getElementById("quizFeedback");
