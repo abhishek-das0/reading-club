@@ -71,8 +71,8 @@
     }
     .pill.books-pill { background: #e0e7ff; color: #3730a3; }
     .pill.streak-pill { background: #ffedd5; color: #9a3412; }
-    .pill.limit-pill { background: #dcfce7; color: #166534; }
-    .pill.limit-pill.full { background: #fee2e2; color: #991b1b; }
+    .pill.listen-pill { background: #dcfce7; color: #166534; }
+    .pill.listen-pill.used-up { background: #fef3c7; color: #92400e; }
     .pill.profile-pill {
       background: #f3e8ff;
       color: #6b21a8;
@@ -103,20 +103,6 @@
     .shelf-intro { text-align: center; margin-bottom: 20px; }
     .shelf-intro h2 { font-size: 1.8rem; margin: 0 0 6px; color: #1e1b4b; }
     .shelf-intro p { margin: 0; color: var(--muted); font-size: 1.05rem; }
-
-    .limit-banner {
-      background: #fffbeb;
-      border: 2px solid #fcd34d;
-      color: #78350f;
-      border-radius: 16px;
-      padding: 16px 20px;
-      margin-bottom: 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
 
     .search-row {
       display: flex;
@@ -266,9 +252,17 @@
     .audio-bar {
       display: flex;
       justify-content: center;
+      align-items: center;
       gap: 10px;
       margin-top: 12px;
       flex-wrap: wrap;
+    }
+    .audio-note {
+      width: 100%;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 6px;
     }
 
     .btn {
@@ -377,6 +371,8 @@
       max-width: 480px;
       width: 100%;
       box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+      max-height: 90vh;
+      overflow-y: auto;
     }
     .modal-header {
       display: flex;
@@ -410,13 +406,20 @@
     .avatar-opt.selected { border-color: var(--primary); background: #eef2ff; }
     .backup-textarea {
       width: 100%;
-      height: 90px;
+      height: 80px;
       border: 2px solid #cbd5e1;
       border-radius: 12px;
       padding: 10px;
       font-family: monospace;
       font-size: 0.8rem;
-      margin: 10px 0;
+      margin: 8px 0;
+    }
+    .parent-box {
+      background: #fffbeb;
+      border: 2px solid #fcd34d;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 16px;
     }
 
     @media (max-width: 600px) {
@@ -432,13 +435,13 @@
       <span class="brand-icon">📚</span>
       <div>
         <h1>Story Quest</h1>
-        <p>Read a story, earn stars!</p>
+        <p>Read any book, listen to up to 3 a day!</p>
       </div>
     </div>
     <div class="stats-bar">
       <button class="pill profile-pill" id="activeProfilePill" onclick="openProfileModal()">🦄 Reader 1 ▾</button>
       <select id="voiceSelect" class="voice-select" title="Choose reading voice" onchange="onVoiceChange()"></select>
-      <div class="pill limit-pill" id="dailyLimitPill">📚 0 / 3 Today</div>
+      <div class="pill listen-pill" id="listenLimitPill">🔊 3 / 3 Listen Left</div>
       <div class="pill streak-pill" id="streakPill">🔥 0-Day Streak</div>
       <div class="pill books-pill" id="booksCompletedPill">📖 0 / 0 Books</div>
       <div class="pill" id="totalStarsPill">⭐ 0 Stars</div>
@@ -450,15 +453,7 @@
     <section id="shelfView">
       <div class="shelf-intro">
         <h2 id="welcomeHeading">Pick a Book to Read</h2>
-        <p>Up to 3 new stories a day so you practice reading out loud too!</p>
-      </div>
-
-      <div id="limitBanner" class="limit-banner hidden">
-        <div>
-          <strong>🎉 You've started all 3 stories for today!</strong>
-          <div style="font-size: 0.9rem;">Come back tomorrow for more new books, or replay a story you already opened today.</div>
-        </div>
-        <button class="btn btn-warn" onclick="parentAllowExtraStory()">🔓 Parent: Allow +1 Story</button>
+        <p>Read as many stories as you like today—and use Read Aloud on up to 3 stories a day!</p>
       </div>
 
       <div class="search-row">
@@ -502,6 +497,7 @@
             <button class="btn btn-secondary" id="readPageBtn" onclick="speakCurrentPage()">🔊 Read Page</button>
             <button class="btn btn-secondary" id="stopSpeechBtn" onclick="stopSpeech()">⏹ Stop</button>
           </div>
+          <div class="audio-note" id="audioStatusNote"></div>
         </div>
         <div class="story-page-text" id="storyPageText"></div>
         <div class="reader-controls">
@@ -561,18 +557,28 @@
     </div>
   </div>
 
-  <!-- SAVE / RESTORE BACKUP MODAL -->
+  <!-- SAVE / RESTORE & PARENT CONTROLS MODAL -->
   <div id="backupModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeBackupModal()">
     <div class="modal-card">
       <div class="modal-header">
-        <h3>Save or Move Progress</h3>
+        <h3>Save, Restore & Parent Controls</h3>
         <button class="btn btn-secondary" onclick="closeBackupModal()">✕</button>
       </div>
-      <p style="font-size: 0.9rem; color: var(--muted); margin: 0 0 8px;">
+
+      <div class="parent-box">
+        <div style="font-weight: 800; color: #78350f; margin-bottom: 4px;">👨‍👩‍👧 Parent Read-Aloud Controls</div>
+        <div id="parentListenStatus" style="font-size: 0.86rem; color: #92400e; margin-bottom: 10px;"></div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button class="btn btn-warn" style="padding: 8px 12px; font-size: 0.86rem;" onclick="parentGrantExtraListen()">🔓 +1 Listen Today</button>
+          <button class="btn btn-secondary" style="padding: 8px 12px; font-size: 0.86rem;" onclick="parentResetListenToday()">🔄 Reset Today's Listens</button>
+        </div>
+      </div>
+
+      <p style="font-size: 0.9rem; color: var(--muted); margin: 0 0 6px;">
         Your stars stay saved on this device automatically. Use this code to back up or move profiles to another tablet:
       </p>
       <textarea id="backupCodeBox" class="backup-textarea" readonly></textarea>
-      <div style="display: flex; gap: 10px; margin-bottom: 16px;">
+      <div style="display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap;">
         <button class="btn btn-primary" onclick="copyBackupCode()">📋 Copy Save Code</button>
         <button class="btn btn-secondary" onclick="downloadBackupFile()">⬇️ Download File</button>
       </div>
@@ -602,7 +608,7 @@
     const LEGACY_KEY = "story_quest_progress_v2";
     const AVATARS = ["🦄", "🦖", "🦊", "🚀", "🐼", "🐬", "🦁", "🦋"];
     const BOOKS_PER_SHELF = 12;
-    const DAILY_STORY_LIMIT = 3;
+    const BASE_DAILY_LISTEN_LIMIT = 3;
 
     function getTodayKey() {
       const now = new Date();
@@ -615,18 +621,27 @@
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
 
-    function normalizeDailyTracker(profile) {
+    function normalizeListenTracker(profile) {
       const today = getTodayKey();
-      if (!profile.daily || profile.daily.date !== today) {
-        profile.daily = {
+      if (!profile.dailyListen || profile.dailyListen.date !== today) {
+        profile.dailyListen = {
           date: today,
-          openedBookIds: [],
-          extraAllowed: 0
+          listenedBookIds: [],
+          extraListens: 0
         };
       }
-      if (!Array.isArray(profile.daily.openedBookIds)) profile.daily.openedBookIds = [];
-      if (typeof profile.daily.extraAllowed !== "number") profile.daily.extraAllowed = 0;
+      if (!Array.isArray(profile.dailyListen.listenedBookIds)) {
+        profile.dailyListen.listenedBookIds = [];
+      }
+      if (typeof profile.dailyListen.extraListens !== "number") {
+        profile.dailyListen.extraListens = 0;
+      }
       if (typeof profile.voiceName !== "string") profile.voiceName = "";
+    }
+
+    function getListenLimitForProfile(profile) {
+      normalizeListenTracker(profile);
+      return BASE_DAILY_LISTEN_LIMIT + (profile.dailyListen.extraListens || 0);
     }
 
     function loadAppStore() {
@@ -635,14 +650,14 @@
         try {
           const parsed = JSON.parse(saved);
           if (parsed && parsed.profiles && Object.keys(parsed.profiles).length > 0) {
-            Object.values(parsed.profiles).forEach(normalizeDailyTracker);
+            Object.values(parsed.profiles).forEach(normalizeListenTracker);
             return parsed;
           }
         } catch (e) {}
       }
       const legacy = JSON.parse(localStorage.getItem(LEGACY_KEY) || '{"books":{},"streak":0,"lastReadDate":null}');
       const defaultId = "reader-1";
-      const base = {
+      return {
         activeProfileId: defaultId,
         profiles: {
           [defaultId]: {
@@ -653,11 +668,10 @@
             streak: legacy.streak || 0,
             lastReadDate: legacy.lastReadDate || null,
             voiceName: "",
-            daily: { date: getTodayKey(), openedBookIds: [], extraAllowed: 0 }
+            dailyListen: { date: getTodayKey(), listenedBookIds: [], extraListens: 0 }
           }
         }
       };
-      return base;
     }
 
     let store = loadAppStore();
@@ -666,23 +680,23 @@
 
     function getActiveProfile() {
       const prof = store.profiles[store.activeProfileId] || Object.values(store.profiles)[0];
-      normalizeDailyTracker(prof);
+      normalizeListenTracker(prof);
       return prof;
     }
 
     function saveStore() {
       localStorage.setItem(PROFILES_KEY, JSON.stringify(store));
       updateHeaderStats();
+      updateParentListenUI();
     }
 
-    /* Voice Selection & Speech Synthesis */
+    /* Voice Selection & Daily Read-Aloud Quota */
     function populateVoiceDropdown() {
       if (!("speechSynthesis" in window)) return;
       const rawVoices = window.speechSynthesis.getVoices() || [];
       const englishVoices = rawVoices.filter(v => /^en[-_]/i.test(v.lang));
       const pool = englishVoices.length > 0 ? englishVoices : rawVoices;
 
-      // Rank preferred kid-friendly voices first (Google US English, Samantha, etc.)
       availableVoices = [...pool].sort((a, b) => {
         const score = v => {
           if (/google us english/i.test(v.name)) return 0;
@@ -737,12 +751,75 @@
       }
     }
 
+    function canListenToBook(profile, bookId) {
+      normalizeListenTracker(profile);
+      if (!bookId) return false;
+      if (profile.dailyListen.listenedBookIds.includes(bookId)) return true;
+      return profile.dailyListen.listenedBookIds.length < getListenLimitForProfile(profile);
+    }
+
+    function updateReadAloudUI() {
+      const readBtn = document.getElementById("readPageBtn");
+      const note = document.getElementById("audioStatusNote");
+      if (!readBtn || !note || !currentBook) return;
+
+      const profile = getActiveProfile();
+      const usedCount = profile.dailyListen.listenedBookIds.length;
+      const capCount = getListenLimitForProfile(profile);
+      const alreadyUsedOnThisBook = profile.dailyListen.listenedBookIds.includes(currentBook.id);
+      const allowed = canListenToBook(profile, currentBook.id);
+
+      readBtn.disabled = !allowed;
+      if (alreadyUsedOnThisBook) {
+        note.textContent = `Read Aloud active for this story (${usedCount}/${capCount} read-aloud stories used today).`;
+      } else if (allowed) {
+        note.textContent = `${capCount - usedCount} of ${capCount} daily Read-Aloud stories remaining — or read on your own anytime!`;
+      } else {
+        note.textContent = `All ${capCount} Read-Aloud stories used for today! You can still read this story yourself and take the quiz.`;
+      }
+    }
+
+    function updateParentListenUI() {
+      const statusEl = document.getElementById("parentListenStatus");
+      if (!statusEl) return;
+      const profile = getActiveProfile();
+      const usedCount = profile.dailyListen.listenedBookIds.length;
+      const capCount = getListenLimitForProfile(profile);
+      statusEl.textContent = `${profile.avatar} ${profile.name}: used ${usedCount} of ${capCount} Read-Aloud stories today.`;
+    }
+
+    function parentGrantExtraListen() {
+      const profile = getActiveProfile();
+      profile.dailyListen.extraListens = (profile.dailyListen.extraListens || 0) + 1;
+      saveStore();
+      updateReadAloudUI();
+    }
+
+    function parentResetListenToday() {
+      const profile = getActiveProfile();
+      profile.dailyListen.listenedBookIds = [];
+      profile.dailyListen.extraListens = 0;
+      saveStore();
+      updateReadAloudUI();
+    }
+
     function speakCurrentPage() {
       if (!("speechSynthesis" in window) || !currentBook) return;
+      const profile = getActiveProfile();
+      if (!canListenToBook(profile, currentBook.id)) {
+        updateReadAloudUI();
+        return;
+      }
+
+      if (!profile.dailyListen.listenedBookIds.includes(currentBook.id)) {
+        profile.dailyListen.listenedBookIds.push(currentBook.id);
+        saveStore();
+      }
+      updateReadAloudUI();
+
       stopSpeech();
       const text = currentBook.pages[currentPage];
       const utter = new SpeechSynthesisUtterance(text);
-      const profile = getActiveProfile();
       const chosen = availableVoices.find(v => v.name === (profile.voiceName || document.getElementById("voiceSelect").value));
       if (chosen) utter.voice = chosen;
       utter.rate = 0.95;
@@ -753,25 +830,6 @@
     if ("speechSynthesis" in window) {
       populateVoiceDropdown();
       window.speechSynthesis.onvoiceschanged = populateVoiceDropdown;
-    }
-
-    /* Daily 3-Story Cap Helpers */
-    function getDailyLimitForProfile(profile) {
-      normalizeDailyTracker(profile);
-      return DAILY_STORY_LIMIT + (profile.daily.extraAllowed || 0);
-    }
-
-    function hasReachedDailyLimit(profile, bookId) {
-      normalizeDailyTracker(profile);
-      if (profile.daily.openedBookIds.includes(bookId)) return false;
-      return profile.daily.openedBookIds.length >= getDailyLimitForProfile(profile);
-    }
-
-    function parentAllowExtraStory() {
-      const profile = getActiveProfile();
-      profile.daily.extraAllowed = (profile.daily.extraAllowed || 0) + 1;
-      saveStore();
-      renderShelf();
     }
 
     let activeCategory = "All";
@@ -807,14 +865,12 @@
         }
       });
 
-      const usedToday = profile.daily.openedBookIds.length;
-      const capToday = getDailyLimitForProfile(profile);
-      const limitPill = document.getElementById("dailyLimitPill");
-      limitPill.textContent = `📚 ${usedToday} / ${capToday} Today`;
-      limitPill.classList.toggle("full", usedToday >= capToday);
-
-      const banner = document.getElementById("limitBanner");
-      if (banner) banner.classList.toggle("hidden", usedToday < capToday);
+      const listenUsed = profile.dailyListen.listenedBookIds.length;
+      const listenCap = getListenLimitForProfile(profile);
+      const listenLeft = Math.max(0, listenCap - listenUsed);
+      const listenPill = document.getElementById("listenLimitPill");
+      listenPill.textContent = `🔊 ${listenLeft} / ${listenCap} Listen Left`;
+      listenPill.classList.toggle("used-up", listenLeft === 0);
 
       document.getElementById("activeProfilePill").textContent = `${profile.avatar} ${profile.name} ▾`;
       document.getElementById("welcomeHeading").textContent = `Welcome back, ${profile.name}! Pick a Book`;
@@ -838,8 +894,10 @@
       const list = document.getElementById("profileList");
       list.innerHTML = "";
       Object.values(store.profiles).forEach(prof => {
-        normalizeDailyTracker(prof);
+        normalizeListenTracker(prof);
         const stars = Object.values(prof.books || {}).reduce((sum, b) => sum + (b.stars || 0), 0);
+        const cap = getListenLimitForProfile(prof);
+        const listenLeft = Math.max(0, cap - prof.dailyListen.listenedBookIds.length);
         const isCurrent = prof.id === store.activeProfileId;
         const row = document.createElement("div");
         row.className = `profile-item ${isCurrent ? "active" : ""}`;
@@ -849,7 +907,7 @@
             <span style="font-size:1.6rem;">${prof.avatar}</span>
             <div>
               <strong>${prof.name}</strong>
-              <div style="font-size:0.82rem; color:var(--muted);">⭐ ${stars} Stars • 📚 ${prof.daily.openedBookIds.length}/${getDailyLimitForProfile(prof)} Today</div>
+              <div style="font-size:0.82rem; color:var(--muted);">⭐ ${stars} Stars • 🔊 ${listenLeft}/${cap} Listen Left</div>
             </div>
           </div>
           <span style="font-weight:700; color:var(--primary);">${isCurrent ? "Active ✓" : "Switch"}</span>
@@ -887,7 +945,7 @@
         streak: 0,
         lastReadDate: null,
         voiceName: getActiveProfile().voiceName || "",
-        daily: { date: getTodayKey(), openedBookIds: [], extraAllowed: 0 }
+        dailyListen: { date: getTodayKey(), listenedBookIds: [], extraListens: 0 }
       };
       store.activeProfileId = id;
       input.value = "";
@@ -907,6 +965,7 @@
 
     /* Backup / Restore Functions */
     function openBackupModal() {
+      updateParentListenUI();
       document.getElementById("backupCodeBox").value = btoa(unescape(encodeURIComponent(JSON.stringify(store))));
       document.getElementById("restoreCodeBox").value = "";
       document.getElementById("backupModal").classList.remove("hidden");
@@ -941,7 +1000,7 @@
           ? JSON.parse(raw)
           : JSON.parse(decodeURIComponent(escape(atob(raw))));
         if (parsed && parsed.profiles) {
-          Object.values(parsed.profiles).forEach(normalizeDailyTracker);
+          Object.values(parsed.profiles).forEach(normalizeListenTracker);
           store = parsed;
           saveStore();
           closeBackupModal();
@@ -1034,16 +1093,12 @@
       pageItems.forEach(book => {
         const record = profile.books[book.id];
         const starsEarned = record ? record.stars : 0;
-        const lockedToday = hasReachedDailyLimit(profile, book.id);
-        const starText = lockedToday
-          ? "Limit Reached 🔒"
-          : (starsEarned > 0
-              ? "⭐".repeat(starsEarned) + ` (${record.bestScore}/${book.quiz.length})`
-              : "New Story ✨");
+        const starText = starsEarned > 0
+          ? "⭐".repeat(starsEarned) + ` (${record.bestScore}/${book.quiz.length})`
+          : "New Story ✨";
 
         const card = document.createElement("div");
         card.className = "book-card";
-        if (lockedToday) card.style.opacity = "0.72";
         card.onclick = () => openBook(book.id);
         card.innerHTML = `
           <div class="book-cover" style="background: ${book.coverBg};">
@@ -1065,16 +1120,6 @@
 
     function openBook(bookId) {
       stopSpeech();
-      const profile = getActiveProfile();
-      if (hasReachedDailyLimit(profile, bookId)) {
-        alert(`You've already opened ${getDailyLimitForProfile(profile)} stories today! Practice reading or come back tomorrow for more.`);
-        return;
-      }
-
-      if (!profile.daily.openedBookIds.includes(bookId)) {
-        profile.daily.openedBookIds.push(bookId);
-      }
-
       currentBook = BOOKS_DATA.find(b => b.id === bookId);
       currentPage = 0;
       recordReadingActivity();
@@ -1094,6 +1139,7 @@
       document.getElementById("pageIndicator").textContent = `Page ${currentPage + 1} of ${totalPages}`;
       document.getElementById("readerProgress").style.width = `${((currentPage + 1) / totalPages) * 100}%`;
       document.getElementById("storyPageText").textContent = currentBook.pages[currentPage];
+      updateReadAloudUI();
 
       document.getElementById("prevPageBtn").disabled = currentPage === 0;
       const nextBtn = document.getElementById("nextPageBtn");
