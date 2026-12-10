@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Story Quest — Grade 2 Reading Club</title>
+  <title>Story Quest — Reading, Literature & Grammar Club</title>
   <style>
     :root {
       --bg: #fdf8f2;
@@ -49,8 +49,33 @@
       cursor: pointer;
     }
     .brand-icon { font-size: 32px; }
-    .brand h1 { margin: 0; font-size: 1.4rem; color: #1e1b4b; }
-    .brand p { margin: 0; font-size: 0.85rem; color: var(--muted); }
+    .brand h1 { margin: 0; font-size: 1.35rem; color: #1e1b4b; }
+    .brand p { margin: 0; font-size: 0.83rem; color: var(--muted); }
+
+    .edition-switch {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 999px;
+      border: 2px solid #e2e8f0;
+      gap: 4px;
+    }
+    .edition-btn {
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-weight: 800;
+      font-size: 0.86rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .edition-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.3);
+    }
 
     .stats-bar {
       display: flex;
@@ -64,7 +89,7 @@
       font-weight: 700;
       padding: 6px 13px;
       border-radius: 999px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -88,21 +113,32 @@
       border: 2px solid #cbd5e1;
       background: #ffffff;
       color: #1e293b;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
-      max-width: 210px;
+      max-width: 195px;
       cursor: pointer;
     }
 
     main {
       max-width: 1020px;
-      margin: 28px auto;
+      margin: 26px auto;
       padding: 0 20px 60px;
     }
 
     .shelf-intro { text-align: center; margin-bottom: 20px; }
-    .shelf-intro h2 { font-size: 1.8rem; margin: 0 0 6px; color: #1e1b4b; }
-    .shelf-intro p { margin: 0; color: var(--muted); font-size: 1.05rem; }
+    .shelf-intro h2 { font-size: 1.75rem; margin: 0 0 6px; color: #1e1b4b; }
+    .shelf-intro p { margin: 0; color: var(--muted); font-size: 1.02rem; }
+
+    .edition-badge-tag {
+      display: inline-block;
+      background: #eef2ff;
+      color: #3730a3;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
 
     .search-row {
       display: flex;
@@ -151,7 +187,7 @@
 
     .book-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
       gap: 22px;
     }
 
@@ -236,7 +272,7 @@
       border-radius: 22px;
       padding: 32px;
       box-shadow: var(--shadow);
-      max-width: 740px;
+      max-width: 760px;
       margin: 0 auto;
     }
 
@@ -247,6 +283,17 @@
       margin-bottom: 18px;
       gap: 12px;
       flex-wrap: wrap;
+    }
+
+    .grammar-spotlight {
+      background: #eef2ff;
+      border: 2px solid #c7d2fe;
+      color: #1e1b4b;
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-top: 14px;
+      font-size: 0.92rem;
+      text-align: left;
     }
 
     .audio-bar {
@@ -312,7 +359,7 @@
     }
 
     .story-page-text {
-      font-size: 1.35rem;
+      font-size: 1.28rem;
       line-height: 1.85;
       color: #1e293b;
       background: #fffcf7;
@@ -320,13 +367,13 @@
       border-radius: 16px;
       padding: 28px;
       margin: 20px 0 28px;
-      min-height: 210px;
+      min-height: 220px;
       display: flex;
       align-items: center;
     }
 
     .reader-controls { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .quiz-question { font-size: 1.3rem; font-weight: 800; margin: 16px 0 20px; color: #0f172a; }
+    .quiz-question { font-size: 1.25rem; font-weight: 800; margin: 16px 0 20px; color: #0f172a; }
     .options-list { display: flex; flex-direction: column; gap: 12px; }
 
     .option-btn {
@@ -334,8 +381,8 @@
       background: #f8fafc;
       border: 2px solid #cbd5e1;
       border-radius: 14px;
-      padding: 16px 18px;
-      font-size: 1.1rem;
+      padding: 15px 18px;
+      font-size: 1.06rem;
       font-weight: 600;
       color: #1e293b;
       cursor: pointer;
@@ -345,7 +392,7 @@
     .option-btn.correct { background: var(--success-bg); border-color: var(--success); color: #14532d; }
     .option-btn.wrong { background: var(--danger-bg); border-color: var(--danger); color: #7f1d1d; }
 
-    .feedback-box { margin-top: 20px; padding: 16px 18px; border-radius: 14px; font-size: 1.05rem; }
+    .feedback-box { margin-top: 20px; padding: 16px 18px; border-radius: 14px; font-size: 1.02rem; }
     .feedback-box.good { background: var(--success-bg); color: #14532d; border: 1px solid #86efac; }
     .feedback-box.try { background: #fef3c7; color: #78350f; border: 1px solid #fcd34d; }
 
@@ -424,7 +471,7 @@
 
     @media (max-width: 600px) {
       .reader-box { padding: 20px; }
-      .story-page-text { font-size: 1.18rem; padding: 20px; }
+      .story-page-text { font-size: 1.15rem; padding: 20px; }
     }
   </style>
 </head>
@@ -435,9 +482,15 @@
       <span class="brand-icon">📚</span>
       <div>
         <h1>Story Quest</h1>
-        <p>Read any book, listen to up to 3 a day!</p>
+        <p id="headerSub">Grade 2 & Class 3 Literature Club</p>
       </div>
     </div>
+
+    <div class="edition-switch" role="group" aria-label="Select Reading Level">
+      <button class="edition-btn active" id="edBtnG2" onclick="setEdition('Grade 2')">📘 Grade 2</button>
+      <button class="edition-btn" id="edBtnG3" onclick="setEdition('Grade 3')">🎓 Class 3 Lit & Grammar</button>
+    </div>
+
     <div class="stats-bar">
       <button class="pill profile-pill" id="activeProfilePill" onclick="openProfileModal()">🦄 Reader 1 ▾</button>
       <select id="voiceSelect" class="voice-select" title="Choose reading voice" onchange="onVoiceChange()"></select>
@@ -452,24 +505,19 @@
   <main>
     <section id="shelfView">
       <div class="shelf-intro">
+        <span class="edition-badge-tag" id="editionTag">📘 Grade 2 Storybook Library</span>
         <h2 id="welcomeHeading">Pick a Book to Read</h2>
-        <p>Read as many stories as you like today—and use Read Aloud on up to 3 stories a day!</p>
+        <p id="editionDesc">Read as many stories as you like today—and use Read Aloud on up to 3 stories a day!</p>
       </div>
 
       <div class="search-row">
-        <input type="text" id="searchInput" class="search-input" placeholder="Search stories by title or animal..." oninput="onSearchChange()" />
+        <input type="text" id="searchInput" class="search-input" placeholder="Search stories by title, topic, or grammar skill..." oninput="onSearchChange()" />
         <button class="btn btn-secondary" id="unreadToggleBtn" onclick="toggleUnreadOnly()">✨ Unread Only: Off</button>
         <button class="btn btn-primary" onclick="pickNextStory()">🎲 Surprise Me!</button>
       </div>
 
       <div class="toolbar">
-        <div class="filters" id="categoryFilters">
-          <button class="filter-btn active" data-cat="All" onclick="setCategory('All')">All Stories</button>
-          <button class="filter-btn" data-cat="Folktales" onclick="setCategory('Folktales')">Folktales</button>
-          <button class="filter-btn" data-cat="Animals & Nature" onclick="setCategory('Animals & Nature')">Animals & Nature</button>
-          <button class="filter-btn" data-cat="Magical & Mystery" onclick="setCategory('Magical & Mystery')">Magical & Mystery</button>
-          <button class="filter-btn" data-cat="Science & Space" onclick="setCategory('Science & Space')">Science & Space</button>
-        </div>
+        <div class="filters" id="categoryFilters"></div>
       </div>
 
       <div class="book-grid" id="bookGrid"></div>
@@ -493,6 +541,7 @@
         <div class="story-header">
           <div class="big-emoji" id="readerEmoji"></div>
           <h2 id="readerTitle"></h2>
+          <div class="grammar-spotlight hidden" id="grammarSpotlight"></div>
           <div class="audio-bar">
             <button class="btn btn-secondary" id="readPageBtn" onclick="speakCurrentPage()">🔊 Read Page</button>
             <button class="btn btn-secondary" id="stopSpeechBtn" onclick="stopSpeech()">⏹ Stop</button>
@@ -590,19 +639,33 @@
     </div>
   </div>
 
+  <!-- Grade 2 Batches -->
   <script src="books-batch1.js?v=1"></script>
   <script src="books-batch2.js?v=1"></script>
   <script src="books-batch3.js?v=1"></script>
   <script src="books-batch4.js?v=2"></script>
   <script src="books-batch5.js?v=1"></script>
+  <!-- Grade 3 Literature & Grammar Batches -->
+  <script src="books-g3-batch1.js?v=1"></script>
+  <script src="books-g3-batch2.js?v=1"></script>
+  <script src="books-g3-batch3.js?v=1"></script>
+
   <script>
-    const BOOKS_DATA = [
+    const G2_BOOKS = [
       ...(typeof BATCH_1 !== "undefined" ? BATCH_1 : []),
       ...(typeof BATCH_2 !== "undefined" ? BATCH_2 : []),
       ...(typeof BATCH_3 !== "undefined" ? BATCH_3 : []),
       ...(typeof BATCH_4 !== "undefined" ? BATCH_4 : []),
       ...(typeof BATCH_5 !== "undefined" ? BATCH_5 : [])
-    ];
+    ].map(b => ({ ...b, edition: "Grade 2" }));
+
+    const G3_BOOKS = [
+      ...(typeof G3_BATCH_1 !== "undefined" ? G3_BATCH_1 : []),
+      ...(typeof G3_BATCH_2 !== "undefined" ? G3_BATCH_2 : []),
+      ...(typeof G3_BATCH_3 !== "undefined" ? G3_BATCH_3 : [])
+    ].map(b => ({ ...b, edition: "Grade 3" }));
+
+    const ALL_BOOKS = [...G2_BOOKS, ...G3_BOOKS];
 
     const PROFILES_KEY = "story_quest_profiles_v3";
     const LEGACY_KEY = "story_quest_progress_v2";
@@ -630,12 +693,8 @@
           extraListens: 0
         };
       }
-      if (!Array.isArray(profile.dailyListen.listenedBookIds)) {
-        profile.dailyListen.listenedBookIds = [];
-      }
-      if (typeof profile.dailyListen.extraListens !== "number") {
-        profile.dailyListen.extraListens = 0;
-      }
+      if (!Array.isArray(profile.dailyListen.listenedBookIds)) profile.dailyListen.listenedBookIds = [];
+      if (typeof profile.dailyListen.extraListens !== "number") profile.dailyListen.extraListens = 0;
       if (typeof profile.voiceName !== "string") profile.voiceName = "";
     }
 
@@ -678,6 +737,18 @@
     let selectedNewAvatar = AVATARS[0];
     let availableVoices = [];
 
+    let activeEdition = "Grade 2";
+    let activeCategory = "All";
+    let unreadOnly = false;
+    let searchQuery = "";
+    let shelfPage = 1;
+
+    let currentBook = null;
+    let currentPage = 0;
+    let currentQIndex = 0;
+    let quizScore = 0;
+    let answeredCurrent = false;
+
     function getActiveProfile() {
       const prof = store.profiles[store.activeProfileId] || Object.values(store.profiles)[0];
       normalizeListenTracker(prof);
@@ -688,6 +759,46 @@
       localStorage.setItem(PROFILES_KEY, JSON.stringify(store));
       updateHeaderStats();
       updateParentListenUI();
+    }
+
+    function getEditionBooks() {
+      return activeEdition === "Grade 3" ? G3_BOOKS : G2_BOOKS;
+    }
+
+    function setEdition(edition) {
+      stopSpeech();
+      activeEdition = edition;
+      activeCategory = "All";
+      shelfPage = 1;
+      document.getElementById("edBtnG2").classList.toggle("active", edition === "Grade 2");
+      document.getElementById("edBtnG3").classList.toggle("active", edition === "Grade 3");
+
+      const tag = document.getElementById("editionTag");
+      const desc = document.getElementById("editionDesc");
+      if (edition === "Grade 3") {
+        tag.textContent = "🎓 Class 3 Literature & Grammar Edition";
+        desc.textContent = "Longer chapter stories with Grade 3 vocabulary, figurative language, and grammar challenges!";
+      } else {
+        tag.textContent = "📘 Grade 2 Storybook Library";
+        desc.textContent = "Read as many stories as you like today—and use Read Aloud on up to 3 stories a day!";
+      }
+
+      renderCategoryPills();
+      showShelf();
+    }
+
+    function renderCategoryPills() {
+      const container = document.getElementById("categoryFilters");
+      const books = getEditionBooks();
+      const cats = ["All", ...new Set(books.map(b => b.category))];
+      container.innerHTML = "";
+      cats.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.className = `filter-btn ${cat === activeCategory ? "active" : ""}`;
+        btn.textContent = cat === "All" ? "All Stories" : cat;
+        btn.onclick = () => setCategory(cat);
+        container.appendChild(btn);
+      });
     }
 
     /* Voice Selection & Daily Read-Aloud Quota */
@@ -832,17 +943,6 @@
       window.speechSynthesis.onvoiceschanged = populateVoiceDropdown;
     }
 
-    let activeCategory = "All";
-    let unreadOnly = false;
-    let searchQuery = "";
-    let shelfPage = 1;
-
-    let currentBook = null;
-    let currentPage = 0;
-    let currentQIndex = 0;
-    let quizScore = 0;
-    let answeredCurrent = false;
-
     function recordReadingActivity() {
       const profile = getActiveProfile();
       const today = getTodayKey();
@@ -855,14 +955,18 @@
 
     function updateHeaderStats() {
       const profile = getActiveProfile();
-      let totalStars = 0;
-      let completedCount = 0;
-      BOOKS_DATA.forEach(book => {
+      const editionBooks = getEditionBooks();
+
+      let totalStarsAll = 0;
+      ALL_BOOKS.forEach(book => {
         const record = profile.books[book.id];
-        if (record && record.stars > 0) {
-          totalStars += record.stars;
-          completedCount++;
-        }
+        if (record && record.stars > 0) totalStarsAll += record.stars;
+      });
+
+      let completedInEdition = 0;
+      editionBooks.forEach(book => {
+        const record = profile.books[book.id];
+        if (record && record.stars > 0) completedInEdition++;
       });
 
       const listenUsed = profile.dailyListen.listenedBookIds.length;
@@ -875,8 +979,8 @@
       document.getElementById("activeProfilePill").textContent = `${profile.avatar} ${profile.name} ▾`;
       document.getElementById("welcomeHeading").textContent = `Welcome back, ${profile.name}! Pick a Book`;
       document.getElementById("streakPill").textContent = `🔥 ${profile.streak || 0}-Day Streak`;
-      document.getElementById("totalStarsPill").textContent = `⭐ ${totalStars} Stars`;
-      document.getElementById("booksCompletedPill").textContent = `📖 ${completedCount} / ${BOOKS_DATA.length} Books`;
+      document.getElementById("totalStarsPill").textContent = `⭐ ${totalStarsAll} Stars`;
+      document.getElementById("booksCompletedPill").textContent = `📖 ${completedInEdition} / ${editionBooks.length} (${activeEdition})`;
     }
 
     /* Profile Modal Functions */
@@ -1015,11 +1119,12 @@
     /* Bookshelf, Reader & Quiz */
     function getFilteredBooks() {
       const profile = getActiveProfile();
-      return BOOKS_DATA.filter(book => {
+      const pool = getEditionBooks();
+      return pool.filter(book => {
         if (activeCategory !== "All" && book.category !== activeCategory) return false;
         if (unreadOnly && profile.books[book.id] && profile.books[book.id].stars > 0) return false;
         if (searchQuery) {
-          const hay = `${book.title} ${book.origin} ${book.badge}`.toLowerCase();
+          const hay = `${book.title} ${book.origin} ${book.badge} ${book.grammarFocus || ""}`.toLowerCase();
           if (!hay.includes(searchQuery)) return false;
         }
         return true;
@@ -1029,9 +1134,7 @@
     function setCategory(cat) {
       activeCategory = cat;
       shelfPage = 1;
-      document.querySelectorAll(".filter-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.cat === cat);
-      });
+      renderCategoryPills();
       renderShelf();
     }
 
@@ -1059,8 +1162,9 @@
 
     function pickNextStory() {
       const profile = getActiveProfile();
-      const unread = BOOKS_DATA.filter(b => !profile.books[b.id] || profile.books[b.id].stars === 0);
-      const pool = unread.length > 0 ? unread : BOOKS_DATA;
+      const poolBooks = getEditionBooks();
+      const unread = poolBooks.filter(b => !profile.books[b.id] || profile.books[b.id].stars === 0);
+      const pool = unread.length > 0 ? unread : poolBooks;
       if (pool.length === 0) return;
       const choice = pool[Math.floor(Math.random() * pool.length)];
       openBook(choice.id);
@@ -1120,7 +1224,7 @@
 
     function openBook(bookId) {
       stopSpeech();
-      currentBook = BOOKS_DATA.find(b => b.id === bookId);
+      currentBook = ALL_BOOKS.find(b => b.id === bookId);
       currentPage = 0;
       recordReadingActivity();
       saveStore();
@@ -1130,6 +1234,15 @@
       document.getElementById("readerView").classList.remove("hidden");
       document.getElementById("readerEmoji").textContent = currentBook.emoji;
       document.getElementById("readerTitle").textContent = currentBook.title;
+
+      const spotlight = document.getElementById("grammarSpotlight");
+      if (currentBook.grammarFocus) {
+        spotlight.innerHTML = `<strong>💡 Class 3 Grammar & Language Focus:</strong> ${currentBook.grammarFocus}`;
+        spotlight.classList.remove("hidden");
+      } else {
+        spotlight.classList.add("hidden");
+      }
+
       renderPage();
     }
 
@@ -1144,7 +1257,7 @@
       document.getElementById("prevPageBtn").disabled = currentPage === 0;
       const nextBtn = document.getElementById("nextPageBtn");
       if (currentPage === totalPages - 1) {
-        nextBtn.textContent = "Take the Quiz! 🎯";
+        nextBtn.textContent = "Take the Lit & Grammar Quiz! 🎯";
         nextBtn.className = "btn btn-success";
       } else {
         nextBtn.textContent = "Next Page →";
@@ -1248,12 +1361,12 @@
 
       if (pct >= 0.85) {
         stars = 3;
-        headline = "Superstar Reader! 🌟";
-        msg = "You remembered almost every single detail from the story!";
+        headline = "Superstar Scholar! 🌟";
+        msg = "You nailed both the reading comprehension and the grammar challenges!";
       } else if (pct >= 0.6) {
         stars = 2;
         headline = "Great Job! 👏";
-        msg = "You understood the story really well! Try again anytime if you want all 3 stars.";
+        msg = "Strong reading and grammar work! Try again anytime if you want all 3 stars.";
       }
 
       document.getElementById("summaryStars").textContent = "⭐".repeat(stars);
@@ -1272,6 +1385,7 @@
 
     saveStore();
     populateVoiceDropdown();
+    renderCategoryPills();
     showShelf();
   </script>
 </body>
