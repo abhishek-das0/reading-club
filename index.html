@@ -71,6 +71,8 @@
     }
     .pill.books-pill { background: #e0e7ff; color: #3730a3; }
     .pill.streak-pill { background: #ffedd5; color: #9a3412; }
+    .pill.limit-pill { background: #dcfce7; color: #166534; }
+    .pill.limit-pill.full { background: #fee2e2; color: #991b1b; }
     .pill.profile-pill {
       background: #f3e8ff;
       color: #6b21a8;
@@ -79,6 +81,18 @@
       transition: transform 0.1s ease;
     }
     .pill.profile-pill:hover { transform: scale(1.03); }
+
+    .voice-select {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      font-size: 0.86rem;
+      font-weight: 700;
+      max-width: 210px;
+      cursor: pointer;
+    }
 
     main {
       max-width: 1020px;
@@ -89,6 +103,20 @@
     .shelf-intro { text-align: center; margin-bottom: 20px; }
     .shelf-intro h2 { font-size: 1.8rem; margin: 0 0 6px; color: #1e1b4b; }
     .shelf-intro p { margin: 0; color: var(--muted); font-size: 1.05rem; }
+
+    .limit-banner {
+      background: #fffbeb;
+      border: 2px solid #fcd34d;
+      color: #78350f;
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
 
     .search-row {
       display: flex;
@@ -232,6 +260,15 @@
       align-items: center;
       margin-bottom: 18px;
       gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .audio-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
     }
 
     .btn {
@@ -253,6 +290,8 @@
     .btn-secondary:hover { background: #e2e8f0; }
     .btn-success { background: var(--success); color: #ffffff; }
     .btn-success:hover { background: #15803d; }
+    .btn-warn { background: #f59e0b; color: #ffffff; }
+    .btn-warn:hover { background: #d97706; }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .progress-track {
@@ -321,7 +360,6 @@
     .score-big { font-size: 2.2rem; font-weight: 900; color: var(--primary); margin: 6px 0; }
     .score-actions { display: flex; justify-content: center; gap: 14px; margin-top: 26px; flex-wrap: wrap; }
 
-    /* Modal Styles for Profiles & Backup */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -347,12 +385,7 @@
       margin-bottom: 16px;
     }
     .modal-header h3 { margin: 0; font-size: 1.35rem; color: #1e1b4b; }
-    .profile-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
+    .profile-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
     .profile-item {
       display: flex;
       justify-content: space-between;
@@ -404,6 +437,8 @@
     </div>
     <div class="stats-bar">
       <button class="pill profile-pill" id="activeProfilePill" onclick="openProfileModal()">🦄 Reader 1 ▾</button>
+      <select id="voiceSelect" class="voice-select" title="Choose reading voice" onchange="onVoiceChange()"></select>
+      <div class="pill limit-pill" id="dailyLimitPill">📚 0 / 3 Today</div>
       <div class="pill streak-pill" id="streakPill">🔥 0-Day Streak</div>
       <div class="pill books-pill" id="booksCompletedPill">📖 0 / 0 Books</div>
       <div class="pill" id="totalStarsPill">⭐ 0 Stars</div>
@@ -415,7 +450,15 @@
     <section id="shelfView">
       <div class="shelf-intro">
         <h2 id="welcomeHeading">Pick a Book to Read</h2>
-        <p>Finish the story to unlock the quiz and earn up to 3 stars!</p>
+        <p>Up to 3 new stories a day so you practice reading out loud too!</p>
+      </div>
+
+      <div id="limitBanner" class="limit-banner hidden">
+        <div>
+          <strong>🎉 You've started all 3 stories for today!</strong>
+          <div style="font-size: 0.9rem;">Come back tomorrow for more new books, or replay a story you already opened today.</div>
+        </div>
+        <button class="btn btn-warn" onclick="parentAllowExtraStory()">🔓 Parent: Allow +1 Story</button>
       </div>
 
       <div class="search-row">
@@ -455,6 +498,10 @@
         <div class="story-header">
           <div class="big-emoji" id="readerEmoji"></div>
           <h2 id="readerTitle"></h2>
+          <div class="audio-bar">
+            <button class="btn btn-secondary" id="readPageBtn" onclick="speakCurrentPage()">🔊 Read Page</button>
+            <button class="btn btn-secondary" id="stopSpeechBtn" onclick="stopSpeech()">⏹ Stop</button>
+          </div>
         </div>
         <div class="story-page-text" id="storyPageText"></div>
         <div class="reader-controls">
@@ -555,6 +602,32 @@
     const LEGACY_KEY = "story_quest_progress_v2";
     const AVATARS = ["🦄", "🦖", "🦊", "🚀", "🐼", "🐬", "🦁", "🦋"];
     const BOOKS_PER_SHELF = 12;
+    const DAILY_STORY_LIMIT = 3;
+
+    function getTodayKey() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    }
+
+    function getYesterdayKey() {
+      const d = new Date();
+      d.setDate(d.getDate() - 1);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function normalizeDailyTracker(profile) {
+      const today = getTodayKey();
+      if (!profile.daily || profile.daily.date !== today) {
+        profile.daily = {
+          date: today,
+          openedBookIds: [],
+          extraAllowed: 0
+        };
+      }
+      if (!Array.isArray(profile.daily.openedBookIds)) profile.daily.openedBookIds = [];
+      if (typeof profile.daily.extraAllowed !== "number") profile.daily.extraAllowed = 0;
+      if (typeof profile.voiceName !== "string") profile.voiceName = "";
+    }
 
     function loadAppStore() {
       const saved = localStorage.getItem(PROFILES_KEY);
@@ -562,14 +635,14 @@
         try {
           const parsed = JSON.parse(saved);
           if (parsed && parsed.profiles && Object.keys(parsed.profiles).length > 0) {
+            Object.values(parsed.profiles).forEach(normalizeDailyTracker);
             return parsed;
           }
         } catch (e) {}
       }
-      // Migrate any existing v2 progress into the default profile automatically
       const legacy = JSON.parse(localStorage.getItem(LEGACY_KEY) || '{"books":{},"streak":0,"lastReadDate":null}');
       const defaultId = "reader-1";
-      return {
+      const base = {
         activeProfileId: defaultId,
         profiles: {
           [defaultId]: {
@@ -578,22 +651,127 @@
             avatar: "🦄",
             books: legacy.books || {},
             streak: legacy.streak || 0,
-            lastReadDate: legacy.lastReadDate || null
+            lastReadDate: legacy.lastReadDate || null,
+            voiceName: "",
+            daily: { date: getTodayKey(), openedBookIds: [], extraAllowed: 0 }
           }
         }
       };
+      return base;
     }
 
     let store = loadAppStore();
     let selectedNewAvatar = AVATARS[0];
+    let availableVoices = [];
 
     function getActiveProfile() {
-      return store.profiles[store.activeProfileId] || Object.values(store.profiles)[0];
+      const prof = store.profiles[store.activeProfileId] || Object.values(store.profiles)[0];
+      normalizeDailyTracker(prof);
+      return prof;
     }
 
     function saveStore() {
       localStorage.setItem(PROFILES_KEY, JSON.stringify(store));
       updateHeaderStats();
+    }
+
+    /* Voice Selection & Speech Synthesis */
+    function populateVoiceDropdown() {
+      if (!("speechSynthesis" in window)) return;
+      const rawVoices = window.speechSynthesis.getVoices() || [];
+      const englishVoices = rawVoices.filter(v => /^en[-_]/i.test(v.lang));
+      const pool = englishVoices.length > 0 ? englishVoices : rawVoices;
+
+      // Rank preferred kid-friendly voices first (Google US English, Samantha, etc.)
+      availableVoices = [...pool].sort((a, b) => {
+        const score = v => {
+          if (/google us english/i.test(v.name)) return 0;
+          if (/samantha/i.test(v.name)) return 1;
+          if (/en[-_]US/i.test(v.lang)) return 2;
+          return 3;
+        };
+        return score(a) - score(b) || a.name.localeCompare(b.name);
+      });
+
+      const select = document.getElementById("voiceSelect");
+      const profile = getActiveProfile();
+      select.innerHTML = "";
+
+      if (availableVoices.length === 0) {
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "Default Voice";
+        select.appendChild(opt);
+        return;
+      }
+
+      availableVoices.forEach(v => {
+        const opt = document.createElement("option");
+        opt.value = v.name;
+        opt.textContent = v.name;
+        select.appendChild(opt);
+      });
+
+      if (profile.voiceName && availableVoices.some(v => v.name === profile.voiceName)) {
+        select.value = profile.voiceName;
+      } else {
+        select.value = availableVoices[0].name;
+        profile.voiceName = availableVoices[0].name;
+        saveStore();
+      }
+    }
+
+    function onVoiceChange() {
+      const profile = getActiveProfile();
+      profile.voiceName = document.getElementById("voiceSelect").value;
+      saveStore();
+      if (window.speechSynthesis && window.speechSynthesis.speaking) {
+        stopSpeech();
+        speakCurrentPage();
+      }
+    }
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function speakCurrentPage() {
+      if (!("speechSynthesis" in window) || !currentBook) return;
+      stopSpeech();
+      const text = currentBook.pages[currentPage];
+      const utter = new SpeechSynthesisUtterance(text);
+      const profile = getActiveProfile();
+      const chosen = availableVoices.find(v => v.name === (profile.voiceName || document.getElementById("voiceSelect").value));
+      if (chosen) utter.voice = chosen;
+      utter.rate = 0.95;
+      utter.pitch = 1.05;
+      window.speechSynthesis.speak(utter);
+    }
+
+    if ("speechSynthesis" in window) {
+      populateVoiceDropdown();
+      window.speechSynthesis.onvoiceschanged = populateVoiceDropdown;
+    }
+
+    /* Daily 3-Story Cap Helpers */
+    function getDailyLimitForProfile(profile) {
+      normalizeDailyTracker(profile);
+      return DAILY_STORY_LIMIT + (profile.daily.extraAllowed || 0);
+    }
+
+    function hasReachedDailyLimit(profile, bookId) {
+      normalizeDailyTracker(profile);
+      if (profile.daily.openedBookIds.includes(bookId)) return false;
+      return profile.daily.openedBookIds.length >= getDailyLimitForProfile(profile);
+    }
+
+    function parentAllowExtraStory() {
+      const profile = getActiveProfile();
+      profile.daily.extraAllowed = (profile.daily.extraAllowed || 0) + 1;
+      saveStore();
+      renderShelf();
     }
 
     let activeCategory = "All";
@@ -606,17 +784,6 @@
     let currentQIndex = 0;
     let quizScore = 0;
     let answeredCurrent = false;
-
-    function getTodayKey() {
-      const now = new Date();
-      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-    }
-
-    function getYesterdayKey() {
-      const d = new Date();
-      d.setDate(d.getDate() - 1);
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-    }
 
     function recordReadingActivity() {
       const profile = getActiveProfile();
@@ -639,6 +806,16 @@
           completedCount++;
         }
       });
+
+      const usedToday = profile.daily.openedBookIds.length;
+      const capToday = getDailyLimitForProfile(profile);
+      const limitPill = document.getElementById("dailyLimitPill");
+      limitPill.textContent = `📚 ${usedToday} / ${capToday} Today`;
+      limitPill.classList.toggle("full", usedToday >= capToday);
+
+      const banner = document.getElementById("limitBanner");
+      if (banner) banner.classList.toggle("hidden", usedToday < capToday);
+
       document.getElementById("activeProfilePill").textContent = `${profile.avatar} ${profile.name} ▾`;
       document.getElementById("welcomeHeading").textContent = `Welcome back, ${profile.name}! Pick a Book`;
       document.getElementById("streakPill").textContent = `🔥 ${profile.streak || 0}-Day Streak`;
@@ -661,6 +838,7 @@
       const list = document.getElementById("profileList");
       list.innerHTML = "";
       Object.values(store.profiles).forEach(prof => {
+        normalizeDailyTracker(prof);
         const stars = Object.values(prof.books || {}).reduce((sum, b) => sum + (b.stars || 0), 0);
         const isCurrent = prof.id === store.activeProfileId;
         const row = document.createElement("div");
@@ -671,7 +849,7 @@
             <span style="font-size:1.6rem;">${prof.avatar}</span>
             <div>
               <strong>${prof.name}</strong>
-              <div style="font-size:0.82rem; color:var(--muted);">⭐ ${stars} Stars • 🔥 ${prof.streak || 0}-Day Streak</div>
+              <div style="font-size:0.82rem; color:var(--muted);">⭐ ${stars} Stars • 📚 ${prof.daily.openedBookIds.length}/${getDailyLimitForProfile(prof)} Today</div>
             </div>
           </div>
           <span style="font-weight:700; color:var(--primary);">${isCurrent ? "Active ✓" : "Switch"}</span>
@@ -707,7 +885,9 @@
         avatar: selectedNewAvatar,
         books: {},
         streak: 0,
-        lastReadDate: null
+        lastReadDate: null,
+        voiceName: getActiveProfile().voiceName || "",
+        daily: { date: getTodayKey(), openedBookIds: [], extraAllowed: 0 }
       };
       store.activeProfileId = id;
       input.value = "";
@@ -717,8 +897,10 @@
     }
 
     function switchProfile(id) {
+      stopSpeech();
       store.activeProfileId = id;
       saveStore();
+      populateVoiceDropdown();
       closeProfileModal();
       showShelf();
     }
@@ -759,6 +941,7 @@
           ? JSON.parse(raw)
           : JSON.parse(decodeURIComponent(escape(atob(raw))));
         if (parsed && parsed.profiles) {
+          Object.values(parsed.profiles).forEach(normalizeDailyTracker);
           store = parsed;
           saveStore();
           closeBackupModal();
@@ -825,6 +1008,7 @@
     }
 
     function showShelf() {
+      stopSpeech();
       document.getElementById("shelfView").classList.remove("hidden");
       document.getElementById("readerView").classList.add("hidden");
       document.getElementById("quizView").classList.add("hidden");
@@ -850,12 +1034,16 @@
       pageItems.forEach(book => {
         const record = profile.books[book.id];
         const starsEarned = record ? record.stars : 0;
-        const starText = starsEarned > 0
-          ? "⭐".repeat(starsEarned) + ` (${record.bestScore}/${book.quiz.length})`
-          : "New Story ✨";
+        const lockedToday = hasReachedDailyLimit(profile, book.id);
+        const starText = lockedToday
+          ? "Limit Reached 🔒"
+          : (starsEarned > 0
+              ? "⭐".repeat(starsEarned) + ` (${record.bestScore}/${book.quiz.length})`
+              : "New Story ✨");
 
         const card = document.createElement("div");
         card.className = "book-card";
+        if (lockedToday) card.style.opacity = "0.72";
         card.onclick = () => openBook(book.id);
         card.innerHTML = `
           <div class="book-cover" style="background: ${book.coverBg};">
@@ -876,9 +1064,22 @@
     }
 
     function openBook(bookId) {
+      stopSpeech();
+      const profile = getActiveProfile();
+      if (hasReachedDailyLimit(profile, bookId)) {
+        alert(`You've already opened ${getDailyLimitForProfile(profile)} stories today! Practice reading or come back tomorrow for more.`);
+        return;
+      }
+
+      if (!profile.daily.openedBookIds.includes(bookId)) {
+        profile.daily.openedBookIds.push(bookId);
+      }
+
       currentBook = BOOKS_DATA.find(b => b.id === bookId);
       currentPage = 0;
       recordReadingActivity();
+      saveStore();
+
       document.getElementById("shelfView").classList.add("hidden");
       document.getElementById("quizView").classList.add("hidden");
       document.getElementById("readerView").classList.remove("hidden");
@@ -888,6 +1089,7 @@
     }
 
     function renderPage() {
+      stopSpeech();
       const totalPages = currentBook.pages.length;
       document.getElementById("pageIndicator").textContent = `Page ${currentPage + 1} of ${totalPages}`;
       document.getElementById("readerProgress").style.width = `${((currentPage + 1) / totalPages) * 100}%`;
@@ -915,6 +1117,7 @@
     }
 
     function startQuiz() {
+      stopSpeech();
       currentQIndex = 0;
       quizScore = 0;
       document.getElementById("readerView").classList.add("hidden");
@@ -1022,6 +1225,7 @@
     }
 
     saveStore();
+    populateVoiceDropdown();
     showShelf();
   </script>
 </body>
