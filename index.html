@@ -569,7 +569,7 @@
 
     <div class="stats-bar">
       <button class="pill profile-pill" id="activeProfilePill" onclick="openProfileModal()">🦄 Reader 1 ▾</button>
-      <button class="pill pet-pill" id="petSanctuaryPill" onclick="openProfileModal(true)">🐾 Pets (🪙 0)</button>
+      <button class="pill pet-pill" id="petSanctuaryPill" onclick="openProfileModal(true)">🐾 0/4 Pets • 🪙 0</button>
       <select id="voiceSelect" class="voice-select" title="Choose reading voice" onchange="onVoiceChange()"></select>
       <div class="pill listen-pill" id="listenLimitPill">🔊 3 / 3 Listen Left</div>
       <div class="pill streak-pill" id="streakPill">🔥 0-Day Streak</div>
@@ -684,7 +684,7 @@
   <div id="profileModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeProfileModal()">
     <div class="modal-card">
       <div class="modal-header">
-        <h3>Profile &amp; Redeem Stars</h3>
+        <h3>Profile & Redeem Stars</h3>
         <button class="btn btn-secondary" onclick="closeProfileModal()">✕</button>
       </div>
       <div class="profile-list" id="profileList"></div>
@@ -743,8 +743,8 @@
   <script src="books-g3-batch1.js?v=1"></script>
   <script src="books-g3-batch2.js?v=1"></script>
   <script src="books-g3-batch3.js?v=1"></script>
-  <!-- Reading Pet Sanctuary Module -->
-  <script src="pet.js?v=1"></script>
+  <!-- Animated Reading Pet Sanctuary Module -->
+  <script src="pet.js?v=2"></script>
 
   <script>
     const G2_BOOKS = [
@@ -1105,6 +1105,7 @@
       totalStarsAll += (profile.bonusTestStars || 0);
 
       const spendableStars = Math.max(0, totalStarsAll - (profile.spentStars || 0));
+      const ownedPetsCount = Object.keys(profile.ownedPets || {}).length;
 
       let completedInEdition = 0;
       editionBooks.forEach(book => {
@@ -1120,7 +1121,7 @@
       listenPill.classList.toggle("used-up", listenLeft === 0);
 
       document.getElementById("activeProfilePill").textContent = `${profile.avatar} ${profile.name} ▾`;
-      document.getElementById("petSanctuaryPill").textContent = `🐾 Pets (🪙 ${spendableStars})`;
+      document.getElementById("petSanctuaryPill").textContent = `🐾 ${ownedPetsCount}/4 Pets • 🪙 ${spendableStars}`;
       document.getElementById("welcomeHeading").textContent = `Welcome back, ${profile.name}! Pick a Book`;
       document.getElementById("streakPill").textContent = `🔥 ${profile.streak || 0}-Day Streak`;
       document.getElementById("totalStarsPill").textContent = `⭐ ${totalStarsAll} Stars`;
@@ -1152,6 +1153,7 @@
         normalizeListenTracker(prof);
         const stars = Object.values(prof.books || {}).reduce((sum, b) => sum + (b.stars || 0), 0) + (prof.bonusTestStars || 0);
         const avail = Math.max(0, stars - (prof.spentStars || 0));
+        const petsOwned = Object.keys(prof.ownedPets || {}).length;
         const cap = getListenLimitForProfile(prof);
         const listenLeft = Math.max(0, cap - prof.dailyListen.listenedBookIds.length);
         const isCurrent = prof.id === store.activeProfileId;
@@ -1163,7 +1165,7 @@
             <span style="font-size:1.6rem;">${prof.avatar}</span>
             <div>
               <strong>${prof.name}</strong>
-              <div style="font-size:0.82rem; color:var(--muted);">⭐ ${stars} Total • 🪙 ${avail} Spendable • 🔊 ${listenLeft}/${cap} Listen</div>
+              <div style="font-size:0.82rem; color:var(--muted);">⭐ ${stars} Total • 🪙 ${avail} Spendable • 🐾 ${petsOwned}/4 Pets • 🔊 ${listenLeft}/${cap}</div>
             </div>
           </div>
           <span style="font-weight:700; color:var(--primary);">${isCurrent ? "Active ✓" : "Switch"}</span>
