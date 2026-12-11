@@ -1,4 +1,4 @@
-// pet.js - Multi-Pet Sanctuary integrated with Story Quest profile.books
+// pet.js - Animated Multi-Pet Sanctuary for Story Quest
 
 const PET_CATALOG = {
   dragon:  { name: "Ember",     species: "Dragon",  stages: ["🥚", "🦎", "🐲", "🐉"] },
@@ -19,7 +19,59 @@ const PET_SHOP = [
 
 const ADOPTION_COST = 25;
 const CARE_COST = 5;
-const XP_PER_STAGE = 35; // 105 XP (55 stars care) + 25 stars adopt = 80 stars per pet
+const XP_PER_STAGE = 35;
+
+// Inject keyframe animations once
+(function injectPetStyles() {
+  if (document.getElementById("pet-anim-styles")) return;
+  const style = document.createElement("style");
+  style.id = "pet-anim-styles";
+  style.textContent = `
+    @keyframes eggWobble {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-10deg); }
+      40% { transform: rotate(10deg); }
+      60% { transform: rotate(-6deg); }
+      80% { transform: rotate(6deg); }
+    }
+    @keyframes babyHop {
+      0%, 100% { transform: translateY(0) scale(1, 1); }
+      40% { transform: translateY(-10px) scale(0.95, 1.06); }
+      70% { transform: translateY(0) scale(1.06, 0.94); }
+    }
+    @keyframes juniorFloat {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-9px) rotate(3deg); }
+    }
+    @keyframes legendaryHover {
+      0%, 100% { transform: translateY(0) scale(1); filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.7)); }
+      50% { transform: translateY(-12px) scale(1.06); filter: drop-shadow(0 6px 14px rgba(139, 92, 246, 0.85)); }
+    }
+    @keyframes petCelebrate {
+      0% { transform: scale(1) rotate(0deg); }
+      30% { transform: scale(1.32) rotate(-12deg); }
+      60% { transform: scale(1.32) rotate(12deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    @keyframes floatParticle {
+      0% { opacity: 1; transform: translateY(0) scale(0.8); }
+      100% { opacity: 0; transform: translateY(-55px) scale(1.35); }
+    }
+    .pet-stage-0 { animation: eggWobble 2.2s ease-in-out infinite; display: inline-block; }
+    .pet-stage-1 { animation: babyHop 1.5s ease-in-out infinite; display: inline-block; }
+    .pet-stage-2 { animation: juniorFloat 2.4s ease-in-out infinite; display: inline-block; }
+    .pet-stage-3 { animation: legendaryHover 2.6s ease-in-out infinite; display: inline-block; }
+    .pet-celebrate { animation: petCelebrate 0.55s ease !important; }
+    .pet-particle {
+      position: absolute;
+      font-size: 22px;
+      pointer-events: none;
+      z-index: 5;
+      animation: floatParticle 0.9s ease-out forwards;
+    }
+  `;
+  document.head.appendChild(style);
+})();
 
 function initPetProfile(profile) {
   if (!profile) return null;
@@ -45,11 +97,36 @@ function getProfileAvailableStars(profile) {
   return Math.max(0, getProfileEarnedStars(profile) - profile.spentStars);
 }
 
+function updateHeaderPetPill(profile) {
+  const pill = document.getElementById("petSanctuaryPill");
+  if (!pill || !profile) return;
+  initPetProfile(profile);
+  const ownedCount = Object.keys(profile.ownedPets).length;
+  const avail = getProfileAvailableStars(profile);
+  pill.textContent = `🐾 ${ownedCount}/4 Pets • 🪙 ${avail}`;
+}
+
+function spawnPetParticles(symbols) {
+  const stage = document.getElementById("pet-habitat-stage");
+  if (!stage) return;
+  symbols.forEach((sym, i) => {
+    const el = document.createElement("span");
+    el.className = "pet-particle";
+    el.textContent = sym;
+    el.style.left = `${32 + i * 16}%`;
+    el.style.top = "45%";
+    stage.appendChild(el);
+    setTimeout(() => el.remove(), 950);
+  });
+}
+
 function renderReadingPet(containerId, profile, onSaveCallback) {
   const container = document.getElementById(containerId);
   if (!container || !profile) return;
 
   initPetProfile(profile);
+  updateHeaderPetPill(profile);
+
   const earned = getProfileEarnedStars(profile);
   const available = getProfileAvailableStars(profile);
   const ownedKeys = Object.keys(profile.ownedPets);
@@ -58,7 +135,6 @@ function renderReadingPet(containerId, profile, onSaveCallback) {
     profile.activePetKey = ownedKeys[0];
   }
 
-  // Pet Roster / Egg Adoption Strip
   const rosterHtml = Object.entries(PET_CATALOG).map(([key, info]) => {
     const ownedData = profile.ownedPets[key];
     if (ownedData) {
@@ -86,7 +162,6 @@ function renderReadingPet(containerId, profile, onSaveCallback) {
     }
   }).join("");
 
-  // Active Pet Habitat & Boutique
   let stageHtml = "";
   if (profile.activePetKey && profile.ownedPets[profile.activePetKey]) {
     const key = profile.activePetKey;
@@ -98,13 +173,13 @@ function renderReadingPet(containerId, profile, onSaveCallback) {
     const progressPct = stageIdx === 3 ? 100 : Math.min(100, ((pet.xp % XP_PER_STAGE) / XP_PER_STAGE) * 100);
 
     stageHtml = `
-      <div style="position:relative; height:142px; background:#ffffff; border-radius:14px; display:flex; flex-direction:column; align-items:center; justify-content:center; margin:12px 0; overflow:hidden; border:1.5px solid #e2e8f0;">
-        <div style="position:absolute; font-size:70px; opacity:0.25;">${pet.bg || ""}</div>
-        <div style="font-size:22px; line-height:1; z-index:2;">${pet.hat || ""}</div>
-        <div id="pet-avatar" style="font-size:56px; line-height:1.1; z-index:2; transition:transform 0.25s;">
+      <div id="pet-habitat-stage" style="position:relative; height:152px; background:linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%); border-radius:14px; display:flex; flex-direction:column; align-items:center; justify-content:center; margin:12px 0; overflow:hidden; border:1.5px solid #e2e8f0;">
+        <div style="position:absolute; font-size:74px; opacity:0.25;">${pet.bg || ""}</div>
+        <div style="font-size:22px; line-height:1; z-index:2; margin-bottom:-4px;">${pet.hat || ""}</div>
+        <div id="pet-avatar" class="pet-stage-${stageIdx}" style="font-size:56px; line-height:1.15; z-index:2;">
           ${info.stages[stageIdx]}
         </div>
-        <div style="font-size:13px; font-weight:800; color:#1e1b4b; margin-top:4px; z-index:2;">
+        <div style="font-size:13px; font-weight:800; color:#1e1b4b; margin-top:6px; z-index:2;">
           ${info.name} — ${stageNames[stageIdx]}
         </div>
         <div style="width:72%; height:8px; background:#e2e8f0; border-radius:999px; margin-top:4px; overflow:hidden; z-index:2;">
@@ -178,9 +253,10 @@ function renderReadingPet(containerId, profile, onSaveCallback) {
     profile.activePetKey = key;
     if (onSaveCallback) onSaveCallback();
     renderReadingPet(containerId, profile, onSaveCallback);
+    spawnPetParticles(["✨", "🥚", "💛"]);
   };
 
-  window.careForPet = () => {
+  window.careForPet = (action) => {
     const key = profile.activePetKey;
     if (!key || !profile.ownedPets[key] || getProfileAvailableStars(profile) < CARE_COST) return;
     profile.spentStars += CARE_COST;
@@ -189,9 +265,10 @@ function renderReadingPet(containerId, profile, onSaveCallback) {
     renderReadingPet(containerId, profile, onSaveCallback);
     const avatar = document.getElementById("pet-avatar");
     if (avatar) {
-      avatar.style.transform = "scale(1.25) rotate(8deg)";
-      setTimeout(() => { avatar.style.transform = "scale(1) rotate(0deg)"; }, 300);
+      avatar.classList.add("pet-celebrate");
+      setTimeout(() => avatar.classList.remove("pet-celebrate"), 600);
     }
+    spawnPetParticles(action === "feed" ? ["🍎", "❤️", "✨"] : ["🎾", "🎵", "⭐"]);
   };
 
   window.buyOrEquipItem = (itemId) => {
