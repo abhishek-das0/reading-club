@@ -157,7 +157,7 @@
     }
     .search-input {
       flex: 1;
-      min-width: 200px;
+      min-width: 180px;
       padding: 12px 16px;
       border-radius: 12px;
       border: 2px solid #e2e8f0;
@@ -696,7 +696,7 @@
     </section>
   </main>
 
-  <!-- PROFILE SIGN-IN / CREATE MODAL (PASSCODE PROTECTED) -->
+  <!-- PROFILE SIGN-IN / CREATE / PIN CHANGE MODAL -->
   <div id="profileModal" class="modal-backdrop hidden" onclick="if(event.target===this && activeProfile) closeProfileModal()">
     <div class="modal-card">
       <div class="modal-header">
@@ -716,6 +716,19 @@
           <button class="btn btn-primary" onclick="submitProfilePin()">Unlock 🔓</button>
         </div>
         <div id="pinErrorMsg" style="color:var(--danger); font-size:0.84rem; font-weight:700; margin-top:6px;"></div>
+        <div style="font-size:0.8rem; color:var(--muted); margin-top:8px;">
+          Forgot your PIN? Ask a parent to open <strong>🛡️ Admin</strong> to view or reset it.
+        </div>
+      </div>
+
+      <!-- Self-Service PIN Change (shown only when a profile is already unlocked) -->
+      <div id="changeMyPinBox" class="hidden" style="background:#f0fdf4; border:2px solid #bbf7d0; border-radius:14px; padding:14px; margin-bottom:16px;">
+        <div style="font-weight:800; color:#14532d; margin-bottom:6px;" id="changePinHeading">🔑 Change My Passcode</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input type="text" inputmode="numeric" maxlength="4" id="newMyPinInput" class="search-input" style="max-width:160px; padding:9px 12px;" placeholder="New 4-digit PIN" />
+          <button class="btn btn-success" style="padding:9px 14px;" onclick="updateActiveProfilePin()">Save New PIN</button>
+        </div>
+        <div id="changePinStatus" style="font-size:0.82rem; font-weight:700; margin-top:6px;"></div>
       </div>
 
       <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 16px 0;" />
@@ -743,15 +756,15 @@
 
   <!-- ADMIN DASHBOARD MODAL -->
   <div id="adminModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeAdminModal()">
-    <div class="modal-card" style="max-width: 680px;">
+    <div class="modal-card" style="max-width: 740px;">
       <div class="modal-header">
-        <h3>🛡️ Admin Scoreboard & Star Recovery</h3>
+        <h3>🛡️ Admin Scoreboard, PIN Reset & Star Recovery</h3>
         <button class="btn btn-secondary" onclick="closeAdminModal()">✕</button>
       </div>
 
       <div id="adminLockSection">
         <p style="font-size:0.9rem; color:var(--muted); margin:0 0 10px;">
-          Enter the Admin passcode to view all participants' scores, passcodes, and adjust or restore stars.
+          Enter the Admin passcode to view all participants' scores, reset forgotten reader PINs, and adjust stars.
         </p>
         <div style="display:flex; gap:8px;">
           <input type="password" inputmode="numeric" id="adminPinInput" class="search-input" style="padding:10px;" placeholder="Admin PIN" onkeydown="if(event.key==='Enter') unlockAdmin()" />
@@ -775,7 +788,7 @@
                 <th>Spent</th>
                 <th>Available</th>
                 <th>Books</th>
-                <th>Quick Restore / Adjust</th>
+                <th>Actions</th>
               </tr>
             </thead>
             <tbody id="adminTableBody"></tbody>
@@ -798,7 +811,8 @@
 
   <script>
     /* =====================================================================
-       SUPABASE CONFIGURATION
+       SUPABASE & ADMIN CONFIGURATION
+       Change ADMIN_PIN below to set your own Admin passcode
        ===================================================================== */
     const SUPABASE_URL = "https://xbdwozaeqsefbufoxvng.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_jtGdt4I2lM2L6DYH2-_g1Q_adxPfhnk";
@@ -873,7 +887,6 @@
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
 
-    /* Supabase REST Helpers */
     function isSupabaseConfigured() {
       return SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY.length > 10;
     }
@@ -974,12 +987,23 @@
       }
     }
 
-    /* Profile Sign-In & Passcode Logic */
+    /* Profile Sign-In, Self-Service PIN Change & Passcode Logic */
     function openProfileModal() {
       pendingProfileToUnlock = null;
       document.getElementById("pinUnlockBox").classList.add("hidden");
       document.getElementById("pinErrorMsg").textContent = "";
       document.getElementById("closeProfileModalBtn").classList.toggle("hidden", !activeProfile);
+
+      const changeBox = document.getElementById("changeMyPinBox");
+      if (activeProfile) {
+        document.getElementById("changePinHeading").textContent = `🔑 Change Passcode for ${activeProfile.avatar} ${activeProfile.name}`;
+        document.getElementById("newMyPinInput").value = "";
+        document.getElementById("changePinStatus").textContent = "";
+        changeBox.classList.remove("hidden");
+      } else {
+        changeBox.classList.add("hidden");
+      }
+
       renderProfileList();
       renderAvatarPicker();
       document.getElementById("profileModal").classList.remove("hidden");
@@ -988,6 +1012,22 @@
     function closeProfileModal() {
       if (!activeProfile) return;
       document.getElementById("profileModal").classList.add("hidden");
+    }
+
+    async function updateActiveProfilePin() {
+      if (!activeProfile) return;
+      const newPin = document.getElementById("newMyPinInput").value.trim();
+      const statusEl = document.getElementById("changePinStatus");
+      if (!/^\d{4}$/.test(newPin)) {
+        statusEl.style.color = "var(--danger)";
+        statusEl.textContent = "Please enter a 4-digit number (for example, 4321).";
+        return;
+      }
+      activeProfile.passcode = newPin;
+      await persistActiveProfile();
+      statusEl.style.color = "var(--success)";
+      statusEl.textContent = `Passcode updated to ${newPin} ✓`;
+      document.getElementById("newMyPinInput").value = "";
     }
 
     function renderProfileList() {
@@ -1099,7 +1139,7 @@
         closeProfileModal();
         showShelf();
       } catch (err) {
-        alert("Could not create profile in Supabase. Check your URL and API key.");
+        alert("Could not create profile in Supabase: " + err.message);
       }
     }
 
@@ -1194,13 +1234,41 @@
           <td><strong>${getAvailableStars(prof)}</strong></td>
           <td>${booksDone}</td>
           <td style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-secondary" style="padding:5px 9px; font-size:0.78rem;" onclick="adminResetPin('${prof.id}')">🔑 Reset PIN</button>
             <button class="btn btn-success" style="padding:5px 9px; font-size:0.78rem;" onclick="adminAdjustStars('${prof.id}', 150)">+150 Stars</button>
             <button class="btn btn-secondary" style="padding:5px 9px; font-size:0.78rem;" onclick="adminAdjustStars('${prof.id}', 10)">+10</button>
-            <button class="btn btn-secondary" style="padding:5px 9px; font-size:0.78rem;" onclick="adminAdjustStars('${prof.id}', -10)">-10</button>
           </td>
         `;
         tbody.appendChild(tr);
       });
+    }
+
+    async function adminResetPin(profileId) {
+      const target = cloudProfiles.find(p => p.id === profileId);
+      if (!target) return;
+      const entered = prompt(`Enter a new 4-digit PIN for ${target.name} (current: ${target.passcode}):`);
+      if (entered === null) return;
+      const clean = entered.trim();
+      if (!/^\d{4}$/.test(clean)) {
+        alert("PIN must be exactly 4 digits (e.g. 1234).");
+        return;
+      }
+      try {
+        const rows = await sbFetch(`reader_profiles?id=eq.${encodeURIComponent(profileId)}`, {
+          method: "PATCH",
+          body: JSON.stringify({ passcode: clean, updated_at: new Date().toISOString() })
+        });
+        if (rows && rows[0]) {
+          Object.assign(target, rows[0]);
+          if (activeProfile && activeProfile.id === profileId) {
+            activeProfile = target;
+          }
+        }
+        renderAdminTable();
+        alert(`PIN for ${target.name} updated to ${clean}.`);
+      } catch (err) {
+        alert("Failed to update PIN in Supabase.");
+      }
     }
 
     async function adminAdjustStars(profileId, delta) {
@@ -1745,7 +1813,6 @@
       }
     }
 
-    /* Boot App & Sync Profiles */
     async function initApp() {
       populateVoiceDropdown();
       renderCategoryPills();
