@@ -98,6 +98,9 @@
     .pill.streak-pill { background: #ffedd5; color: #9a3412; }
     .pill.listen-pill { background: #dcfce7; color: #166534; }
     .pill.listen-pill.used-up { background: #fef3c7; color: #92400e; }
+    .pill.sync-pill { background: #f1f5f9; color: #475569; font-size: 0.8rem; }
+    .pill.sync-pill.synced { background: #dcfce7; color: #166534; }
+    .pill.sync-pill.error { background: #fee2e2; color: #991b1b; }
     .pill.profile-pill {
       background: #f3e8ff;
       color: #6b21a8;
@@ -107,13 +110,11 @@
     }
     .pill.profile-pill:hover { transform: scale(1.03); }
     .pill.pet-pill {
-      background: #ecfdf5;
-      color: #065f46;
-      border: 2px solid #6ee7b7;
+      background: #fce7f3;
+      color: #9d174d;
+      border: 2px solid #fbcfe8;
       cursor: pointer;
-      transition: transform 0.1s ease;
     }
-    .pill.pet-pill:hover { transform: scale(1.03); }
 
     .voice-select {
       padding: 6px 12px;
@@ -123,7 +124,7 @@
       color: #1e293b;
       font-size: 0.85rem;
       font-weight: 700;
-      max-width: 195px;
+      max-width: 190px;
       cursor: pointer;
     }
 
@@ -156,7 +157,7 @@
     }
     .search-input {
       flex: 1;
-      min-width: 220px;
+      min-width: 200px;
       padding: 12px 16px;
       border-radius: 12px;
       border: 2px solid #e2e8f0;
@@ -175,7 +176,6 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .grammar-select:focus { outline: none; border-color: var(--primary); }
 
     .toolbar {
       display: flex;
@@ -383,6 +383,7 @@
     .btn-success:hover { background: #15803d; }
     .btn-warn { background: #f59e0b; color: #ffffff; }
     .btn-warn:hover { background: #d97706; }
+    .btn-danger { background: var(--danger); color: #ffffff; }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .progress-track {
@@ -445,10 +446,7 @@
       border-radius: 999px;
       margin-top: 10px;
     }
-    .quiz-tag.grammar-q {
-      background: #f3e8ff;
-      color: #6b21a8;
-    }
+    .quiz-tag.grammar-q { background: #f3e8ff; color: #6b21a8; }
     .quiz-question { font-size: 1.25rem; font-weight: 800; margin: 10px 0 20px; color: #0f172a; }
     .options-list { display: flex; flex-direction: column; gap: 12px; }
 
@@ -477,10 +475,11 @@
     .score-big { font-size: 2.2rem; font-weight: 900; color: var(--primary); margin: 6px 0; }
     .score-actions { display: flex; justify-content: center; gap: 14px; margin-top: 26px; flex-wrap: wrap; }
 
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(15, 23, 42, 0.6);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -527,23 +526,40 @@
       cursor: pointer;
     }
     .avatar-opt.selected { border-color: var(--primary); background: #eef2ff; }
-    .backup-textarea {
+
+    /* Pet Shop Grid */
+    .pet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .pet-card {
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px 10px;
+      text-align: center;
+      background: #fffcf7;
+    }
+    .pet-card.owned {
+      border-color: #16a34a;
+      background: #f0fdf4;
+    }
+    .pet-emoji { font-size: 42px; margin-bottom: 6px; }
+
+    /* Admin Table */
+    .admin-table {
       width: 100%;
-      height: 80px;
-      border: 2px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 10px;
-      font-family: monospace;
-      font-size: 0.8rem;
-      margin: 8px 0;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-top: 12px;
     }
-    .parent-box {
-      background: #fffbeb;
-      border: 2px solid #fcd34d;
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 16px;
+    .admin-table th, .admin-table td {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 10px 8px;
+      text-align: left;
     }
+    .admin-table th { background: #f8fafc; color: #334155; font-weight: 800; }
 
     @media (max-width: 600px) {
       .reader-box { padding: 20px; }
@@ -558,7 +574,7 @@
       <span class="brand-icon">📚</span>
       <div>
         <h1>Story Quest</h1>
-        <p id="headerSub">Grade 2 & Class 3 Literature Club</p>
+        <p id="headerSub">Cloud-Synced Reading & Grammar Club</p>
       </div>
     </div>
 
@@ -568,14 +584,15 @@
     </div>
 
     <div class="stats-bar">
-      <button class="pill profile-pill" id="activeProfilePill" onclick="openProfileModal()">🦄 Reader 1 ▾</button>
-      <button class="pill pet-pill" id="petSanctuaryPill" onclick="openProfileModal(true)">🐾 0/4 Pets • 🪙 0</button>
+      <button class="pill profile-pill" id="activeProfilePill" onclick="openProfileModal()">🔒 Sign In / Switch ▾</button>
       <select id="voiceSelect" class="voice-select" title="Choose reading voice" onchange="onVoiceChange()"></select>
       <div class="pill listen-pill" id="listenLimitPill">🔊 3 / 3 Listen Left</div>
       <div class="pill streak-pill" id="streakPill">🔥 0-Day Streak</div>
       <div class="pill books-pill" id="booksCompletedPill">📖 0 / 0 Books</div>
-      <div class="pill" id="totalStarsPill">⭐ 0 Stars</div>
-      <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.85rem;" onclick="openBackupModal()">💾 Save/Load</button>
+      <div class="pill" id="totalStarsPill" title="Available stars to spend on pets">⭐ 0 Stars</div>
+      <button class="pill pet-pill" id="petShopBtn" onclick="openPetModal()">🐾 Pets (0)</button>
+      <div class="pill sync-pill" id="syncStatusPill">☁️ Connecting...</div>
+      <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.85rem;" onclick="openAdminModal()">🛡️ Admin</button>
     </div>
   </header>
 
@@ -584,7 +601,7 @@
       <div class="shelf-intro">
         <span class="edition-badge-tag" id="editionTag">📘 Grade 2 Storybook Library</span>
         <h2 id="welcomeHeading">Pick a Book to Read</h2>
-        <p id="editionDesc">Read as many stories as you like today—and use Read Aloud on up to 3 stories a day!</p>
+        <p id="editionDesc">Unlock your profile with your 4-digit passcode to save stars & pets across all devices!</p>
       </div>
 
       <div class="search-row">
@@ -672,7 +689,6 @@
           <p id="summaryMessage" style="color: var(--muted); max-width: 460px; margin: 10px auto;"></p>
           <div class="score-actions">
             <button class="btn btn-secondary" onclick="startQuiz()">🔄 Try Quiz Again</button>
-            <button class="btn btn-success" onclick="openProfileModal(true)">🐾 Visit Pet Sanctuary</button>
             <button class="btn btn-primary" onclick="showShelf()">📚 Pick Another Book</button>
           </div>
         </div>
@@ -680,56 +696,92 @@
     </section>
   </main>
 
-  <!-- PROFILE SWITCHER & REDEEM STARS MODAL -->
-  <div id="profileModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeProfileModal()">
+  <!-- PROFILE SIGN-IN / CREATE MODAL (PASSCODE PROTECTED) -->
+  <div id="profileModal" class="modal-backdrop hidden" onclick="if(event.target===this && activeProfile) closeProfileModal()">
     <div class="modal-card">
       <div class="modal-header">
-        <h3>Profile & Redeem Stars</h3>
-        <button class="btn btn-secondary" onclick="closeProfileModal()">✕</button>
+        <h3>Reader Sign-In (Cross-Device)</h3>
+        <button class="btn btn-secondary" id="closeProfileModalBtn" onclick="closeProfileModal()">✕</button>
       </div>
+      <p style="font-size:0.88rem; color:var(--muted); margin:0 0 12px;">
+        Pick your profile and enter your 4-digit passcode so nobody else can view or overwrite your stars.
+      </p>
+
       <div class="profile-list" id="profileList"></div>
 
-      <!-- REDEEM STARS: PET SANCTUARY (Linked to Active Profile) -->
-      <div id="redeem-pet-box" style="margin-bottom: 18px;"></div>
+      <div id="pinUnlockBox" class="hidden" style="background:#f8fafc; border:2px solid #c7d2fe; border-radius:14px; padding:14px; margin-bottom:16px;">
+        <div style="font-weight:800; color:#1e1b4b; margin-bottom:8px;" id="pinPromptLabel">Enter 4-Digit Passcode</div>
+        <div style="display:flex; gap:8px;">
+          <input type="password" inputmode="numeric" maxlength="4" id="pinInput" class="search-input" style="padding:10px;" placeholder="••••" onkeydown="if(event.key==='Enter') submitProfilePin()" />
+          <button class="btn btn-primary" onclick="submitProfilePin()">Unlock 🔓</button>
+        </div>
+        <div id="pinErrorMsg" style="color:var(--danger); font-size:0.84rem; font-weight:700; margin-top:6px;"></div>
+      </div>
 
       <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 16px 0;" />
-      <h4 style="margin: 0 0 8px; color: #1e1b4b;">Add a New Reader</h4>
-      <input type="text" id="newProfileName" class="search-input" style="width: 100%; padding: 10px;" placeholder="Enter reader's name..." maxlength="20" />
+      <h4 style="margin: 0 0 8px; color: #1e1b4b;">Create New Reader Profile</h4>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+        <input type="text" id="newProfileName" class="search-input" style="padding: 10px;" placeholder="Reader's name..." maxlength="20" />
+        <input type="text" inputmode="numeric" maxlength="4" id="newProfilePin" class="search-input" style="max-width:130px; padding: 10px;" placeholder="4-digit PIN" />
+      </div>
       <div class="avatar-picker" id="avatarPicker"></div>
-      <button class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 8px;" onclick="createProfile()">+ Create Profile</button>
+      <button class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 8px;" onclick="createCloudProfile()">+ Create & Save Profile</button>
     </div>
   </div>
 
-  <!-- SAVE / RESTORE & PARENT CONTROLS MODAL -->
-  <div id="backupModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeBackupModal()">
+  <!-- PET SHOP MODAL (SPEND STARS ON PETS) -->
+  <div id="petModal" class="modal-backdrop hidden" onclick="if(event.target===this) closePetModal()">
     <div class="modal-card">
       <div class="modal-header">
-        <h3>Save, Restore & Parent Controls</h3>
-        <button class="btn btn-secondary" onclick="closeBackupModal()">✕</button>
+        <h3>🐾 Pet Adoption Shop</h3>
+        <button class="btn btn-secondary" onclick="closePetModal()">✕</button>
+      </div>
+      <div id="petBalanceBanner" style="background:#fef3c7; color:#92400e; padding:10px 14px; border-radius:12px; font-weight:800; margin-bottom:10px;"></div>
+      <div class="pet-grid" id="petGrid"></div>
+    </div>
+  </div>
+
+  <!-- ADMIN DASHBOARD MODAL -->
+  <div id="adminModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeAdminModal()">
+    <div class="modal-card" style="max-width: 680px;">
+      <div class="modal-header">
+        <h3>🛡️ Admin Scoreboard & Star Recovery</h3>
+        <button class="btn btn-secondary" onclick="closeAdminModal()">✕</button>
       </div>
 
-      <div class="parent-box">
-        <div style="font-weight: 800; color: #78350f; margin-bottom: 4px;">👨‍👩‍👧 Parent Read-Aloud Controls</div>
-        <div id="parentListenStatus" style="font-size: 0.86rem; color: #92400e; margin-bottom: 10px;"></div>
-        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <button class="btn btn-warn" style="padding: 8px 12px; font-size: 0.86rem;" onclick="parentGrantExtraListen()">🔓 +1 Listen Today</button>
-          <button class="btn btn-secondary" style="padding: 8px 12px; font-size: 0.86rem;" onclick="parentResetListenToday()">🔄 Reset Today's Listens</button>
+      <div id="adminLockSection">
+        <p style="font-size:0.9rem; color:var(--muted); margin:0 0 10px;">
+          Enter the Admin passcode to view all participants' scores, passcodes, and adjust or restore stars.
+        </p>
+        <div style="display:flex; gap:8px;">
+          <input type="password" inputmode="numeric" id="adminPinInput" class="search-input" style="padding:10px;" placeholder="Admin PIN" onkeydown="if(event.key==='Enter') unlockAdmin()" />
+          <button class="btn btn-primary" onclick="unlockAdmin()">Unlock Admin</button>
+        </div>
+        <div id="adminPinError" style="color:var(--danger); font-size:0.85rem; font-weight:700; margin-top:6px;"></div>
+      </div>
+
+      <div id="adminPanelContent" class="hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <span style="font-size:0.88rem; color:var(--muted);">Live cloud records across all devices</span>
+          <button class="btn btn-secondary" style="padding:6px 12px; font-size:0.84rem;" onclick="refreshCloudProfiles()">🔄 Refresh Now</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Reader</th>
+                <th>PIN</th>
+                <th>Total Stars</th>
+                <th>Spent</th>
+                <th>Available</th>
+                <th>Books</th>
+                <th>Quick Restore / Adjust</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody"></tbody>
+          </table>
         </div>
       </div>
-
-      <p style="font-size: 0.9rem; color: var(--muted); margin: 0 0 6px;">
-        Your stars and pets stay saved on this device automatically. Use this code to back up or move profiles to another tablet:
-      </p>
-      <textarea id="backupCodeBox" class="backup-textarea" readonly></textarea>
-      <div style="display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap;">
-        <button class="btn btn-primary" onclick="copyBackupCode()">📋 Copy Save Code</button>
-        <button class="btn btn-secondary" onclick="downloadBackupFile()">⬇️ Download File</button>
-      </div>
-
-      <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 14px 0;" />
-      <h4 style="margin: 0 0 6px; color: #1e1b4b;">Restore From Code</h4>
-      <textarea id="restoreCodeBox" class="backup-textarea" placeholder="Paste a saved backup code here..."></textarea>
-      <button class="btn btn-success" onclick="restoreFromCode()">🔄 Restore Progress</button>
     </div>
   </div>
 
@@ -743,10 +795,15 @@
   <script src="books-g3-batch1.js?v=1"></script>
   <script src="books-g3-batch2.js?v=1"></script>
   <script src="books-g3-batch3.js?v=1"></script>
-  <!-- Animated Reading Pet Sanctuary Module -->
-  <script src="pet.js?v=2"></script>
 
   <script>
+    /* =====================================================================
+       SUPABASE CONFIGURATION
+       ===================================================================== */
+    const SUPABASE_URL = "https://xbdwozaeqsefbufoxvng.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_jtGdt4I2lM2L6DYH2-_g1Q_adxPfhnk";
+    const ADMIN_PIN = "2468";
+
     const G2_BOOKS = [
       ...(typeof BATCH_1 !== "undefined" ? BATCH_1 : []),
       ...(typeof BATCH_2 !== "undefined" ? BATCH_2 : []),
@@ -778,11 +835,23 @@
 
     const ALL_BOOKS = [...G2_BOOKS, ...G3_BOOKS];
 
-    const PROFILES_KEY = "story_quest_profiles_v3";
-    const LEGACY_KEY = "story_quest_progress_v2";
+    const PET_CATALOG = [
+      { id: "puppy", name: "Golden Pup", emoji: "🐶", cost: 15 },
+      { id: "kitten", name: "Calico Kitten", emoji: "🐱", cost: 15 },
+      { id: "bunny", name: "Fluffy Bunny", emoji: "🐰", cost: 20 },
+      { id: "owl", name: "Wise Owl", emoji: "🦉", cost: 25 },
+      { id: "fox", name: "Red Fox", emoji: "🦊", cost: 30 },
+      { id: "penguin", name: "Snow Penguin", emoji: "🐧", cost: 30 },
+      { id: "dolphin", name: "Ocean Dolphin", emoji: "🐬", cost: 40 },
+      { id: "unicorn", name: "Star Unicorn", emoji: "🦄", cost: 50 },
+      { id: "dragon", name: "Emerald Dragon", emoji: "🐉", cost: 60 }
+    ];
+
     const AVATARS = ["🦄", "🦖", "🦊", "🚀", "🐼", "🐬", "🦁", "🦋"];
     const BOOKS_PER_SHELF = 12;
     const BASE_DAILY_LISTEN_LIMIT = 3;
+    const SESSION_KEY = "story_quest_unlocked_profile_id";
+    const LOCAL_LISTEN_KEY = "story_quest_daily_listen_v1";
 
     let readerFontRem = parseFloat(localStorage.getItem("story_quest_font_rem") || "1.24");
     document.documentElement.style.setProperty("--reader-font-size", `${readerFontRem}rem`);
@@ -804,64 +873,397 @@
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
 
-    function normalizeListenTracker(profile) {
-      const today = getTodayKey();
-      if (!profile.dailyListen || profile.dailyListen.date !== today) {
-        profile.dailyListen = {
-          date: today,
-          listenedBookIds: [],
-          extraListens: 0
-        };
-      }
-      if (!Array.isArray(profile.dailyListen.listenedBookIds)) profile.dailyListen.listenedBookIds = [];
-      if (typeof profile.dailyListen.extraListens !== "number") profile.dailyListen.extraListens = 0;
-      if (typeof profile.voiceName !== "string") profile.voiceName = "";
-      if (typeof initPetProfile === "function") initPetProfile(profile);
+    /* Supabase REST Helpers */
+    function isSupabaseConfigured() {
+      return SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY.length > 10;
     }
 
-    function getListenLimitForProfile(profile) {
-      normalizeListenTracker(profile);
-      return BASE_DAILY_LISTEN_LIMIT + (profile.dailyListen.extraListens || 0);
+    function setSyncBadge(state, text) {
+      const pill = document.getElementById("syncStatusPill");
+      if (!pill) return;
+      pill.className = `pill sync-pill ${state}`;
+      pill.textContent = text;
     }
 
-    function loadAppStore() {
-      const saved = localStorage.getItem(PROFILES_KEY);
-      if (saved) {
-        try {
-          const parsed = JSON.parse(saved);
-          if (parsed && parsed.profiles && Object.keys(parsed.profiles).length > 0) {
-            Object.values(parsed.profiles).forEach(normalizeListenTracker);
-            return parsed;
-          }
-        } catch (e) {}
+    async function sbFetch(path, options = {}) {
+      if (!isSupabaseConfigured()) {
+        throw new Error("Supabase URL/Key not configured yet");
       }
-      const legacy = JSON.parse(localStorage.getItem(LEGACY_KEY) || '{"books":{},"streak":0,"lastReadDate":null}');
-      const defaultId = "reader-1";
-      return {
-        activeProfileId: defaultId,
-        profiles: {
-          [defaultId]: {
-            id: defaultId,
-            name: "Reader 1",
-            avatar: "🦄",
-            books: legacy.books || {},
-            streak: legacy.streak || 0,
-            lastReadDate: legacy.lastReadDate || null,
-            voiceName: "",
-            dailyListen: { date: getTodayKey(), listenedBookIds: [], extraListens: 0 },
-            spentStars: 0,
-            ownedPets: {},
-            unlockedItems: [],
-            activePetKey: null
-          }
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+        ...options,
+        headers: {
+          "apikey": SUPABASE_ANON_KEY,
+          "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
+          "Content-Type": "application/json",
+          "Prefer": "return=representation",
+          ...(options.headers || {})
         }
-      };
+      });
+      if (!res.ok) {
+        const msg = await res.text();
+        throw new Error(msg || `HTTP ${res.status}`);
+      }
+      const text = await res.text();
+      return text ? JSON.parse(text) : [];
     }
 
-    let store = loadAppStore();
+    let cloudProfiles = [];
+    let activeProfile = null;
+    let pendingProfileToUnlock = null;
+    let adminUnlocked = false;
     let selectedNewAvatar = AVATARS[0];
     let availableVoices = [];
 
+    function getAvailableStars(prof) {
+      if (!prof) return 0;
+      return Math.max(0, (prof.stars || 0) - (prof.spent_stars || 0));
+    }
+
+    async function refreshCloudProfiles() {
+      if (!isSupabaseConfigured()) {
+        setSyncBadge("error", "⚠️ Add Supabase Keys");
+        return;
+      }
+      try {
+        setSyncBadge("", "☁️ Syncing...");
+        const rows = await sbFetch("reader_profiles?select=*&order=name.asc");
+        cloudProfiles = Array.isArray(rows) ? rows : [];
+        if (activeProfile) {
+          const updated = cloudProfiles.find(p => p.id === activeProfile.id);
+          if (updated) activeProfile = updated;
+        }
+        setSyncBadge("synced", "☁️ Cloud Synced");
+        updateHeaderStats();
+        if (adminUnlocked) renderAdminTable();
+      } catch (err) {
+        console.error(err);
+        setSyncBadge("error", "⚠️ Sync Offline");
+      }
+    }
+
+    async function persistActiveProfile() {
+      if (!activeProfile || !isSupabaseConfigured()) return;
+      try {
+        setSyncBadge("", "☁️ Saving...");
+        const payload = {
+          name: activeProfile.name,
+          avatar: activeProfile.avatar,
+          passcode: activeProfile.passcode,
+          stars: activeProfile.stars || 0,
+          spent_stars: activeProfile.spent_stars || 0,
+          streak: activeProfile.streak || 0,
+          last_read_date: activeProfile.last_read_date || null,
+          books: activeProfile.books || {},
+          pets: activeProfile.pets || [],
+          updated_at: new Date().toISOString()
+        };
+        const rows = await sbFetch(`reader_profiles?id=eq.${encodeURIComponent(activeProfile.id)}`, {
+          method: "PATCH",
+          body: JSON.stringify(payload)
+        });
+        if (rows && rows[0]) {
+          activeProfile = rows[0];
+          const idx = cloudProfiles.findIndex(p => p.id === activeProfile.id);
+          if (idx >= 0) cloudProfiles[idx] = activeProfile;
+        }
+        setSyncBadge("synced", "☁️ Saved");
+        updateHeaderStats();
+      } catch (err) {
+        console.error(err);
+        setSyncBadge("error", "⚠️ Save Failed");
+      }
+    }
+
+    /* Profile Sign-In & Passcode Logic */
+    function openProfileModal() {
+      pendingProfileToUnlock = null;
+      document.getElementById("pinUnlockBox").classList.add("hidden");
+      document.getElementById("pinErrorMsg").textContent = "";
+      document.getElementById("closeProfileModalBtn").classList.toggle("hidden", !activeProfile);
+      renderProfileList();
+      renderAvatarPicker();
+      document.getElementById("profileModal").classList.remove("hidden");
+    }
+
+    function closeProfileModal() {
+      if (!activeProfile) return;
+      document.getElementById("profileModal").classList.add("hidden");
+    }
+
+    function renderProfileList() {
+      const list = document.getElementById("profileList");
+      list.innerHTML = "";
+      if (cloudProfiles.length === 0) {
+        list.innerHTML = `<div style="color:var(--muted); font-size:0.9rem;">No profiles found yet. Create one below!</div>`;
+        return;
+      }
+      cloudProfiles.forEach(prof => {
+        const isCurrent = activeProfile && prof.id === activeProfile.id;
+        const row = document.createElement("div");
+        row.className = `profile-item ${isCurrent ? "active" : ""}`;
+        row.onclick = () => selectProfileForUnlock(prof);
+        row.innerHTML = `
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span style="font-size:1.6rem;">${prof.avatar}</span>
+            <div>
+              <strong>${prof.name}</strong>
+              <div style="font-size:0.82rem; color:var(--muted);">
+                ${isCurrent ? `⭐ ${getAvailableStars(prof)} Available • 🐾 ${(prof.pets || []).length} Pets` : "🔒 Protected by 4-digit passcode"}
+              </div>
+            </div>
+          </div>
+          <span style="font-weight:700; color:var(--primary);">${isCurrent ? "Unlocked ✓" : "Unlock →"}</span>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    function selectProfileForUnlock(prof) {
+      if (activeProfile && prof.id === activeProfile.id) {
+        closeProfileModal();
+        return;
+      }
+      pendingProfileToUnlock = prof;
+      document.getElementById("pinPromptLabel").textContent = `Enter 4-Digit Passcode for ${prof.avatar} ${prof.name}:`;
+      document.getElementById("pinInput").value = "";
+      document.getElementById("pinErrorMsg").textContent = "";
+      document.getElementById("pinUnlockBox").classList.remove("hidden");
+      document.getElementById("pinInput").focus();
+    }
+
+    function submitProfilePin() {
+      if (!pendingProfileToUnlock) return;
+      const entered = document.getElementById("pinInput").value.trim();
+      if (entered === String(pendingProfileToUnlock.passcode)) {
+        activeProfile = pendingProfileToUnlock;
+        localStorage.setItem(SESSION_KEY, activeProfile.id);
+        pendingProfileToUnlock = null;
+        document.getElementById("pinUnlockBox").classList.add("hidden");
+        closeProfileModal();
+        showShelf();
+      } else {
+        document.getElementById("pinErrorMsg").textContent = "Incorrect passcode. Please try again.";
+      }
+    }
+
+    function renderAvatarPicker() {
+      const picker = document.getElementById("avatarPicker");
+      picker.innerHTML = "";
+      AVATARS.forEach(av => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `avatar-opt ${av === selectedNewAvatar ? "selected" : ""}`;
+        btn.textContent = av;
+        btn.onclick = () => {
+          selectedNewAvatar = av;
+          renderAvatarPicker();
+        };
+        picker.appendChild(btn);
+      });
+    }
+
+    async function createCloudProfile() {
+      const name = document.getElementById("newProfileName").value.trim();
+      const pin = document.getElementById("newProfilePin").value.trim();
+      if (!name) {
+        alert("Please enter a reader's name.");
+        return;
+      }
+      if (!/^\d{4}$/.test(pin)) {
+        alert("Please enter a 4-digit numeric passcode (for example, 1234).");
+        return;
+      }
+      const newProf = {
+        id: "reader-" + Date.now(),
+        name,
+        avatar: selectedNewAvatar,
+        passcode: pin,
+        stars: 0,
+        spent_stars: 0,
+        streak: 0,
+        last_read_date: null,
+        books: {},
+        pets: []
+      };
+      try {
+        const rows = await sbFetch("reader_profiles", {
+          method: "POST",
+          body: JSON.stringify(newProf)
+        });
+        const created = (rows && rows[0]) || newProf;
+        cloudProfiles.push(created);
+        activeProfile = created;
+        localStorage.setItem(SESSION_KEY, activeProfile.id);
+        document.getElementById("newProfileName").value = "";
+        document.getElementById("newProfilePin").value = "";
+        closeProfileModal();
+        showShelf();
+      } catch (err) {
+        alert("Could not create profile in Supabase. Check your URL and API key.");
+      }
+    }
+
+    /* Pet Shop */
+    function openPetModal() {
+      if (!activeProfile) {
+        openProfileModal();
+        return;
+      }
+      renderPetShop();
+      document.getElementById("petModal").classList.remove("hidden");
+    }
+
+    function closePetModal() {
+      document.getElementById("petModal").classList.add("hidden");
+    }
+
+    function renderPetShop() {
+      const avail = getAvailableStars(activeProfile);
+      const owned = Array.isArray(activeProfile.pets) ? activeProfile.pets : [];
+      document.getElementById("petBalanceBanner").textContent =
+        `${activeProfile.avatar} ${activeProfile.name} has ⭐ ${avail} Available Stars (${activeProfile.stars || 0} Total Earned • ${activeProfile.spent_stars || 0} Spent)`;
+
+      const grid = document.getElementById("petGrid");
+      grid.innerHTML = "";
+      PET_CATALOG.forEach(pet => {
+        const isOwned = owned.includes(pet.id);
+        const card = document.createElement("div");
+        card.className = `pet-card ${isOwned ? "owned" : ""}`;
+        card.innerHTML = `
+          <div class="pet-emoji">${pet.emoji}</div>
+          <div style="font-weight:800; color:#0f172a;">${pet.name}</div>
+          <div style="font-size:0.84rem; color:var(--muted); margin:4px 0 10px;">⭐ ${pet.cost} Stars</div>
+          ${isOwned
+            ? `<span style="font-weight:800; color:var(--success); font-size:0.86rem;">Adopted ✓</span>`
+            : `<button class="btn btn-primary" style="padding:7px 12px; font-size:0.84rem;" ${avail < pet.cost ? "disabled" : ""} onclick="adoptPet('${pet.id}')">Adopt</button>`
+          }
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    async function adoptPet(petId) {
+      const pet = PET_CATALOG.find(p => p.id === petId);
+      if (!pet || !activeProfile) return;
+      const owned = Array.isArray(activeProfile.pets) ? activeProfile.pets : [];
+      if (owned.includes(pet.id) || getAvailableStars(activeProfile) < pet.cost) return;
+
+      activeProfile.spent_stars = (activeProfile.spent_stars || 0) + pet.cost;
+      activeProfile.pets = [...owned, pet.id];
+      renderPetShop();
+      await persistActiveProfile();
+    }
+
+    /* Admin Dashboard */
+    function openAdminModal() {
+      document.getElementById("adminPinError").textContent = "";
+      document.getElementById("adminPinInput").value = "";
+      document.getElementById("adminLockSection").classList.toggle("hidden", adminUnlocked);
+      document.getElementById("adminPanelContent").classList.toggle("hidden", !adminUnlocked);
+      if (adminUnlocked) renderAdminTable();
+      document.getElementById("adminModal").classList.remove("hidden");
+    }
+
+    function closeAdminModal() {
+      document.getElementById("adminModal").classList.add("hidden");
+    }
+
+    function unlockAdmin() {
+      const val = document.getElementById("adminPinInput").value.trim();
+      if (val === ADMIN_PIN) {
+        adminUnlocked = true;
+        document.getElementById("adminLockSection").classList.add("hidden");
+        document.getElementById("adminPanelContent").classList.remove("hidden");
+        refreshCloudProfiles();
+      } else {
+        document.getElementById("adminPinError").textContent = "Wrong Admin PIN.";
+      }
+    }
+
+    function renderAdminTable() {
+      const tbody = document.getElementById("adminTableBody");
+      tbody.innerHTML = "";
+      cloudProfiles.forEach(prof => {
+        const booksDone = Object.values(prof.books || {}).filter(b => b && b.stars > 0).length;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${prof.avatar} ${prof.name}</strong></td>
+          <td><code>${prof.passcode}</code></td>
+          <td>⭐ ${prof.stars || 0}</td>
+          <td>🐾 ${prof.spent_stars || 0}</td>
+          <td><strong>${getAvailableStars(prof)}</strong></td>
+          <td>${booksDone}</td>
+          <td style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-success" style="padding:5px 9px; font-size:0.78rem;" onclick="adminAdjustStars('${prof.id}', 150)">+150 Stars</button>
+            <button class="btn btn-secondary" style="padding:5px 9px; font-size:0.78rem;" onclick="adminAdjustStars('${prof.id}', 10)">+10</button>
+            <button class="btn btn-secondary" style="padding:5px 9px; font-size:0.78rem;" onclick="adminAdjustStars('${prof.id}', -10)">-10</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function adminAdjustStars(profileId, delta) {
+      const target = cloudProfiles.find(p => p.id === profileId);
+      if (!target) return;
+      const newStars = Math.max(0, (target.stars || 0) + delta);
+      try {
+        const rows = await sbFetch(`reader_profiles?id=eq.${encodeURIComponent(profileId)}`, {
+          method: "PATCH",
+          body: JSON.stringify({ stars: newStars, updated_at: new Date().toISOString() })
+        });
+        if (rows && rows[0]) {
+          Object.assign(target, rows[0]);
+          if (activeProfile && activeProfile.id === profileId) {
+            activeProfile = target;
+          }
+        }
+        renderAdminTable();
+        updateHeaderStats();
+      } catch (err) {
+        alert("Failed to update stars in Supabase.");
+      }
+    }
+
+    /* Daily 3-Story Read-Aloud Quota (Local per Device) */
+    function getDailyListenState() {
+      const today = getTodayKey();
+      const pid = activeProfile ? activeProfile.id : "guest";
+      const all = JSON.parse(localStorage.getItem(LOCAL_LISTEN_KEY) || "{}");
+      if (!all[pid] || all[pid].date !== today) {
+        all[pid] = { date: today, listenedBookIds: [] };
+        localStorage.setItem(LOCAL_LISTEN_KEY, JSON.stringify(all));
+      }
+      return { all, current: all[pid], pid };
+    }
+
+    function canListenToBook(bookId) {
+      const { current } = getDailyListenState();
+      if (current.listenedBookIds.includes(bookId)) return true;
+      return current.listenedBookIds.length < BASE_DAILY_LISTEN_LIMIT;
+    }
+
+    function updateReadAloudUI() {
+      const readBtn = document.getElementById("readPageBtn");
+      const note = document.getElementById("audioStatusNote");
+      if (!readBtn || !note || !currentBook) return;
+
+      const { current } = getDailyListenState();
+      const usedCount = current.listenedBookIds.length;
+      const alreadyUsedOnThisBook = current.listenedBookIds.includes(currentBook.id);
+      const allowed = canListenToBook(currentBook.id);
+
+      readBtn.disabled = !allowed;
+      if (alreadyUsedOnThisBook) {
+        note.textContent = `Read Aloud active for this story (${usedCount}/${BASE_DAILY_LISTEN_LIMIT} read-aloud stories used today).`;
+      } else if (allowed) {
+        note.textContent = `${BASE_DAILY_LISTEN_LIMIT - usedCount} of ${BASE_DAILY_LISTEN_LIMIT} daily Read-Aloud stories remaining — or read on your own anytime!`;
+      } else {
+        note.textContent = `All ${BASE_DAILY_LISTEN_LIMIT} Read-Aloud stories used for today! You can still read this story yourself and take the quiz.`;
+      }
+    }
+
+    /* Edition, Shelf, Reader & Quiz */
     let activeEdition = "Grade 2";
     let activeCategory = "All";
     let activeGrammarSkill = "All";
@@ -874,21 +1276,6 @@
     let currentQIndex = 0;
     let quizScore = 0;
     let answeredCurrent = false;
-
-    function getActiveProfile() {
-      const prof = store.profiles[store.activeProfileId] || Object.values(store.profiles)[0];
-      normalizeListenTracker(prof);
-      return prof;
-    }
-
-    function saveStore() {
-      localStorage.setItem(PROFILES_KEY, JSON.stringify(store));
-      updateHeaderStats();
-      updateParentListenUI();
-      if (!document.getElementById("profileModal").classList.contains("hidden")) {
-        renderProfileList();
-      }
-    }
 
     function getEditionBooks() {
       return activeEdition === "Grade 3" ? G3_BOOKS : G2_BOOKS;
@@ -942,6 +1329,9 @@
       renderShelf();
     }
 
+    /* Voice Synthesis */
+    let selectedVoiceName = localStorage.getItem("story_quest_voice") || "";
+
     function populateVoiceDropdown() {
       if (!("speechSynthesis" in window)) return;
       const rawVoices = window.speechSynthesis.getVoices() || [];
@@ -959,12 +1349,9 @@
       });
 
       const select = document.getElementById("voiceSelect");
-      const profile = getActiveProfile();
       select.innerHTML = "";
-
       if (availableVoices.length === 0) {
         const opt = document.createElement("option");
-        opt.value = "";
         opt.textContent = "Default Voice";
         select.appendChild(opt);
         return;
@@ -977,101 +1364,41 @@
         select.appendChild(opt);
       });
 
-      if (profile.voiceName && availableVoices.some(v => v.name === profile.voiceName)) {
-        select.value = profile.voiceName;
+      if (selectedVoiceName && availableVoices.some(v => v.name === selectedVoiceName)) {
+        select.value = selectedVoiceName;
       } else {
         select.value = availableVoices[0].name;
-        profile.voiceName = availableVoices[0].name;
-        saveStore();
+        selectedVoiceName = availableVoices[0].name;
       }
     }
 
     function onVoiceChange() {
-      const profile = getActiveProfile();
-      profile.voiceName = document.getElementById("voiceSelect").value;
-      saveStore();
-      if (window.speechSynthesis && window.speechSynthesis.speaking) {
-        stopSpeech();
-        speakCurrentPage();
-      }
+      selectedVoiceName = document.getElementById("voiceSelect").value;
+      localStorage.setItem("story_quest_voice", selectedVoiceName);
     }
 
     function stopSpeech() {
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
-    }
-
-    function canListenToBook(profile, bookId) {
-      normalizeListenTracker(profile);
-      if (!bookId) return false;
-      if (profile.dailyListen.listenedBookIds.includes(bookId)) return true;
-      return profile.dailyListen.listenedBookIds.length < getListenLimitForProfile(profile);
-    }
-
-    function updateReadAloudUI() {
-      const readBtn = document.getElementById("readPageBtn");
-      const note = document.getElementById("audioStatusNote");
-      if (!readBtn || !note || !currentBook) return;
-
-      const profile = getActiveProfile();
-      const usedCount = profile.dailyListen.listenedBookIds.length;
-      const capCount = getListenLimitForProfile(profile);
-      const alreadyUsedOnThisBook = profile.dailyListen.listenedBookIds.includes(currentBook.id);
-      const allowed = canListenToBook(profile, currentBook.id);
-
-      readBtn.disabled = !allowed;
-      if (alreadyUsedOnThisBook) {
-        note.textContent = `Read Aloud active for this story (${usedCount}/${capCount} read-aloud stories used today).`;
-      } else if (allowed) {
-        note.textContent = `${capCount - usedCount} of ${capCount} daily Read-Aloud stories remaining — or read on your own anytime!`;
-      } else {
-        note.textContent = `All ${capCount} Read-Aloud stories used for today! You can still read this story yourself and take the quiz.`;
-      }
-    }
-
-    function updateParentListenUI() {
-      const statusEl = document.getElementById("parentListenStatus");
-      if (!statusEl) return;
-      const profile = getActiveProfile();
-      const usedCount = profile.dailyListen.listenedBookIds.length;
-      const capCount = getListenLimitForProfile(profile);
-      statusEl.textContent = `${profile.avatar} ${profile.name}: used ${usedCount} of ${capCount} Read-Aloud stories today.`;
-    }
-
-    function parentGrantExtraListen() {
-      const profile = getActiveProfile();
-      profile.dailyListen.extraListens = (profile.dailyListen.extraListens || 0) + 1;
-      saveStore();
-      updateReadAloudUI();
-    }
-
-    function parentResetListenToday() {
-      const profile = getActiveProfile();
-      profile.dailyListen.listenedBookIds = [];
-      profile.dailyListen.extraListens = 0;
-      saveStore();
-      updateReadAloudUI();
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     }
 
     function speakCurrentPage() {
       if (!("speechSynthesis" in window) || !currentBook) return;
-      const profile = getActiveProfile();
-      if (!canListenToBook(profile, currentBook.id)) {
+      if (!canListenToBook(currentBook.id)) {
         updateReadAloudUI();
         return;
       }
-
-      if (!profile.dailyListen.listenedBookIds.includes(currentBook.id)) {
-        profile.dailyListen.listenedBookIds.push(currentBook.id);
-        saveStore();
+      const { all, current, pid } = getDailyListenState();
+      if (!current.listenedBookIds.includes(currentBook.id)) {
+        current.listenedBookIds.push(currentBook.id);
+        all[pid] = current;
+        localStorage.setItem(LOCAL_LISTEN_KEY, JSON.stringify(all));
       }
       updateReadAloudUI();
+      updateHeaderStats();
 
       stopSpeech();
-      const text = currentBook.pages[currentPage];
-      const utter = new SpeechSynthesisUtterance(text);
-      const chosen = availableVoices.find(v => v.name === (profile.voiceName || document.getElementById("voiceSelect").value));
+      const utter = new SpeechSynthesisUtterance(currentBook.pages[currentPage]);
+      const chosen = availableVoices.find(v => v.name === selectedVoiceName);
       if (chosen) utter.voice = chosen;
       utter.rate = 0.95;
       utter.pitch = 1.05;
@@ -1083,209 +1410,43 @@
       window.speechSynthesis.onvoiceschanged = populateVoiceDropdown;
     }
 
-    function recordReadingActivity() {
-      const profile = getActiveProfile();
-      const today = getTodayKey();
-      const yesterday = getYesterdayKey();
-      if (profile.lastReadDate === today) return;
-      profile.streak = profile.lastReadDate === yesterday ? (profile.streak || 0) + 1 : 1;
-      profile.lastReadDate = today;
-      saveStore();
-    }
-
     function updateHeaderStats() {
-      const profile = getActiveProfile();
       const editionBooks = getEditionBooks();
-
-      let totalStarsAll = 0;
-      ALL_BOOKS.forEach(book => {
-        const record = profile.books[book.id];
-        if (record && record.stars > 0) totalStarsAll += record.stars;
-      });
-      totalStarsAll += (profile.bonusTestStars || 0);
-
-      const spendableStars = Math.max(0, totalStarsAll - (profile.spentStars || 0));
-      const ownedPetsCount = Object.keys(profile.ownedPets || {}).length;
-
+      const booksMap = (activeProfile && activeProfile.books) || {};
       let completedInEdition = 0;
       editionBooks.forEach(book => {
-        const record = profile.books[book.id];
-        if (record && record.stars > 0) completedInEdition++;
+        if (booksMap[book.id] && booksMap[book.id].stars > 0) completedInEdition++;
       });
 
-      const listenUsed = profile.dailyListen.listenedBookIds.length;
-      const listenCap = getListenLimitForProfile(profile);
-      const listenLeft = Math.max(0, listenCap - listenUsed);
+      const { current } = getDailyListenState();
+      const listenLeft = Math.max(0, BASE_DAILY_LISTEN_LIMIT - current.listenedBookIds.length);
       const listenPill = document.getElementById("listenLimitPill");
-      listenPill.textContent = `🔊 ${listenLeft} / ${listenCap} Listen Left`;
+      listenPill.textContent = `🔊 ${listenLeft} / ${BASE_DAILY_LISTEN_LIMIT} Listen Left`;
       listenPill.classList.toggle("used-up", listenLeft === 0);
 
-      document.getElementById("activeProfilePill").textContent = `${profile.avatar} ${profile.name} ▾`;
-      document.getElementById("petSanctuaryPill").textContent = `🐾 ${ownedPetsCount}/4 Pets • 🪙 ${spendableStars}`;
-      document.getElementById("welcomeHeading").textContent = `Welcome back, ${profile.name}! Pick a Book`;
-      document.getElementById("streakPill").textContent = `🔥 ${profile.streak || 0}-Day Streak`;
-      document.getElementById("totalStarsPill").textContent = `⭐ ${totalStarsAll} Stars`;
+      if (activeProfile) {
+        document.getElementById("activeProfilePill").textContent = `${activeProfile.avatar} ${activeProfile.name} ▾`;
+        document.getElementById("welcomeHeading").textContent = `Welcome back, ${activeProfile.name}! Pick a Book`;
+        document.getElementById("streakPill").textContent = `🔥 ${activeProfile.streak || 0}-Day Streak`;
+        document.getElementById("totalStarsPill").textContent = `⭐ ${getAvailableStars(activeProfile)} Stars`;
+        document.getElementById("petShopBtn").textContent = `🐾 Pets (${(activeProfile.pets || []).length})`;
+      } else {
+        document.getElementById("activeProfilePill").textContent = `🔒 Sign In / Create Profile ▾`;
+        document.getElementById("welcomeHeading").textContent = `Sign In to Save Your Stars Across Devices`;
+        document.getElementById("streakPill").textContent = `🔥 0-Day Streak`;
+        document.getElementById("totalStarsPill").textContent = `⭐ 0 Stars`;
+        document.getElementById("petShopBtn").textContent = `🐾 Pets (0)`;
+      }
       document.getElementById("booksCompletedPill").textContent = `📖 ${completedInEdition} / ${editionBooks.length} (${activeEdition})`;
     }
 
-    function openProfileModal(focusPets = false) {
-      const profile = getActiveProfile();
-      renderProfileList();
-      renderAvatarPicker();
-      if (typeof renderReadingPet === "function") {
-        renderReadingPet("redeem-pet-box", profile, saveStore);
-      }
-      document.getElementById("profileModal").classList.remove("hidden");
-      if (focusPets) {
-        const box = document.getElementById("redeem-pet-box");
-        if (box) box.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      }
-    }
-
-    function closeProfileModal() {
-      document.getElementById("profileModal").classList.add("hidden");
-    }
-
-    function renderProfileList() {
-      const list = document.getElementById("profileList");
-      list.innerHTML = "";
-      Object.values(store.profiles).forEach(prof => {
-        normalizeListenTracker(prof);
-        const stars = Object.values(prof.books || {}).reduce((sum, b) => sum + (b.stars || 0), 0) + (prof.bonusTestStars || 0);
-        const avail = Math.max(0, stars - (prof.spentStars || 0));
-        const petsOwned = Object.keys(prof.ownedPets || {}).length;
-        const cap = getListenLimitForProfile(prof);
-        const listenLeft = Math.max(0, cap - prof.dailyListen.listenedBookIds.length);
-        const isCurrent = prof.id === store.activeProfileId;
-        const row = document.createElement("div");
-        row.className = `profile-item ${isCurrent ? "active" : ""}`;
-        row.onclick = () => switchProfile(prof.id);
-        row.innerHTML = `
-          <div style="display:flex; align-items:center; gap:10px;">
-            <span style="font-size:1.6rem;">${prof.avatar}</span>
-            <div>
-              <strong>${prof.name}</strong>
-              <div style="font-size:0.82rem; color:var(--muted);">⭐ ${stars} Total • 🪙 ${avail} Spendable • 🐾 ${petsOwned}/4 Pets • 🔊 ${listenLeft}/${cap}</div>
-            </div>
-          </div>
-          <span style="font-weight:700; color:var(--primary);">${isCurrent ? "Active ✓" : "Switch"}</span>
-        `;
-        list.appendChild(row);
-      });
-    }
-
-    function renderAvatarPicker() {
-      const picker = document.getElementById("avatarPicker");
-      picker.innerHTML = "";
-      AVATARS.forEach(av => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `avatar-opt ${av === selectedNewAvatar ? "selected" : ""}`;
-        btn.textContent = av;
-        btn.onclick = () => {
-          selectedNewAvatar = av;
-          renderAvatarPicker();
-        };
-        picker.appendChild(btn);
-      });
-    }
-
-    function createProfile() {
-      const input = document.getElementById("newProfileName");
-      const name = input.value.trim();
-      if (!name) return;
-      const id = "reader-" + Date.now();
-      store.profiles[id] = {
-        id,
-        name,
-        avatar: selectedNewAvatar,
-        books: {},
-        streak: 0,
-        lastReadDate: null,
-        voiceName: getActiveProfile().voiceName || "",
-        dailyListen: { date: getTodayKey(), listenedBookIds: [], extraListens: 0 },
-        spentStars: 0,
-        ownedPets: {},
-        unlockedItems: [],
-        activePetKey: null
-      };
-      store.activeProfileId = id;
-      input.value = "";
-      saveStore();
-      if (typeof renderReadingPet === "function") {
-        renderReadingPet("redeem-pet-box", getActiveProfile(), saveStore);
-      }
-      showShelf();
-    }
-
-    function switchProfile(id) {
-      stopSpeech();
-      store.activeProfileId = id;
-      saveStore();
-      populateVoiceDropdown();
-      if (typeof renderReadingPet === "function") {
-        renderReadingPet("redeem-pet-box", getActiveProfile(), saveStore);
-      }
-      showShelf();
-    }
-
-    function openBackupModal() {
-      updateParentListenUI();
-      document.getElementById("backupCodeBox").value = btoa(unescape(encodeURIComponent(JSON.stringify(store))));
-      document.getElementById("restoreCodeBox").value = "";
-      document.getElementById("backupModal").classList.remove("hidden");
-    }
-
-    function closeBackupModal() {
-      document.getElementById("backupModal").classList.add("hidden");
-    }
-
-    function copyBackupCode() {
-      const box = document.getElementById("backupCodeBox");
-      box.select();
-      navigator.clipboard.writeText(box.value);
-      alert("Save code copied! Keep it somewhere safe.");
-    }
-
-    function downloadBackupFile() {
-      const blob = new Blob([JSON.stringify(store, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `story-quest-backup-${getTodayKey()}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function restoreFromCode() {
-      const raw = document.getElementById("restoreCodeBox").value.trim();
-      if (!raw) return;
-      try {
-        const parsed = raw.startsWith("{")
-          ? JSON.parse(raw)
-          : JSON.parse(decodeURIComponent(escape(atob(raw))));
-        if (parsed && parsed.profiles) {
-          Object.values(parsed.profiles).forEach(normalizeListenTracker);
-          store = parsed;
-          saveStore();
-          closeBackupModal();
-          showShelf();
-          alert("Progress restored successfully!");
-        }
-      } catch (e) {
-        alert("That save code looks incomplete. Please check and try again.");
-      }
-    }
-
     function getFilteredBooks() {
-      const profile = getActiveProfile();
+      const booksMap = (activeProfile && activeProfile.books) || {};
       const pool = getEditionBooks();
       return pool.filter(book => {
         if (activeCategory !== "All" && book.category !== activeCategory) return false;
-        if (activeEdition === "Grade 3" && activeGrammarSkill !== "All" && book.grammarGroup !== activeGrammarSkill) {
-          return false;
-        }
-        if (unreadOnly && profile.books[book.id] && profile.books[book.id].stars > 0) return false;
+        if (activeEdition === "Grade 3" && activeGrammarSkill !== "All" && book.grammarGroup !== activeGrammarSkill) return false;
+        if (unreadOnly && booksMap[book.id] && booksMap[book.id].stars > 0) return false;
         if (searchQuery) {
           const hay = `${book.title} ${book.origin} ${book.badge} ${book.grammarFocus || ""}`.toLowerCase();
           if (!hay.includes(searchQuery)) return false;
@@ -1324,13 +1485,12 @@
     }
 
     function pickNextStory() {
-      const profile = getActiveProfile();
+      const booksMap = (activeProfile && activeProfile.books) || {};
       const poolBooks = getFilteredBooks();
-      const unread = poolBooks.filter(b => !profile.books[b.id] || profile.books[b.id].stars === 0);
+      const unread = poolBooks.filter(b => !booksMap[b.id] || booksMap[b.id].stars === 0);
       const pool = unread.length > 0 ? unread : poolBooks;
       if (pool.length === 0) return;
-      const choice = pool[Math.floor(Math.random() * pool.length)];
-      openBook(choice.id);
+      openBook(pool[Math.floor(Math.random() * pool.length)].id);
     }
 
     function showShelf() {
@@ -1343,7 +1503,7 @@
     }
 
     function renderShelf() {
-      const profile = getActiveProfile();
+      const booksMap = (activeProfile && activeProfile.books) || {};
       const grid = document.getElementById("bookGrid");
       grid.innerHTML = "";
       const filtered = getFilteredBooks();
@@ -1358,7 +1518,7 @@
       document.getElementById("nextShelfPageBtn").disabled = shelfPage >= totalPages;
 
       pageItems.forEach(book => {
-        const record = profile.books[book.id];
+        const record = booksMap[book.id];
         const starsEarned = record ? record.stars : 0;
         const starText = starsEarned > 0
           ? "⭐".repeat(starsEarned) + ` (${record.bestScore}/${book.quiz.length})`
@@ -1392,12 +1552,25 @@
       });
     }
 
+    async function recordReadingActivity() {
+      if (!activeProfile) return;
+      const today = getTodayKey();
+      const yesterday = getYesterdayKey();
+      if (activeProfile.last_read_date === today) return;
+      activeProfile.streak = activeProfile.last_read_date === yesterday ? (activeProfile.streak || 0) + 1 : 1;
+      activeProfile.last_read_date = today;
+      await persistActiveProfile();
+    }
+
     function openBook(bookId) {
+      if (!activeProfile) {
+        openProfileModal();
+        return;
+      }
       stopSpeech();
       currentBook = ALL_BOOKS.find(b => b.id === bookId);
       currentPage = 0;
       recordReadingActivity();
-      saveStore();
 
       document.getElementById("shelfView").classList.add("hidden");
       document.getElementById("quizView").classList.add("hidden");
@@ -1478,9 +1651,7 @@
       }
 
       document.getElementById("quizQuestionText").textContent = q.question;
-
-      const feedback = document.getElementById("quizFeedback");
-      feedback.classList.add("hidden");
+      document.getElementById("quizFeedback").classList.add("hidden");
       document.getElementById("nextQuestionBtn").classList.add("hidden");
 
       const optionsDiv = document.getElementById("quizOptions");
@@ -1532,46 +1703,65 @@
       }
     }
 
-    function showQuizSummary() {
-      const profile = getActiveProfile();
+    async function showQuizSummary() {
       const totalQ = currentBook.quiz.length;
       document.getElementById("quizProgress").style.width = "100%";
       document.getElementById("quizQuestionContainer").classList.add("hidden");
       document.getElementById("quizSummaryContainer").classList.remove("hidden");
 
       const pct = quizScore / totalQ;
-      let stars = 1;
+      let starsEarned = 1;
       let headline = "Nice Effort! Keep Reading!";
       let msg = "You finished the story! Want to re-read any pages and try for 3 stars?";
 
       if (pct >= 0.85) {
-        stars = 3;
-        headline = "Superstar Scholar! 🌟";
-        msg = "You nailed both the reading comprehension and the grammar challenges!";
+        starsEarned = 3;
+        headline = "Superstar Reader! 🌟";
+        msg = "You answered almost every question right!";
       } else if (pct >= 0.6) {
-        stars = 2;
+        starsEarned = 2;
         headline = "Great Job! 👏";
-        msg = "Strong reading and grammar work! Try again anytime if you want all 3 stars.";
+        msg = "Strong reading work! Try again anytime if you want all 3 stars.";
       }
 
-      document.getElementById("summaryStars").textContent = "⭐".repeat(stars);
+      document.getElementById("summaryStars").textContent = "⭐".repeat(starsEarned);
       document.getElementById("summaryHeadline").textContent = headline;
       document.getElementById("summaryScoreText").textContent = `${quizScore} / ${totalQ} Correct`;
       document.getElementById("summaryMessage").textContent = msg;
 
-      const prev = profile.books[currentBook.id] || { stars: 0, bestScore: 0 };
-      profile.books[currentBook.id] = {
-        stars: Math.max(prev.stars, stars),
-        bestScore: Math.max(prev.bestScore, quizScore)
-      };
-      recordReadingActivity();
-      saveStore();
+      if (activeProfile) {
+        const booksMap = activeProfile.books || {};
+        const prev = booksMap[currentBook.id] || { stars: 0, bestScore: 0 };
+        const starGain = Math.max(0, starsEarned - (prev.stars || 0));
+
+        booksMap[currentBook.id] = {
+          stars: Math.max(prev.stars || 0, starsEarned),
+          bestScore: Math.max(prev.bestScore || 0, quizScore)
+        };
+        activeProfile.books = booksMap;
+        activeProfile.stars = (activeProfile.stars || 0) + starGain;
+        await recordReadingActivity();
+        await persistActiveProfile();
+      }
     }
 
-    saveStore();
-    populateVoiceDropdown();
-    renderCategoryPills();
-    showShelf();
+    /* Boot App & Sync Profiles */
+    async function initApp() {
+      populateVoiceDropdown();
+      renderCategoryPills();
+      showShelf();
+      await refreshCloudProfiles();
+
+      const savedId = localStorage.getItem(SESSION_KEY);
+      if (savedId && cloudProfiles.some(p => p.id === savedId)) {
+        activeProfile = cloudProfiles.find(p => p.id === savedId);
+        showShelf();
+      } else {
+        openProfileModal();
+      }
+    }
+
+    initApp();
   </script>
 </body>
 </html>
