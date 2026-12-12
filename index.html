@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Story Quest — Reading, Literature & Grammar Club</title>
-  <link rel="stylesheet" href="pet-animations.css?v=1" />
+  <link rel="stylesheet" href="pet-animations.css?v=2" />
   <style>
     :root {
       --bg: #fdf8f2;
@@ -479,7 +479,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.6);
+      background: rgba(15, 23, 42, 0.65);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -495,6 +495,9 @@
       box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
       max-height: 90vh;
       overflow-y: auto;
+    }
+    .modal-card.pet-sanctuary-card {
+      max-width: 920px;
     }
     .modal-header {
       display: flex;
@@ -527,34 +530,62 @@
     }
     .avatar-opt.selected { border-color: var(--primary); background: #eef2ff; }
 
-    /* Animated Egg -> Baby -> Junior -> Legendary Pet Cards */
+    /* Large Animated Egg -> Baby -> Junior -> Legendary Pet Cards */
     .pet-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-      gap: 14px;
-      margin-top: 12px;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 20px;
+      margin-top: 14px;
     }
     .pet-card {
       border: 2px solid #e2e8f0;
-      border-radius: 18px;
-      padding: 16px 12px;
+      border-radius: 22px;
+      padding: 18px 16px;
       text-align: center;
       background: #fffcf7;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.08);
     }
     .pet-card.stage-egg { border-color: #fcd34d; }
     .pet-card.stage-baby { border-color: #86efac; background: #f8fff9; }
     .pet-card.stage-junior { border-color: #93c5fd; background: #f8fbff; }
     .pet-card.stage-legendary { border-color: #f59e0b; background: #fffbeb; }
 
+    .pet-art-frame {
+      width: 100%;
+      height: 230px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 8px 0 12px;
+      position: relative;
+    }
+    .pet-art-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .pet-art-fallback {
+      font-size: 72px;
+      line-height: 1;
+    }
+
     .stage-pill {
       display: inline-block;
-      font-size: 0.72rem;
+      font-size: 0.78rem;
       font-weight: 800;
-      padding: 2px 9px;
+      padding: 3px 11px;
       border-radius: 999px;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       background: #f1f5f9;
       color: #334155;
+      align-self: center;
     }
     .stage-egg .stage-pill { background: #fef3c7; color: #92400e; }
     .stage-baby .stage-pill { background: #dcfce7; color: #166534; }
@@ -563,11 +594,11 @@
 
     .growth-bar {
       width: 100%;
-      height: 7px;
+      height: 9px;
       background: #e2e8f0;
       border-radius: 999px;
       overflow: hidden;
-      margin: 8px 0;
+      margin: 8px 0 10px;
     }
     .growth-fill {
       height: 100%;
@@ -591,6 +622,8 @@
     @media (max-width: 600px) {
       .reader-box { padding: 20px; }
       .story-page-text { padding: 22px 20px; }
+      .pet-grid { grid-template-columns: 1fr; }
+      .pet-art-frame { height: 250px; }
     }
   </style>
 </head>
@@ -770,13 +803,13 @@
 
   <!-- ANIMATED EGG -> BABY -> JUNIOR -> LEGENDARY PET SANCTUARY -->
   <div id="petModal" class="modal-backdrop hidden" onclick="if(event.target===this) closePetModal()">
-    <div class="modal-card">
+    <div class="modal-card pet-sanctuary-card">
       <div class="modal-header">
-        <h3>🥚 Animated Pet Sanctuary (110 Stars to Legendary)</h3>
+        <h3>🥚 Pet Sanctuary — Egg → Baby → Junior → Legendary (110 Stars)</h3>
         <button class="btn btn-secondary" onclick="closePetModal()">✕</button>
       </div>
       <div id="petBalanceBanner" style="background:#fef3c7; color:#92400e; padding:10px 14px; border-radius:12px; font-weight:800; margin-bottom:10px;"></div>
-      <p style="font-size:0.85rem; color:var(--muted); margin:0 0 10px;">
+      <p style="font-size:0.88rem; color:var(--muted); margin:0 0 10px;">
         Adopt an egg (10 stars), then feed growth stars to evolve through <strong>Egg</strong> → <strong>Baby (30★)</strong> → <strong>Junior (70★)</strong> → <strong>Legendary (110★)</strong>!
       </p>
       <div class="pet-grid" id="petGrid"></div>
@@ -882,12 +915,72 @@
     const FEED_STEP = 15;
 
     const PET_ROSTER = [
-      { id: "ember", name: "Ember", eggEmoji: "🥚", babyEmoji: "🐣", juniorEmoji: "🔥", legendaryEmoji: "🐉" },
-      { id: "starlight", name: "Starlight", eggEmoji: "🥚", babyEmoji: "✨", juniorEmoji: "🦄", legendaryEmoji: "👑" },
-      { id: "hoot", name: "Hoot", eggEmoji: "🥚", babyEmoji: "🐥", juniorEmoji: "🦉", legendaryEmoji: "🦅" },
-      { id: "cosmo", name: "Cosmo", eggEmoji: "🥚", babyEmoji: "🫧", juniorEmoji: "🐙", legendaryEmoji: "🐳" },
-      { id: "pip", name: "Pip", eggEmoji: "🥚", babyEmoji: "🌱", juniorEmoji: "🦊", legendaryEmoji: "🐺" },
-      { id: "momo", name: "Momo", eggEmoji: "🥚", babyEmoji: "🐾", juniorEmoji: "🐼", legendaryEmoji: "🦁" }
+      {
+        id: "ember",
+        name: "Ember (Dragon)",
+        fallbackEmoji: "🐉",
+        images: {
+          egg: "images/pets/ember-egg.jpg",
+          baby: "images/pets/ember-baby.jpg",
+          junior: "images/pets/ember-junior.jpg",
+          legendary: "images/pets/ember-legendary.jpg"
+        }
+      },
+      {
+        id: "starlight",
+        name: "Starlight (Unicorn)",
+        fallbackEmoji: "🦄",
+        images: {
+          egg: "images/pets/starlight-egg.jpg",
+          baby: "images/pets/starlight-baby.jpg",
+          junior: "images/pets/starlight-junior.jpg",
+          legendary: "images/pets/starlight-legendary.jpg"
+        }
+      },
+      {
+        id: "hoot",
+        name: "Hoot (Owl)",
+        fallbackEmoji: "🦉",
+        images: {
+          egg: "images/pets/hoot-egg.jpg",
+          baby: "images/pets/hoot-baby.jpg",
+          junior: "images/pets/hoot-junior.jpg",
+          legendary: "images/pets/hoot-legendary.jpg"
+        }
+      },
+      {
+        id: "cosmo",
+        name: "Cosmo (Ocean Leviathan)",
+        fallbackEmoji: "🐳",
+        images: {
+          egg: "images/pets/cosmo-egg.jpg",
+          baby: "images/pets/cosmo-baby.jpg",
+          junior: "images/pets/cosmo-junior.jpg",
+          legendary: "images/pets/cosmo-legendary.jpg"
+        }
+      },
+      {
+        id: "pip",
+        name: "Pip (Wolf)",
+        fallbackEmoji: "🐺",
+        images: {
+          egg: "images/pets/pip-egg.jpg",
+          baby: "images/pets/pip-baby.jpg",
+          junior: "images/pets/pip-junior.jpg",
+          legendary: "images/pets/pip-legendary.jpg"
+        }
+      },
+      {
+        id: "momo",
+        name: "Momo (Coming Soon)",
+        fallbackEmoji: "🦁",
+        images: {
+          egg: "images/pets/momo-egg.jpg",
+          baby: "images/pets/momo-baby.jpg",
+          junior: "images/pets/momo-junior.jpg",
+          legendary: "images/pets/momo-legendary.jpg"
+        }
+      }
     ];
 
     function getPetStageInfo(growth) {
@@ -898,15 +991,11 @@
       return { key: "egg", label: "🥚 Egg" };
     }
 
-    function getPetVisualEmoji(petDef, growth) {
-      const stage = getPetStageInfo(growth).key;
-      if (stage === "legendary") return petDef.legendaryEmoji;
-      if (stage === "junior") return petDef.juniorEmoji;
-      if (stage === "baby") return petDef.babyEmoji;
-      return petDef.eggEmoji;
+    function getPetStageImageUrl(petDef, growth) {
+      const stageKey = getPetStageInfo(growth).key;
+      return (petDef.images && petDef.images[stageKey]) || "";
     }
 
-    /* Normalize pets stored either as legacy string IDs or { id, growth } objects */
     function getNormalizedPets(prof) {
       const raw = (prof && Array.isArray(prof.pets)) ? prof.pets : [];
       return raw.map(entry => {
@@ -1043,7 +1132,6 @@
       }
     }
 
-    /* Profile Sign-In, Self-Service PIN Change & Passcode Logic */
     function openProfileModal() {
       pendingProfileToUnlock = null;
       document.getElementById("pinUnlockBox").classList.add("hidden");
@@ -1226,7 +1314,7 @@
         const ownedEntry = ownedList.find(p => p.id === petDef.id);
         const growth = ownedEntry ? Math.min(LEGENDARY_TARGET, ownedEntry.growth || 0) : 0;
         const stage = getPetStageInfo(growth);
-        const visualEmoji = getPetVisualEmoji(petDef, growth);
+        const imgSrc = getPetStageImageUrl(petDef, growth);
         const pct = Math.round((growth / LEGENDARY_TARGET) * 100);
         const feedAmount = Math.min(FEED_STEP, LEGENDARY_TARGET - growth, avail);
 
@@ -1234,20 +1322,28 @@
         card.className = `pet-card stage-${stage.key}`;
         card.innerHTML = `
           <div class="stage-pill">${ownedEntry ? stage.label : `🥚 Egg (${EGG_COST}★)`}</div>
-          <div class="pet-stage-visual">${visualEmoji}</div>
-          <div style="font-weight:800; color:#0f172a;">${petDef.name}</div>
+          <div class="pet-art-frame pet-stage-anim">
+            <img
+              class="pet-art-img"
+              src="${imgSrc}"
+              alt="${petDef.name} ${stage.label}"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="pet-art-fallback" style="display:none;">${petDef.fallbackEmoji}</div>
+          </div>
+          <div style="font-weight:800; font-size:1.05rem; color:#0f172a;">${petDef.name}</div>
           ${ownedEntry
             ? `
-              <div style="font-size:0.78rem; color:var(--muted); margin-top:2px;">${growth} / ${LEGENDARY_TARGET} Stars</div>
+              <div style="font-size:0.84rem; font-weight:700; color:var(--muted); margin-top:4px;">${growth} / ${LEGENDARY_TARGET} Growth Stars</div>
               <div class="growth-bar"><div class="growth-fill" style="width:${pct}%;"></div></div>
               ${growth >= LEGENDARY_TARGET
-                ? `<span style="font-weight:800; color:var(--success); font-size:0.84rem;">Max Evolution ✓</span>`
-                : `<button class="btn btn-primary" style="padding:6px 10px; font-size:0.8rem; margin-top:4px;" ${feedAmount <= 0 ? "disabled" : ""} onclick="feedPet('${petDef.id}')">+${feedAmount}★ Grow</button>`
+                ? `<span style="font-weight:800; color:var(--success); font-size:0.92rem;">Max Evolution ✓</span>`
+                : `<button class="btn btn-primary" style="padding:8px 14px; font-size:0.88rem; justify-content:center;" ${feedAmount <= 0 ? "disabled" : ""} onclick="feedPet('${petDef.id}')">+${feedAmount}★ Grow</button>`
               }
             `
             : `
-              <div style="font-size:0.78rem; color:var(--muted); margin:4px 0 8px;">Starts as animated egg</div>
-              <button class="btn btn-success" style="padding:7px 12px; font-size:0.82rem;" ${avail < EGG_COST ? "disabled" : ""} onclick="buyPetEgg('${petDef.id}')">Buy Egg (${EGG_COST}★)</button>
+              <div style="font-size:0.84rem; color:var(--muted); margin:6px 0 10px;">Starts as a ${petDef.name} egg</div>
+              <button class="btn btn-success" style="padding:8px 14px; font-size:0.88rem; justify-content:center;" ${avail < EGG_COST ? "disabled" : ""} onclick="buyPetEgg('${petDef.id}')">Buy Egg (${EGG_COST}★)</button>
             `
           }
         `;
