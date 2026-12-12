@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Story Quest — Reading, Literature & Grammar Club</title>
+  <link rel="stylesheet" href="pet-animations.css?v=1" />
   <style>
     :root {
       --bg: #fdf8f2;
@@ -475,7 +476,6 @@
     .score-big { font-size: 2.2rem; font-weight: 900; color: var(--primary); margin: 6px 0; }
     .score-actions { display: flex; justify-content: center; gap: 14px; margin-top: 26px; flex-wrap: wrap; }
 
-    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -490,7 +490,7 @@
       background: #ffffff;
       border-radius: 22px;
       padding: 26px;
-      max-width: 560px;
+      max-width: 620px;
       width: 100%;
       box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
       max-height: 90vh;
@@ -527,27 +527,54 @@
     }
     .avatar-opt.selected { border-color: var(--primary); background: #eef2ff; }
 
-    /* Pet Shop Grid */
+    /* Animated Egg -> Baby -> Junior -> Legendary Pet Cards */
     .pet-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 14px;
       margin-top: 12px;
     }
     .pet-card {
       border: 2px solid #e2e8f0;
-      border-radius: 16px;
-      padding: 14px 10px;
+      border-radius: 18px;
+      padding: 16px 12px;
       text-align: center;
       background: #fffcf7;
     }
-    .pet-card.owned {
-      border-color: #16a34a;
-      background: #f0fdf4;
-    }
-    .pet-emoji { font-size: 42px; margin-bottom: 6px; }
+    .pet-card.stage-egg { border-color: #fcd34d; }
+    .pet-card.stage-baby { border-color: #86efac; background: #f8fff9; }
+    .pet-card.stage-junior { border-color: #93c5fd; background: #f8fbff; }
+    .pet-card.stage-legendary { border-color: #f59e0b; background: #fffbeb; }
 
-    /* Admin Table */
+    .stage-pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      background: #f1f5f9;
+      color: #334155;
+    }
+    .stage-egg .stage-pill { background: #fef3c7; color: #92400e; }
+    .stage-baby .stage-pill { background: #dcfce7; color: #166534; }
+    .stage-junior .stage-pill { background: #dbeafe; color: #1e40af; }
+    .stage-legendary .stage-pill { background: #fef08a; color: #854d0e; }
+
+    .growth-bar {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    .growth-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
     .admin-table {
       width: 100%;
       border-collapse: collapse;
@@ -589,8 +616,8 @@
       <div class="pill listen-pill" id="listenLimitPill">🔊 3 / 3 Listen Left</div>
       <div class="pill streak-pill" id="streakPill">🔥 0-Day Streak</div>
       <div class="pill books-pill" id="booksCompletedPill">📖 0 / 0 Books</div>
-      <div class="pill" id="totalStarsPill" title="Available stars to spend on pets">⭐ 0 Stars</div>
-      <button class="pill pet-pill" id="petShopBtn" onclick="openPetModal()">🐾 Pets (0)</button>
+      <div class="pill" id="totalStarsPill" title="Available stars to spend on eggs & growth">⭐ 0 Stars</div>
+      <button class="pill pet-pill" id="petShopBtn" onclick="openPetModal()">🥚 Pets (0)</button>
       <div class="pill sync-pill" id="syncStatusPill">☁️ Connecting...</div>
       <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.85rem;" onclick="openAdminModal()">🛡️ Admin</button>
     </div>
@@ -601,7 +628,7 @@
       <div class="shelf-intro">
         <span class="edition-badge-tag" id="editionTag">📘 Grade 2 Storybook Library</span>
         <h2 id="welcomeHeading">Pick a Book to Read</h2>
-        <p id="editionDesc">Unlock your profile with your 4-digit passcode to save stars & pets across all devices!</p>
+        <p id="editionDesc">Unlock your profile with your 4-digit passcode to save stars & animated pets across all devices!</p>
       </div>
 
       <div class="search-row">
@@ -721,7 +748,6 @@
         </div>
       </div>
 
-      <!-- Self-Service PIN Change (shown only when a profile is already unlocked) -->
       <div id="changeMyPinBox" class="hidden" style="background:#f0fdf4; border:2px solid #bbf7d0; border-radius:14px; padding:14px; margin-bottom:16px;">
         <div style="font-weight:800; color:#14532d; margin-bottom:6px;" id="changePinHeading">🔑 Change My Passcode</div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -742,14 +768,17 @@
     </div>
   </div>
 
-  <!-- PET SHOP MODAL (SPEND STARS ON PETS) -->
+  <!-- ANIMATED EGG -> BABY -> JUNIOR -> LEGENDARY PET SANCTUARY -->
   <div id="petModal" class="modal-backdrop hidden" onclick="if(event.target===this) closePetModal()">
     <div class="modal-card">
       <div class="modal-header">
-        <h3>🐾 Pet Adoption Shop</h3>
+        <h3>🥚 Animated Pet Sanctuary (110 Stars to Legendary)</h3>
         <button class="btn btn-secondary" onclick="closePetModal()">✕</button>
       </div>
       <div id="petBalanceBanner" style="background:#fef3c7; color:#92400e; padding:10px 14px; border-radius:12px; font-weight:800; margin-bottom:10px;"></div>
+      <p style="font-size:0.85rem; color:var(--muted); margin:0 0 10px;">
+        Adopt an egg (10 stars), then feed growth stars to evolve through <strong>Egg</strong> → <strong>Baby (30★)</strong> → <strong>Junior (70★)</strong> → <strong>Legendary (110★)</strong>!
+      </p>
       <div class="pet-grid" id="petGrid"></div>
     </div>
   </div>
@@ -812,7 +841,6 @@
   <script>
     /* =====================================================================
        SUPABASE & ADMIN CONFIGURATION
-       Change ADMIN_PIN below to set your own Admin passcode
        ===================================================================== */
     const SUPABASE_URL = "https://xbdwozaeqsefbufoxvng.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_jtGdt4I2lM2L6DYH2-_g1Q_adxPfhnk";
@@ -849,17 +877,45 @@
 
     const ALL_BOOKS = [...G2_BOOKS, ...G3_BOOKS];
 
-    const PET_CATALOG = [
-      { id: "puppy", name: "Golden Pup", emoji: "🐶", cost: 15 },
-      { id: "kitten", name: "Calico Kitten", emoji: "🐱", cost: 15 },
-      { id: "bunny", name: "Fluffy Bunny", emoji: "🐰", cost: 20 },
-      { id: "owl", name: "Wise Owl", emoji: "🦉", cost: 25 },
-      { id: "fox", name: "Red Fox", emoji: "🦊", cost: 30 },
-      { id: "penguin", name: "Snow Penguin", emoji: "🐧", cost: 30 },
-      { id: "dolphin", name: "Ocean Dolphin", emoji: "🐬", cost: 40 },
-      { id: "unicorn", name: "Star Unicorn", emoji: "🦄", cost: 50 },
-      { id: "dragon", name: "Emerald Dragon", emoji: "🐉", cost: 60 }
+    const EGG_COST = 10;
+    const LEGENDARY_TARGET = 110;
+    const FEED_STEP = 15;
+
+    const PET_ROSTER = [
+      { id: "ember", name: "Ember", eggEmoji: "🥚", babyEmoji: "🐣", juniorEmoji: "🔥", legendaryEmoji: "🐉" },
+      { id: "starlight", name: "Starlight", eggEmoji: "🥚", babyEmoji: "✨", juniorEmoji: "🦄", legendaryEmoji: "👑" },
+      { id: "hoot", name: "Hoot", eggEmoji: "🥚", babyEmoji: "🐥", juniorEmoji: "🦉", legendaryEmoji: "🦅" },
+      { id: "cosmo", name: "Cosmo", eggEmoji: "🥚", babyEmoji: "🫧", juniorEmoji: "🐙", legendaryEmoji: "🐳" },
+      { id: "pip", name: "Pip", eggEmoji: "🥚", babyEmoji: "🌱", juniorEmoji: "🦊", legendaryEmoji: "🐺" },
+      { id: "momo", name: "Momo", eggEmoji: "🥚", babyEmoji: "🐾", juniorEmoji: "🐼", legendaryEmoji: "🦁" }
     ];
+
+    function getPetStageInfo(growth) {
+      const g = Math.max(0, growth || 0);
+      if (g >= LEGENDARY_TARGET) return { key: "legendary", label: "👑 Legendary" };
+      if (g >= 70) return { key: "junior", label: "⚡ Junior" };
+      if (g >= 30) return { key: "baby", label: "🌱 Baby" };
+      return { key: "egg", label: "🥚 Egg" };
+    }
+
+    function getPetVisualEmoji(petDef, growth) {
+      const stage = getPetStageInfo(growth).key;
+      if (stage === "legendary") return petDef.legendaryEmoji;
+      if (stage === "junior") return petDef.juniorEmoji;
+      if (stage === "baby") return petDef.babyEmoji;
+      return petDef.eggEmoji;
+    }
+
+    /* Normalize pets stored either as legacy string IDs or { id, growth } objects */
+    function getNormalizedPets(prof) {
+      const raw = (prof && Array.isArray(prof.pets)) ? prof.pets : [];
+      return raw.map(entry => {
+        if (typeof entry === "string") {
+          return { id: entry, growth: LEGENDARY_TARGET };
+        }
+        return { id: entry.id, growth: Number(entry.growth || 0) };
+      });
+    }
 
     const AVATARS = ["🦄", "🦖", "🦊", "🚀", "🐼", "🐬", "🦁", "🦋"];
     const BOOKS_PER_SHELF = 12;
@@ -967,7 +1023,7 @@
           streak: activeProfile.streak || 0,
           last_read_date: activeProfile.last_read_date || null,
           books: activeProfile.books || {},
-          pets: activeProfile.pets || [],
+          pets: getNormalizedPets(activeProfile),
           updated_at: new Date().toISOString()
         };
         const rows = await sbFetch(`reader_profiles?id=eq.${encodeURIComponent(activeProfile.id)}`, {
@@ -1039,6 +1095,7 @@
       }
       cloudProfiles.forEach(prof => {
         const isCurrent = activeProfile && prof.id === activeProfile.id;
+        const petsCount = getNormalizedPets(prof).length;
         const row = document.createElement("div");
         row.className = `profile-item ${isCurrent ? "active" : ""}`;
         row.onclick = () => selectProfileForUnlock(prof);
@@ -1048,7 +1105,7 @@
             <div>
               <strong>${prof.name}</strong>
               <div style="font-size:0.82rem; color:var(--muted);">
-                ${isCurrent ? `⭐ ${getAvailableStars(prof)} Available • 🐾 ${(prof.pets || []).length} Pets` : "🔒 Protected by 4-digit passcode"}
+                ${isCurrent ? `⭐ ${getAvailableStars(prof)} Available • 🥚 ${petsCount} Pets` : "🔒 Protected by 4-digit passcode"}
               </div>
             </div>
           </div>
@@ -1143,7 +1200,7 @@
       }
     }
 
-    /* Pet Shop */
+    /* Animated Egg -> Baby -> Junior -> Legendary Pet Sanctuary */
     function openPetModal() {
       if (!activeProfile) {
         openProfileModal();
@@ -1159,37 +1216,73 @@
 
     function renderPetShop() {
       const avail = getAvailableStars(activeProfile);
-      const owned = Array.isArray(activeProfile.pets) ? activeProfile.pets : [];
+      const ownedList = getNormalizedPets(activeProfile);
       document.getElementById("petBalanceBanner").textContent =
-        `${activeProfile.avatar} ${activeProfile.name} has ⭐ ${avail} Available Stars (${activeProfile.stars || 0} Total Earned • ${activeProfile.spent_stars || 0} Spent)`;
+        `${activeProfile.avatar} ${activeProfile.name}: ⭐ ${avail} Available Stars • 🥚 ${ownedList.length} Pets Adopted`;
 
       const grid = document.getElementById("petGrid");
       grid.innerHTML = "";
-      PET_CATALOG.forEach(pet => {
-        const isOwned = owned.includes(pet.id);
+      PET_ROSTER.forEach(petDef => {
+        const ownedEntry = ownedList.find(p => p.id === petDef.id);
+        const growth = ownedEntry ? Math.min(LEGENDARY_TARGET, ownedEntry.growth || 0) : 0;
+        const stage = getPetStageInfo(growth);
+        const visualEmoji = getPetVisualEmoji(petDef, growth);
+        const pct = Math.round((growth / LEGENDARY_TARGET) * 100);
+        const feedAmount = Math.min(FEED_STEP, LEGENDARY_TARGET - growth, avail);
+
         const card = document.createElement("div");
-        card.className = `pet-card ${isOwned ? "owned" : ""}`;
+        card.className = `pet-card stage-${stage.key}`;
         card.innerHTML = `
-          <div class="pet-emoji">${pet.emoji}</div>
-          <div style="font-weight:800; color:#0f172a;">${pet.name}</div>
-          <div style="font-size:0.84rem; color:var(--muted); margin:4px 0 10px;">⭐ ${pet.cost} Stars</div>
-          ${isOwned
-            ? `<span style="font-weight:800; color:var(--success); font-size:0.86rem;">Adopted ✓</span>`
-            : `<button class="btn btn-primary" style="padding:7px 12px; font-size:0.84rem;" ${avail < pet.cost ? "disabled" : ""} onclick="adoptPet('${pet.id}')">Adopt</button>`
+          <div class="stage-pill">${ownedEntry ? stage.label : `🥚 Egg (${EGG_COST}★)`}</div>
+          <div class="pet-stage-visual">${visualEmoji}</div>
+          <div style="font-weight:800; color:#0f172a;">${petDef.name}</div>
+          ${ownedEntry
+            ? `
+              <div style="font-size:0.78rem; color:var(--muted); margin-top:2px;">${growth} / ${LEGENDARY_TARGET} Stars</div>
+              <div class="growth-bar"><div class="growth-fill" style="width:${pct}%;"></div></div>
+              ${growth >= LEGENDARY_TARGET
+                ? `<span style="font-weight:800; color:var(--success); font-size:0.84rem;">Max Evolution ✓</span>`
+                : `<button class="btn btn-primary" style="padding:6px 10px; font-size:0.8rem; margin-top:4px;" ${feedAmount <= 0 ? "disabled" : ""} onclick="feedPet('${petDef.id}')">+${feedAmount}★ Grow</button>`
+              }
+            `
+            : `
+              <div style="font-size:0.78rem; color:var(--muted); margin:4px 0 8px;">Starts as animated egg</div>
+              <button class="btn btn-success" style="padding:7px 12px; font-size:0.82rem;" ${avail < EGG_COST ? "disabled" : ""} onclick="buyPetEgg('${petDef.id}')">Buy Egg (${EGG_COST}★)</button>
+            `
           }
         `;
         grid.appendChild(card);
       });
     }
 
-    async function adoptPet(petId) {
-      const pet = PET_CATALOG.find(p => p.id === petId);
-      if (!pet || !activeProfile) return;
-      const owned = Array.isArray(activeProfile.pets) ? activeProfile.pets : [];
-      if (owned.includes(pet.id) || getAvailableStars(activeProfile) < pet.cost) return;
+    async function buyPetEgg(petId) {
+      if (!activeProfile) return;
+      const avail = getAvailableStars(activeProfile);
+      if (avail < EGG_COST) return;
+      const ownedList = getNormalizedPets(activeProfile);
+      if (ownedList.some(p => p.id === petId)) return;
 
-      activeProfile.spent_stars = (activeProfile.spent_stars || 0) + pet.cost;
-      activeProfile.pets = [...owned, pet.id];
+      ownedList.push({ id: petId, growth: 0 });
+      activeProfile.pets = ownedList;
+      activeProfile.spent_stars = (activeProfile.spent_stars || 0) + EGG_COST;
+      renderPetShop();
+      await persistActiveProfile();
+    }
+
+    async function feedPet(petId) {
+      if (!activeProfile) return;
+      const avail = getAvailableStars(activeProfile);
+      const ownedList = getNormalizedPets(activeProfile);
+      const entry = ownedList.find(p => p.id === petId);
+      if (!entry) return;
+
+      const currentGrowth = entry.growth || 0;
+      const feedAmount = Math.min(FEED_STEP, LEGENDARY_TARGET - currentGrowth, avail);
+      if (feedAmount <= 0) return;
+
+      entry.growth = currentGrowth + feedAmount;
+      activeProfile.pets = ownedList;
+      activeProfile.spent_stars = (activeProfile.spent_stars || 0) + feedAmount;
       renderPetShop();
       await persistActiveProfile();
     }
@@ -1493,17 +1586,18 @@
       listenPill.classList.toggle("used-up", listenLeft === 0);
 
       if (activeProfile) {
+        const petsCount = getNormalizedPets(activeProfile).length;
         document.getElementById("activeProfilePill").textContent = `${activeProfile.avatar} ${activeProfile.name} ▾`;
         document.getElementById("welcomeHeading").textContent = `Welcome back, ${activeProfile.name}! Pick a Book`;
         document.getElementById("streakPill").textContent = `🔥 ${activeProfile.streak || 0}-Day Streak`;
         document.getElementById("totalStarsPill").textContent = `⭐ ${getAvailableStars(activeProfile)} Stars`;
-        document.getElementById("petShopBtn").textContent = `🐾 Pets (${(activeProfile.pets || []).length})`;
+        document.getElementById("petShopBtn").textContent = `🥚 Pets (${petsCount})`;
       } else {
         document.getElementById("activeProfilePill").textContent = `🔒 Sign In / Create Profile ▾`;
         document.getElementById("welcomeHeading").textContent = `Sign In to Save Your Stars Across Devices`;
         document.getElementById("streakPill").textContent = `🔥 0-Day Streak`;
         document.getElementById("totalStarsPill").textContent = `⭐ 0 Stars`;
-        document.getElementById("petShopBtn").textContent = `🐾 Pets (0)`;
+        document.getElementById("petShopBtn").textContent = `🥚 Pets (0)`;
       }
       document.getElementById("booksCompletedPill").textContent = `📖 ${completedInEdition} / ${editionBooks.length} (${activeEdition})`;
     }
